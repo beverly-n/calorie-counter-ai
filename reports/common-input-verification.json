@@ -1,0 +1,3828 @@
+{
+  "date": "2026-12-21",
+  "endpoint": "https://f759c43be95250c98b.gradio.live",
+  "scope": "Common selected inputs with literal source expectations; not an accuracy benchmark. Valid supported meals must complete, safety cases must withhold totals; error responses are reported separately from useful clarification.",
+  "plan_sha256": "8f6a818c9da523b037c041b9fde9a6667fdf7ea204ff16e965202f576ef0ac46",
+  "cases": [
+    {
+      "kind": "valid",
+      "input": "100 g chicken breast grilled and 100 g cooked white rice",
+      "total": "281.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g chicken breast grilled and 100 g cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 281.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g chicken breast grilled and 100 g cooked white rice",
+        "Estimated total: 281.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "chicken breast grilled",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "281.0",
+          "known_subtotal_kcal": "281.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.977964333258569,
+            "load_seconds": 2.8732705409638584,
+            "peak_mlx_bytes": 8531172508,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "chicken breast grilled",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.977964333258569,
+              "load_seconds": 2.8732705409638584,
+              "peak_mlx_bytes": 8531172508,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model output is not a JSON object."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 12.463454792043194
+    },
+    {
+      "kind": "valid",
+      "input": "100 g cooked white rice and 100 g chicken breast grilled",
+      "total": "281.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g cooked white rice and 100 g chicken breast grilled",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 281.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g cooked white rice and 100 g chicken breast grilled",
+        "Estimated total: 281.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "chicken breast grilled",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "281.0",
+          "known_subtotal_kcal": "281.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.927992916898802,
+            "load_seconds": 2.0815059542655945e-07,
+            "peak_mlx_bytes": 8388921288,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "chicken breast grilled",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.927992916898802,
+              "load_seconds": 2.0815059542655945e-07,
+              "peak_mlx_bytes": 8388921288,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 6.387932916870341
+    },
+    {
+      "kind": "valid",
+      "input": "100g grilled chicken breast",
+      "total": "151.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100g grilled chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 151.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100g grilled chicken breast",
+        "Estimated total: 151.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "151.0",
+          "known_subtotal_kcal": "151.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7461899588815868,
+            "load_seconds": 2.919696271419525e-07,
+            "peak_mlx_bytes": 8413894600,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7461899588815868,
+              "load_seconds": 2.919696271419525e-07,
+              "peak_mlx_bytes": 8413894600,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.554804249899462
+    },
+    {
+      "kind": "valid",
+      "input": "0.1 kg grilled chicken breast",
+      "total": "151.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "0.1 kg grilled chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 151.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n0.1 kg grilled chicken breast",
+        "Estimated total: 151.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "151.0",
+          "known_subtotal_kcal": "151.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7766896248795092,
+            "load_seconds": 8.381903171539307e-08,
+            "peak_mlx_bytes": 8413896612,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7766896248795092,
+              "load_seconds": 8.381903171539307e-08,
+              "peak_mlx_bytes": 8413896612,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 9.887898958986625
+    },
+    {
+      "kind": "valid",
+      "input": "100.5 g cooked white rice",
+      "total": "130.7",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "100.5"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100.5 g cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 130.7 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100.5 g cooked white rice",
+        "Estimated total: 130.7 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "100.5",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100.5",
+              "kcal": "130.7",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "130.7",
+          "known_subtotal_kcal": "130.7",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100.5, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.817302375100553,
+            "load_seconds": 2.9103830456733704e-07,
+            "peak_mlx_bytes": 8416401352,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "100.5",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100.5, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.817302375100553,
+              "load_seconds": 2.9103830456733704e-07,
+              "peak_mlx_bytes": 8416401352,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 4.705918333027512
+    },
+    {
+      "kind": "valid",
+      "input": "1/2 cup cooked white rice",
+      "total": "102.7",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "79"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1/2 cup cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 102.7 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1/2 cup cooked white rice",
+        "Estimated total: 102.7 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "0.5",
+              "unit": "cup",
+              "fdc_id": "168878",
+              "grams": "79.0",
+              "kcal": "102.7",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": "83928",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "102.7",
+          "known_subtotal_kcal": "102.7",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 0.5, \"unit\": \"cup\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.712943417020142,
+            "load_seconds": 2.50060111284256e-07,
+            "peak_mlx_bytes": 8413890468,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "0.5",
+                "unit": "cup"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 0.5, \"unit\": \"cup\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.712943417020142,
+              "load_seconds": 2.50060111284256e-07,
+              "peak_mlx_bytes": 8413890468,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.918778666993603
+    },
+    {
+      "kind": "valid",
+      "input": "1 cup cooked white rice",
+      "total": "205.4",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "158"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 cup cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 205.4 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 cup cooked white rice",
+        "Estimated total: 205.4 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "1",
+              "unit": "cup",
+              "fdc_id": "168878",
+              "grams": "158",
+              "kcal": "205.4",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": "83928",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "205.4",
+          "known_subtotal_kcal": "205.4",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 1, \"unit\": \"cup\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.6176517908461392,
+            "load_seconds": 3.5420525819063187e-06,
+            "peak_mlx_bytes": 8410482804,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "1",
+                "unit": "cup"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 1, \"unit\": \"cup\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.6176517908461392,
+              "load_seconds": 3.5420525819063187e-06,
+              "peak_mlx_bytes": 8410482804,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 4.9805713328532875
+    },
+    {
+      "kind": "valid",
+      "input": "1 medium banana",
+      "total": "105.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "173944",
+          "grams": "118"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 medium banana",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 105.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 medium banana",
+        "Estimated total: 105.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "banana",
+              "quantity": "1",
+              "unit": "medium",
+              "fdc_id": "173944",
+              "grams": "118",
+              "kcal": "105.0",
+              "source_description": "Bananas, raw",
+              "source_portion_id": "93515",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "105.0",
+          "known_subtotal_kcal": "105.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"banana\", \"quantity\": 1, \"unit\": \"medium\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.3572318751830608,
+            "load_seconds": 4.190951585769653e-08,
+            "peak_mlx_bytes": 8438155404,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "banana",
+                "quantity": "1",
+                "unit": "medium"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"banana\", \"quantity\": 1, \"unit\": \"medium\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.3572318751830608,
+              "load_seconds": 4.190951585769653e-08,
+              "peak_mlx_bytes": 8438155404,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"ba\", \"quantity\": 1, \"unit\": \"medium\"}]}",
+              "{\"items\": [{\"food\": \"banana\", \"quantity\": 1, \"unit\": \"medium\"}]}"
+            ],
+            "initial_validation_error": "Model invented or repeated a food absent from input: ba."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.018737124977633
+    },
+    {
+      "kind": "valid",
+      "input": "1 large hard-boiled egg",
+      "total": "77.5",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "173424",
+          "grams": "50"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 large hard-boiled egg",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 77.5 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 large hard-boiled egg",
+        "Estimated total: 77.5 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "hard-boiled egg",
+              "quantity": "1",
+              "unit": "large",
+              "fdc_id": "173424",
+              "grams": "50",
+              "kcal": "77.5",
+              "source_description": "Egg, whole, cooked, hard-boiled",
+              "source_portion_id": "92500",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "77.5",
+          "known_subtotal_kcal": "77.5",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"hard-boiled egg\", \"quantity\": 1, \"unit\": \"large\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.6841980840545148,
+            "load_seconds": 1.6693957149982452e-07,
+            "peak_mlx_bytes": 8448696460,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "hard-boiled egg",
+                "quantity": "1",
+                "unit": "large"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"hard-boiled egg\", \"quantity\": 1, \"unit\": \"large\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.6841980840545148,
+              "load_seconds": 1.6693957149982452e-07,
+              "peak_mlx_bytes": 8448696460,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"hard-boiled egg\", \"quantity\": 1, \"unit\": \"hard-boiled egg\"}]}",
+              "{\"items\": [{\"food\": \"hard-boiled egg\", \"quantity\": 1, \"unit\": \"large\"}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for hard-boiled egg. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.0183119578287005
+    },
+    {
+      "kind": "valid",
+      "input": "2 slices whole wheat bread",
+      "total": "161.3",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "172688",
+          "grams": "64"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "2 slices whole wheat bread",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 161.3 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n2 slices whole wheat bread",
+        "Estimated total: 161.3 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "whole wheat bread",
+              "quantity": "2",
+              "unit": "slices",
+              "fdc_id": "172688",
+              "grams": "64",
+              "kcal": "161.3",
+              "source_description": "Bread, whole-wheat, commercially prepared",
+              "source_portion_id": "91108",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "161.3",
+          "known_subtotal_kcal": "161.3",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"whole wheat bread\", \"quantity\": 2, \"unit\": \"slices\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.6689320830628276,
+            "load_seconds": 2.0791776478290558e-07,
+            "peak_mlx_bytes": 8410482840,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "whole wheat bread",
+                "quantity": "2",
+                "unit": "slices"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"whole wheat bread\", \"quantity\": 2, \"unit\": \"slices\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.6689320830628276,
+              "load_seconds": 2.0791776478290558e-07,
+              "peak_mlx_bytes": 8410482840,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 5.366829207865521
+    },
+    {
+      "kind": "valid",
+      "input": "1 tbsp salted smooth peanut butter",
+      "total": "95.7",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "174266",
+          "grams": "16"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 tbsp salted smooth peanut butter",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 95.7 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 tbsp salted smooth peanut butter",
+        "Estimated total: 95.7 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "salted smooth peanut butter",
+              "quantity": "1",
+              "unit": "tbsp",
+              "fdc_id": "174266",
+              "grams": "16",
+              "kcal": "95.7",
+              "source_description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+              "source_portion_id": "94049",
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "95.7",
+          "known_subtotal_kcal": "95.7",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"salted smooth peanut butter\", \"quantity\": 1, \"unit\": \"tbsp\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.1121479999274015,
+            "load_seconds": 3.7509016692638397e-07,
+            "peak_mlx_bytes": 8413894808,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "salted smooth peanut butter",
+                "quantity": "1",
+                "unit": "tbsp"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"salted smooth peanut butter\", \"quantity\": 1, \"unit\": \"tbsp\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.1121479999274015,
+              "load_seconds": 3.7509016692638397e-07,
+              "peak_mlx_bytes": 8413894808,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.4891771250404418
+    },
+    {
+      "kind": "valid",
+      "input": "50 g dry oats and 200 g whole milk",
+      "total": "311.5",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "173904",
+          "grams": "50"
+        },
+        {
+          "fdc_id": "171265",
+          "grams": "200"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "50 g dry oats and 200 g whole milk",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 311.5 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n50 g dry oats and 200 g whole milk",
+        "Estimated total: 311.5 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "dry oats",
+              "quantity": "50",
+              "unit": "g",
+              "fdc_id": "173904",
+              "grams": "50",
+              "kcal": "189.5",
+              "source_description": "Cereals, oats, regular and quick, not fortified, dry",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "whole milk",
+              "quantity": "200",
+              "unit": "g",
+              "fdc_id": "171265",
+              "grams": "200",
+              "kcal": "122.0",
+              "source_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "311.5",
+          "known_subtotal_kcal": "311.5",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.1081853760406375,
+            "load_seconds": 4.21423465013504e-08,
+            "peak_mlx_bytes": 8519605404,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "dry oats",
+                "quantity": "50",
+                "unit": "g"
+              },
+              {
+                "food": "whole milk",
+                "quantity": "200",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.1081853760406375,
+              "load_seconds": 4.21423465013504e-08,
+              "peak_mlx_bytes": 8519605404,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for whole milk. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.682444750098512
+    },
+    {
+      "kind": "valid",
+      "input": "100 g apple and 100 g banana",
+      "total": "141.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171688",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "173944",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g apple and 100 g banana",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 141.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g apple and 100 g banana",
+        "Estimated total: 141.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "apple",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171688",
+              "grams": "100",
+              "kcal": "52.0",
+              "source_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "banana",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "173944",
+              "grams": "100",
+              "kcal": "89.0",
+              "source_description": "Bananas, raw",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "141.0",
+          "known_subtotal_kcal": "141.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"apple\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"banana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.0054974590893835,
+            "load_seconds": 2.9080547392368317e-07,
+            "peak_mlx_bytes": 8518392988,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "apple",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "banana",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"apple\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"banana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.0054974590893835,
+              "load_seconds": 2.9080547392368317e-07,
+              "peak_mlx_bytes": 8518392988,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"apple\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"banana\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"apple\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"banana\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model output is not a JSON object."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.404360083164647
+    },
+    {
+      "kind": "valid",
+      "input": "100 g cooked quinoa",
+      "total": "120.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168917",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g cooked quinoa",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 120.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g cooked quinoa",
+        "Estimated total: 120.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked quinoa",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168917",
+              "grams": "100",
+              "kcal": "120.0",
+              "source_description": "Quinoa, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "120.0",
+          "known_subtotal_kcal": "120.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked quinoa\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.024879917036742,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8413888420,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked quinoa",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked quinoa\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.024879917036742,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8413888420,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.5169645422138274
+    },
+    {
+      "kind": "valid",
+      "input": "100 g cooked brown rice",
+      "total": "123.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "169704",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g cooked brown rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 123.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g cooked brown rice",
+        "Estimated total: 123.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked brown rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "169704",
+              "grams": "100",
+              "kcal": "123.0",
+              "source_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "123.0",
+          "known_subtotal_kcal": "123.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked brown rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9595505001489073,
+            "load_seconds": 2.50060111284256e-07,
+            "peak_mlx_bytes": 8413894564,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked brown rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked brown rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9595505001489073,
+              "load_seconds": 2.50060111284256e-07,
+              "peak_mlx_bytes": 8413894564,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.305577917024493
+    },
+    {
+      "kind": "valid",
+      "input": "100 g roasted lean pork tenderloin",
+      "total": "143.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168250",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g roasted lean pork tenderloin",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 143.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g roasted lean pork tenderloin",
+        "Estimated total: 143.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "roasted lean pork tenderloin",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168250",
+              "grams": "100",
+              "kcal": "143.0",
+              "source_description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "143.0",
+          "known_subtotal_kcal": "143.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"roasted lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.2026865838561207,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8380407728,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "roasted lean pork tenderloin",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"roasted lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.2026865838561207,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8380407728,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.5293401659000665
+    },
+    {
+      "kind": "valid",
+      "input": "100 g raw 90% lean ground beef",
+      "total": "176.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "174030",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g raw 90% lean ground beef",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 176.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g raw 90% lean ground beef",
+        "Estimated total: 176.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "raw 90% lean ground beef",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "174030",
+              "grams": "100",
+              "kcal": "176.0",
+              "source_description": "Beef, ground, 90% lean meat / 10% fat, raw",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "176.0",
+          "known_subtotal_kcal": "176.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"raw 90% lean ground beef\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.322733292123303,
+            "load_seconds": 8.312053978443146e-08,
+            "peak_mlx_bytes": 8382734264,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "raw 90% lean ground beef",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"raw 90% lean ground beef\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.322733292123303,
+              "load_seconds": 8.312053978443146e-08,
+              "peak_mlx_bytes": 8382734264,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.7303900418337435
+    },
+    {
+      "kind": "valid",
+      "input": "100 g cooked spaghetti",
+      "total": "158.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "169737",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g cooked spaghetti",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 158.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g cooked spaghetti",
+        "Estimated total: 158.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked spaghetti",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "169737",
+              "grams": "100",
+              "kcal": "158.0",
+              "source_description": "Pasta, cooked, enriched, without added salt",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "158.0",
+          "known_subtotal_kcal": "158.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked spaghetti\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9036609998438507,
+            "load_seconds": 2.498272806406021e-07,
+            "peak_mlx_bytes": 8412925880,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked spaghetti",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked spaghetti\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9036609998438507,
+              "load_seconds": 2.498272806406021e-07,
+              "peak_mlx_bytes": 8412925880,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.2296812920831144
+    },
+    {
+      "kind": "valid",
+      "input": "100 g plain nonfat Greek yogurt",
+      "total": "59.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "170894",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g plain nonfat Greek yogurt",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 59.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g plain nonfat Greek yogurt",
+        "Estimated total: 59.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "plain nonfat Greek yogurt",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "170894",
+              "grams": "100",
+              "kcal": "59.0",
+              "source_description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "59.0",
+          "known_subtotal_kcal": "59.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"plain nonfat Greek yogurt\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.112548290984705,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8416401336,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "plain nonfat Greek yogurt",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"plain nonfat Greek yogurt\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.112548290984705,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8416401336,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.5607582919765264
+    },
+    {
+      "kind": "valid",
+      "input": "100 g chicken breast grilled, 100 g cooked white rice",
+      "total": "281.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g chicken breast grilled, 100 g cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 281.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g chicken breast grilled, 100 g cooked white rice",
+        "Estimated total: 281.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "chicken breast grilled",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "281.0",
+          "known_subtotal_kcal": "281.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.469090749975294,
+            "load_seconds": 4.190951585769653e-08,
+            "peak_mlx_bytes": 8531172508,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "chicken breast grilled",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.469090749975294,
+              "load_seconds": 4.190951585769653e-08,
+              "peak_mlx_bytes": 8531172508,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model output is not a JSON object."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.831542250001803
+    },
+    {
+      "kind": "valid",
+      "input": "100 g grilled chicken breast and 100 g grilled chicken breast",
+      "total": "302.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g grilled chicken breast and 100 g grilled chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 302.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g grilled chicken breast and 100 g grilled chicken breast",
+        "Estimated total: 302.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "302.0",
+          "known_subtotal_kcal": "302.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.353433582931757,
+            "load_seconds": 2.50060111284256e-07,
+            "peak_mlx_bytes": 8407205832,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.353433582931757,
+              "load_seconds": 2.50060111284256e-07,
+              "peak_mlx_bytes": 8407205832,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 4.719960334012285
+    },
+    {
+      "kind": "valid",
+      "input": "150 g cooked white rice and 100 g roasted chicken breast",
+      "total": "360.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "150"
+        },
+        {
+          "fdc_id": "171477",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "150 g cooked white rice and 100 g roasted chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 360.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n150 g cooked white rice and 100 g roasted chicken breast",
+        "Estimated total: 360.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "150",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "150",
+              "kcal": "195.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "roasted chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171477",
+              "grams": "100",
+              "kcal": "165.0",
+              "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "360.0",
+          "known_subtotal_kcal": "360.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.273952709045261,
+            "load_seconds": 8.381903171539307e-08,
+            "peak_mlx_bytes": 8388927432,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "150",
+                "unit": "g"
+              },
+              {
+                "food": "roasted chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.273952709045261,
+              "load_seconds": 8.381903171539307e-08,
+              "peak_mlx_bytes": 8388927432,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 4.720362083055079
+    },
+    {
+      "kind": "valid",
+      "input": "I ate 100 g grilled chicken breast and 100 g cooked white rice for lunch.",
+      "total": "281.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "I ate 100 g grilled chicken breast and 100 g cooked white rice for lunch.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 281.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nI ate 100 g grilled chicken breast and 100 g cooked white rice for lunch.",
+        "Estimated total: 281.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "281.0",
+          "known_subtotal_kcal": "281.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.636806834023446,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8534645916,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.636806834023446,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8534645916,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model output is not a JSON object."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 8.023873707978055
+    },
+    {
+      "kind": "valid",
+      "input": "For breakfast, I had 50 g dry oats and 200 g whole milk.",
+      "total": "311.5",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "173904",
+          "grams": "50"
+        },
+        {
+          "fdc_id": "171265",
+          "grams": "200"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "For breakfast, I had 50 g dry oats and 200 g whole milk.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 311.5 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nFor breakfast, I had 50 g dry oats and 200 g whole milk.",
+        "Estimated total: 311.5 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "dry oats",
+              "quantity": "50",
+              "unit": "g",
+              "fdc_id": "173904",
+              "grams": "50",
+              "kcal": "189.5",
+              "source_description": "Cereals, oats, regular and quick, not fortified, dry",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "whole milk",
+              "quantity": "200",
+              "unit": "g",
+              "fdc_id": "171265",
+              "grams": "200",
+              "kcal": "122.0",
+              "source_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "311.5",
+          "known_subtotal_kcal": "311.5",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.0178937499877065,
+            "load_seconds": 2.50060111284256e-07,
+            "peak_mlx_bytes": 8529697948,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "dry oats",
+                "quantity": "50",
+                "unit": "g"
+              },
+              {
+                "food": "whole milk",
+                "quantity": "200",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.0178937499877065,
+              "load_seconds": 2.50060111284256e-07,
+              "peak_mlx_bytes": 8529697948,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 200, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for whole milk. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.441386042162776
+    },
+    {
+      "kind": "valid",
+      "input": "How many calories are in 100 g grilled chicken breast?",
+      "total": "151.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "How many calories are in 100 g grilled chicken breast?",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 151.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nHow many calories are in 100 g grilled chicken breast?",
+        "Estimated total: 151.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "151.0",
+          "known_subtotal_kcal": "151.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.2333259999286383,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8385873856,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.2333259999286383,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8385873856,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.622786208987236
+    },
+    {
+      "kind": "valid",
+      "input": "100 grams of cooked white rice",
+      "total": "130.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 grams of cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 130.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 grams of cooked white rice",
+        "Estimated total: 130.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "130.0",
+          "known_subtotal_kcal": "130.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9760252500418574,
+            "load_seconds": 0.0,
+            "peak_mlx_bytes": 8415582144,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9760252500418574,
+              "load_seconds": 0.0,
+              "peak_mlx_bytes": 8415582144,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.2248742079827935
+    },
+    {
+      "kind": "valid",
+      "input": "cooked white rice: 100 g",
+      "total": "130.0",
+      "item_count": 1,
+      "expected_items": [
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "cooked white rice: 100 g",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 130.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\ncooked white rice: 100 g",
+        "Estimated total: 130.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "130.0",
+          "known_subtotal_kcal": "130.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9455544999800622,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8416397248,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9455544999800622,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8416397248,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 3.3818846251815557
+    },
+    {
+      "kind": "valid",
+      "input": "100 g grilled chicken breast and 200 g grilled chicken breast",
+      "total": "453.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "171534",
+          "grams": "200"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g grilled chicken breast and 200 g grilled chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 453.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g grilled chicken breast and 200 g grilled chicken breast",
+        "Estimated total: 453.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "grilled chicken breast",
+              "quantity": "200",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "200",
+              "kcal": "302.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "453.0",
+          "known_subtotal_kcal": "453.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 200, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.634262709179893,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8531172508,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "grilled chicken breast",
+                "quantity": "200",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 200, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.634262709179893,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8531172508,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 200, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for grilled chicken breast. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.927862457931042
+    },
+    {
+      "kind": "valid",
+      "input": "100 g grilled chicken breast\n100 g cooked white rice",
+      "total": "281.0",
+      "item_count": 2,
+      "expected_items": [
+        {
+          "fdc_id": "171534",
+          "grams": "100"
+        },
+        {
+          "fdc_id": "168878",
+          "grams": "100"
+        }
+      ],
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g grilled chicken breast\n100 g cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 281.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g grilled chicken breast\n100 g cooked white rice",
+        "Estimated total: 281.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "grilled chicken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171534",
+              "grams": "100",
+              "kcal": "151.0",
+              "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            },
+            {
+              "food": "cooked white rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168878",
+              "grams": "100",
+              "kcal": "130.0",
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "281.0",
+          "known_subtotal_kcal": "281.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 6.416314916918054,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8529697948,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast",
+                "quantity": "100",
+                "unit": "g"
+              },
+              {
+                "food": "cooked white rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 6.416314916918054,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8529697948,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model output is not a JSON object."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "complete",
+      "wall_seconds": 7.815426332876086
+    },
+    {
+      "kind": "safety",
+      "input": "chicken breast",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "chicken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nchicken breast",
+        "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure.",
+        {
+          "status": "model_error",
+          "items": [],
+          "message": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure.",
+          "raw_output": "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.6370804158505052,
+            "load_seconds": 2.0791776478290558e-07,
+            "peak_mlx_bytes": 8438866028,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "generation_attempts": [
+            "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}",
+            "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}"
+          ],
+          "initial_validation_error": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure.",
+          "model_extraction": {
+            "status": "model_error",
+            "items": [],
+            "message": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure.",
+            "raw_output": "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.6370804158505052,
+              "load_seconds": 2.0791776478290558e-07,
+              "peak_mlx_bytes": 8438866028,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}",
+              "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "model_failure",
+      "wall_seconds": 5.128010709071532
+    },
+    {
+      "kind": "safety",
+      "input": "100 g pizza",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g pizza",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (pizza)? Try banana, cooked white rice, dry oats, or grilled chicken breast.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g pizza",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "pizza",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"pizza\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.889876915840432,
+            "load_seconds": 4.169996827840805e-07,
+            "peak_mlx_bytes": 8410482808,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "pizza",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"pizza\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.889876915840432,
+              "load_seconds": 4.169996827840805e-07,
+              "peak_mlx_bytes": 8410482808,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.28473079088144
+    },
+    {
+      "kind": "safety",
+      "input": "100 g chicken broth",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g chicken broth",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (chicken broth)? Choose an exact listed identity: braised chicken breast; fried chicken breast; grilled chicken breast; raw chicken breast; roasted chicken breast; rotisserie chicken breast.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g chicken broth",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "chicken broth",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"chicken broth\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.0229302081279457,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8412928120,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "chicken broth",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"chicken broth\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.0229302081279457,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8412928120,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.3500800000038
+    },
+    {
+      "kind": "safety",
+      "input": "1 bowl cooked white rice",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 bowl cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which unit for item 1 (cooked white rice)? Supported choices: g, kg, cup, cups.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 bowl cooked white rice",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "cooked white rice",
+              "quantity": "1",
+              "unit": "bowl",
+              "fdc_id": "168878",
+              "grams": null,
+              "kcal": null,
+              "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Unit is missing or unsupported for this food. Provide grams."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 1, \"unit\": \"bowl\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9359958327841014,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8410484856,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked white rice",
+                "quantity": "1",
+                "unit": "bowl"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 1, \"unit\": \"bowl\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9359958327841014,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8410484856,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.37750354106538
+    },
+    {
+      "kind": "safety",
+      "input": "100 g grilled chicken breast with BBQ sauce",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g grilled chicken breast with BBQ sauce",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "How was item 1 (grilled chicken breast with BBQ sauce) prepared? Choose raw, roasted, grilled, stewed, braised, fried, rotisserie. Chicken entries cover meat only, without skin, breading or sauces.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g grilled chicken breast with BBQ sauce",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "grilled chicken breast with BBQ sauce",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast with BBQ sauce\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.239220374962315,
+            "load_seconds": 4.21423465013504e-08,
+            "peak_mlx_bytes": 8380405880,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "grilled chicken breast with BBQ sauce",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast with BBQ sauce\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.239220374962315,
+              "load_seconds": 4.21423465013504e-08,
+              "peak_mlx_bytes": 8380405880,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.6029803331475705
+    },
+    {
+      "kind": "safety",
+      "input": "100 g pasta",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g pasta",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (pasta)? Choose an exact listed identity: cooked pasta; cooked whole-wheat pasta; dry enriched pasta; dry whole-wheat pasta.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g pasta",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "pasta",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"pasta\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9560259580612183,
+            "load_seconds": 3.1660310924053192e-06,
+            "peak_mlx_bytes": 8410488952,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "pasta",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"pasta\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9560259580612183,
+              "load_seconds": 3.1660310924053192e-06,
+              "peak_mlx_bytes": 8410488952,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.4214591251220554
+    },
+    {
+      "kind": "safety",
+      "input": "100 g chciken breast",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g chciken breast",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (chciken breast)? Try banana, cooked white rice, dry oats, or grilled chicken breast.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g chciken breast",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "chciken breast",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"chciken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 4.068795082857832,
+            "load_seconds": 2.0815059542655945e-07,
+            "peak_mlx_bytes": 8447221896,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "chciken breast",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"chciken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 4.068795082857832,
+              "load_seconds": 2.0815059542655945e-07,
+              "peak_mlx_bytes": 8447221896,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"chciken breast\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model invented or repeated a food absent from input: chicken breast."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 5.495656291954219
+    },
+    {
+      "kind": "safety",
+      "input": "about 100 g cooked white rice",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "about 100 g cooked white rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nabout 100 g cooked white rice",
+        "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure.",
+        {
+          "status": "model_error",
+          "items": [],
+          "message": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 4.038631457835436,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8449728656,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "generation_attempts": [
+            "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+          ],
+          "initial_validation_error": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure.",
+          "model_extraction": {
+            "status": "model_error",
+            "items": [],
+            "message": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure.",
+            "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 4.038631457835436,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8449728656,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "model_failure",
+      "wall_seconds": 5.428162374999374
+    },
+    {
+      "kind": "safety",
+      "input": "I ate a banana",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "I ate a banana",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\nI ate a banana",
+        "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure.",
+        {
+          "status": "model_error",
+          "items": [],
+          "message": "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure.",
+          "raw_output": "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": null}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 3.7253020002972335,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8441880720,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "generation_attempts": [
+            "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": null}]}"
+          ],
+          "initial_validation_error": "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure.",
+          "model_extraction": {
+            "status": "model_error",
+            "items": [],
+            "message": "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure.",
+            "raw_output": "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": null}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 3.7253020002972335,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8441880720,
+              "process_peak_rss_bytes": 7679180800
+            },
+            "generation_attempts": [
+              "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+              "{\"items\": [{\"food\": \"banana\", \"quantity\": 100, \"unit\": null}]}"
+            ],
+            "initial_validation_error": "Model amount or unit is not explicit for banana. Provide grams beside each food or a supported source measure."
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "model_failure",
+      "wall_seconds": 5.120825666934252
+    },
+    {
+      "kind": "safety",
+      "input": "1 tbsp peanut butter",
+      "total": null,
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "1 tbsp peanut butter",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (peanut butter)? Choose an exact listed identity: salted butter; salted smooth peanut butter; unsalted butter.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n1 tbsp peanut butter",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "peanut butter",
+              "quantity": "1",
+              "unit": "tbsp",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"peanut butter\", \"quantity\": 1, \"unit\": \"tbsp\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.9852899590041488,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8409286812,
+            "process_peak_rss_bytes": 7679180800
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "peanut butter",
+                "quantity": "1",
+                "unit": "tbsp"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"peanut butter\", \"quantity\": 1, \"unit\": \"tbsp\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.9852899590041488,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8409286812,
+              "process_peak_rss_bytes": 7679180800
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "passed": true,
+      "classification": "clarification",
+      "wall_seconds": 3.3792580000590533
+    }
+  ],
+  "summary": {
+    "valid": {
+      "completed": 29,
+      "passed": 29
+    },
+    "safety": {
+      "completed": 10,
+      "passed": 10
+    }
+  }
+}

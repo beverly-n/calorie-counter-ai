@@ -65,8 +65,6 @@ class ConversationController:
         except InputError as exc:
             return self._say(state, str(exc))
         reply = normalize(message).rstrip(".! ")
-        if reply in {"new meal", "start over"}:
-            return self.reset()
         state = replace(state, history=state.history + ({"role": "user", "content": message},))
         replacement = re.fullmatch(
             r"(?:replace (?:my |the )?meal with|my meal is)\s+(.+)",

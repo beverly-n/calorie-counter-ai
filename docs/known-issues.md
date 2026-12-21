@@ -23,8 +23,12 @@ The amount validator checks each proposed amount beside a distinct, literal food
 
 Ranges, qualified amounts such as `about 100 g`, grouped digits such as `1,000`, and amounts separated from their food by other words require clarification. This conservative grammar can reject valid complex descriptions. It does not detect every omitted food or resolve all language ambiguity. The guard does not improve raw model extraction scores or establish general accuracy.
 
-The browser keeps one meal draft per session and asks about missing details. Use **Message** for follow-up answers and corrections. A food-specific correction preserves other confirmed foods; `replace meal with …` replaces the whole draft. Type `start over` to clear it. Completed corrections go through model extraction again; changed or omitted confirmed fields produce a visible error. Initial extraction can still miss a food.
+The browser keeps one meal draft per session and asks about missing details. Use **Message** for follow-up answers and corrections. A food-specific correction preserves other confirmed foods; `replace meal with …` replaces the whole draft. Completed corrections go through model extraction again; changed or omitted confirmed fields produce a visible error. Initial extraction can still miss a food.
 
 The `/analyze` API retains its labeled chicken-breast raw default, checked against the original input. The conversation asks for preparation instead. Ambiguous extra clauses can require explicit preparation. [Actual default checks](../reports/raw-assumption-checks.json) retain the successful estimates and a missing-amount model error that withheld the total.
 
 Food-group expansion follow-up: `100 g raw turkey breast meat only` lost `only` in model output and remained uncounted. The selected eight-request check matched seven expected results. Do not treat 124 verified source records as 124 reliably extracted foods. Retain this case for a separate validation set before changing extraction or aliases. See [raw requests](../reports/food-groups-live-checks.json).
+
+## Later serving checks, December 21
+
+The constrained serving retry resolved the selected Q1 oats/milk, Q2 medium banana and Q5 large egg cases. Their first-generation failures and original evaluation scores remain valid historical evidence. This is a pipeline change, not a newly trained model. Q6 braised chicken was not rechecked in this set. Other wordings, omitted-food detection and conversation display gaps remain open. See [input reliability](input-reliability.md).

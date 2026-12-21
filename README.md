@@ -57,9 +57,9 @@ zsh ./run-local.command "/path/to/model-directory"
 
 The launcher checks the locked environment and reuses a matching app on port 7860. It prints the download command if the model is missing. Keep its Terminal window open; press Control-C to stop a server started there.
 
-Open `http://127.0.0.1:7860`, type a meal in **Message** and choose **Send**. Use the same box for follow-up answers and corrections. Try `500 g chicken breast`, answer `roasted`, then send `Actually, grilled`. The **Current meal** summary shows the updated description. A food-specific correction keeps the other foods. Send `replace meal with` followed by a description to replace everything, or `start over` to clear it.
+Open `http://127.0.0.1:7860`, type a meal in **Message** and choose **Send**. Use the same box for follow-up answers and corrections. Try `500 g chicken breast`, answer `roasted`, then send `Actually, grilled`. The **Current meal** summary shows the updated description. A food-specific correction keeps the other foods. Send `replace meal with` followed by a description to replace everything.
 
-The default server binds to localhost with sharing disabled. It loads one model on the first request and reuses it. A lock allows one generation at a time. Both backends use greedy decoding with a default limit of 512 generated tokens.
+The default server binds to localhost with sharing disabled. It loads one model on the first request and reuses it. A lock allows one generation at a time. Both backends use greedy decoding with a default limit of 512 generated tokens per attempt. Serving allows one constrained retry after an invalid extraction; evaluation remains single-attempt by default. See [input reliability checks](docs/input-reliability.md).
 
 ## Foods and incomplete results
 
@@ -67,7 +67,7 @@ The catalog contains 124 USDA records. The original ten foods and their 30 check
 
 Use grams or kilograms for a listed food. Only the original ten foods have checked non-mass portions, such as a cup of cooked white rice, a medium banana, a large hard-boiled egg, a slice of whole-wheat bread and a tablespoon of peanut butter. The additions require grams or kilograms. The app asks for preparation and supported measures when details are missing. A cup of roasted chicken breast requires the source's chopped-or-diced measure.
 
-Catalog support does not guarantee correct extraction. `1 cup cooked white rice` returned 205.4 kcal using a checked 158 g portion. Medium banana and large hard-boiled egg requests failed extraction.
+Catalog support does not guarantee correct extraction. `1 cup cooked white rice` returned 205.4 kcal using a checked 158 g portion. Medium banana and large hard-boiled egg requests failed in earlier checks. The serving retry resolved these selected cases in the later [input checks](docs/input-reliability.md); the original failures remain recorded.
 
 Specify food identity as well as amount. `raw 90% lean ground beef` and `pan-browned 90% lean ground beef crumbles` select different records. Bare `ground beef` needs preparation and fat percentage. `raw chicken breast` uses the skinless, boneless, meat-only record; the conversation asks how plain `chicken breast` was prepared. The `/analyze` API can use a labeled raw-weight assumption when preparation is unstated. Bare `pasta` needs dry or cooked status. Chicken breast records include raw, roasted, grilled, stewed, braised, fried and rotisserie meat only. The screen lists these choices when explicitly cooked chicken needs a cooking method. Skin, breading and sauce need separate matching records. The model misread `braised chicken breast` in a live check, so catalog support alone does not guarantee a successful request.
 

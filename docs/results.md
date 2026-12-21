@@ -157,3 +157,10 @@ The implementation extends the pinned USDA catalog instead of adding a live look
 Independent source and behavior reviews passed. The full suite passed 709 tests with 98.46% source coverage. These checks validate catalog data and application behavior. Selected live model checks are recorded separately; this expansion does not change the original frozen accuracy scores or the serving adapter.
 
 The eight selected live requests covered one addition per group. Seven matched the expected USDA record and 100 g total. `100 g raw turkey breast meat only` produced `raw turkey breast meat`, dropping `only`; exact matching left it uncounted. This is a retained extraction failure, not missing source data. See [raw requests](../reports/food-groups-live-checks.json). A native browser check also returned 143.0 kcal for 100 g roasted lean pork tenderloin.
+
+## December 21 serving extraction retry
+
+A valid chicken-and-rice request exposed malformed model JSON. A formatting instruction and an unconstrained retry did not resolve all selected failures. Serving now permits one constrained second generation after extraction validation fails. Both attempts remain inspectable; strict amount and food checks still apply. This adds latency and a dependency, and does not establish unrestricted meal accuracy. The original single-generation evaluation and adapter remain unchanged. See [input reliability](input-reliability.md) and its linked raw report.
+
+
+Final selected checks: 29/29 supported meals matched the expected USDA identities, grams and totals; 10/10 vague or unsupported requests received no total; 9/9 correction and compact-portion checks passed. The integrated software suite passed 749 tests with 98.58% source coverage. Ruff lint, formatting and diff checks passed. These are selected acceptance checks, not a population accuracy estimate.

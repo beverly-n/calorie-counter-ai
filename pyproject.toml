@@ -6,11 +6,24 @@ requires-python = ">=3.14"
 dependencies = ["gradio>=6.0,<7"]
 
 [project.optional-dependencies]
-mlx = ["mlx-lm>=0.32.2,<0.33; sys_platform == 'darwin'"]
-transformers = ["transformers>=4.57,<6", "torch>=2.9", "accelerate>=1.11"]
+mlx = [
+    "mlx-lm>=0.32.2,<0.33; sys_platform == 'darwin'",
+    "lm-format-enforcer>=0.11.3,<0.12",
+]
+transformers = [
+    "transformers>=4.57,<6",
+    "torch>=2.9",
+    "accelerate>=1.11",
+    "lm-format-enforcer>=0.11.3,<0.12",
+]
 
 [dependency-groups]
-dev = ["pytest>=9,<10", "pytest-cov>=7,<8", "ruff>=0.14,<1"]
+dev = [
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",
+    "ruff>=0.14,<1",
+    "lm-format-enforcer>=0.11.3,<0.12",
+]
 
 [project.scripts]
 calorie-counter = "calorie_counter.cli:main"

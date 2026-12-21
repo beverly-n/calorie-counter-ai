@@ -93,7 +93,7 @@ Validation checks the JSON structure, at most 20 items, valid positive quantitie
 
 Each browser session keeps its own meal draft. The user enters meals, answers and corrections in Message. Python retains confirmed amounts and preparation details, asks one question at a time and applies supported corrections. Qwen reads initial descriptions and completed revised drafts.
 
-A food-specific correction preserves other confirmed foods. `replace meal with` followed by a description replaces the whole draft. The published interface also supports `start over` to clear it. The read-only Current meal summary shows what the app retained. This makes state visible, but the controller supports a limited correction grammar rather than unrestricted conversation. The independent API operations do not retain this browser conversation state.
+A food-specific correction preserves other confirmed foods. `replace meal with` followed by a description replaces the whole draft. The read-only Current meal summary shows what the app retained. This makes state visible, but the controller supports a limited correction grammar rather than unrestricted conversation. The independent API operations do not retain this browser conversation state.
 
 ## How the evaluation separates model and application errors
 
@@ -112,3 +112,6 @@ The default command serves only on the local machine with sharing disabled. For 
 A separate wrapper enabled a temporary public Gradio HTTPS link without an application login. The cloud process stopped after verification, and that endpoint is offline. Temporary control resources and staging were removed; the model, environment and persistent storage were retained. Retained storage and running compute have separate costs. A local-machine tunnel depends on the local machine staying available.
 
 This test established that the recorded model export could run remotely. It did not establish continuous hosting, authenticated access or direct compatibility between an MLX adapter and PEFT or Ollama. Remote use needs a running process and a verified URL. [The cloud report](../reports/cloud-verification.json) records the tested environment, requests and shutdown evidence.
+
+
+Serving allows one constrained second generation after extraction validation fails. This adds latency and a dependency while retaining strict validation and both raw attempts. Evaluation remains single-attempt by default. See [input reliability](input-reliability.md).

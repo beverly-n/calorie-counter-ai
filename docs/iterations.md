@@ -83,7 +83,7 @@ The implementation keeps a meal draft and confirmed fields for each browser sess
 | A late result could write into editable fields while a newer message was being prepared. | Keep the draft owned by session state and leave Message unchanged when a result finishes. | A response does not erase newer text in Message. | Sent text remains in the box for editing or replacement. |
 | The summary looked like another input. Removing it would also hide the meal retained after short replies. | Keep a visible **Current meal** heading with unboxed, read-only text. | Users can compare the interpreted meal with the result and distinguish it from Message. | The summary repeats some information from the conversation, but exposes retained preparation and amounts. |
 | A large supported-foods panel added another control to the conversation layout. | Remove the panel. Give examples and preparation or unit choices in the relevant follow-up. | Users receive guidance when a detail is missing. | The whole catalog is less discoverable from the screen; coverage is still limited to saved records. |
-| A separate reset control duplicated an action available through Message. | Accept `new meal` or `start over` in Message. | Clearing remembered foods uses the same input. | Reset wording must be explained because the button no longer advertises it. |
+| Reset controls and commands confused the single-input workflow. | Remove the separate control and typed reset commands at Beverly's request. | Keep corrections and explicit replacement in Message. | Full replacement needs `replace meal with` or `my meal is`. |
 
 These changes respond to observed interaction problems. They have not undergone a formal usability study. Their intended benefits should not be presented as measured user-satisfaction results.
 
@@ -121,3 +121,7 @@ Remote browser and API access were verified during a bounded Linux test. That en
 The catalog expanded from 45 to 124 checked USDA records without changing the serving adapter or historical frozen scores. Bundled records keep calculation and source checks reproducible, but coverage remains finite. New records require grams or kilograms; conversation suggestions preserve amounts while asking for an explicit food identity. [Food coverage](food-coverage.md) lists the additions and source checks.
 
 Seven of eight selected live requests matched their expected record and total. The turkey request lost `only` from its name and remained uncounted. A browser request returned 143.0 kcal for 100 g roasted lean pork tenderloin. [Raw requests](../reports/food-groups-live-checks.json) retain the outcomes.
+
+## December 21 serving extraction retry
+
+A valid chicken-and-rice request exposed malformed model JSON. A formatting instruction and an unconstrained retry did not resolve all selected failures. Serving now permits one constrained second generation after extraction validation fails. Both attempts remain inspectable; strict amount and food checks still apply. This adds latency and a dependency, and does not establish unrestricted meal accuracy. The original single-generation evaluation and adapter remain unchanged. See [input reliability](input-reliability.md) and its linked raw report.

@@ -524,12 +524,18 @@ def test_full_revised_description_failure_retry_cannot_restore_old_meal():
 
 
 @pytest.mark.parametrize("command", ["new meal", "start over", "New meal!"])
-def test_message_reset_forgets_previous_foods(command):
-    c, model = controller(raw(("chicken breast", 500, "g")), raw(("banana", 100, "g")))
-    cleared = c.send(command, c.send("500 g chicken breast"))
-    assert cleared == c.reset()
-    fresh = c.send("100 g banana", cleared)
-    assert fresh.result["total_kcal"] == "89.0"
+@pytest.mark.parametrize("food", ["chicken breast", "grilled chicken breast"])
+def test_removed_reset_words_do_not_forget_the_meal(command, food):
+    c, model = controller(raw((food, 500, "g")), raw(("grilled chicken breast", 500, "g")))
+    original = c.send(f"500 g {food}")
+    retained = c.send(command, original)
+    assert retained.draft == original.draft
+    assert retained.items == original.items
+    assert retained.pending == original.pending
+    assert retained.result == original.result
+    assert retained.history[: len(original.history)] == original.history
+    completed = c.send("grilled", retained)
+    assert completed.result["total_kcal"] == "755.0"
     assert len(model.inputs) == 2
 
 

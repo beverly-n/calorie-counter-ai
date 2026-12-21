@@ -49,7 +49,15 @@ def main(argv: list[str] | None = None):
         result = train(args.model, args.data, args.output, args.config, args.iters)
         print(json.dumps(result, indent=2))
     else:
-        model = LocalModel(RuntimeConfig(args.model, args.backend, args.adapter, args.max_tokens))
+        model = LocalModel(
+            RuntimeConfig(
+                args.model,
+                args.backend,
+                args.adapter,
+                args.max_tokens,
+                retry_invalid_extraction=args.command == "serve",
+            )
+        )
         service = MealService(model)
         if args.command == "serve":
             from calorie_counter.app import launch

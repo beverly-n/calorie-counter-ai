@@ -207,8 +207,7 @@ def build_app(service: MealService):
             "Send a correction or the full revised meal in Message. "
             'A correction such as "200 g banana" keeps the other foods. '
             'To replace everything, send "replace meal with 200 g banana" '
-            'or "my meal is 200 g banana". '
-            "Type new meal or start over to forget the current meal."
+            'or "my meal is 200 g banana".'
         )
         state = gr.State(ConversationState())
         chat = gr.Chatbot(label="Meal conversation", height=300)

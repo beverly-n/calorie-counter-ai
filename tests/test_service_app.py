@@ -262,7 +262,7 @@ def test_intro_explains_follow_ups_and_footer_keeps_nutrition_source():
     assert '"200 g banana" keeps the other foods' in intro
     assert '"replace meal with 200 g banana"' in intro
     assert '"my meal is 200 g banana"' in intro
-    assert "new meal" in intro and "start over" in intro
+    assert "new meal" not in intro and "start over" not in intro
     assert "500 g grilled chicken breast" in intro
     assert any("saved USDA nutrition catalog" in text for text in markdown)
     assert any("does not search USDA live" in text for text in markdown)
