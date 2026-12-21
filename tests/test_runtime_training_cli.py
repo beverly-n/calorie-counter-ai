@@ -173,14 +173,26 @@ def test_training_config_records_defaults_and_rejects_changed_representation(tmp
     assert config["mask_prompt"] is True
     assert config["report_to"] is None
     assert config["lora_parameters"]["rank"] == 8
-    with pytest.raises(ValueError, match="100 updates"):
-        training_config(Path("configs/lora.yaml"), model, data, output, 101)
+    assert training_config(Path("configs/lora.yaml"), model, data, output)["iters"] == 100
     (model / "config.json").write_text('{"quantization":{"bits":4}}')
     with pytest.raises(ValueError, match="unquantized"):
         training_config(Path("configs/lora.yaml"), model, data, output)
     (data / "train.jsonl").unlink()
     with pytest.raises(ValueError, match="Missing"):
         training_config(Path("configs/lora.yaml"), model, data, output)
+
+
+@pytest.mark.parametrize("iters", [1, 100, 101, 759])
+def test_training_config_accepts_positive_update_counts(tmp_path, iters):
+    model, data, output = make_training_inputs(tmp_path)
+    assert training_config(Path("configs/lora.yaml"), model, data, output, iters)["iters"] == iters
+
+
+@pytest.mark.parametrize("iters", [0, -1, 1.5, True])
+def test_training_config_rejects_invalid_update_counts(tmp_path, iters):
+    model, data, output = make_training_inputs(tmp_path)
+    with pytest.raises(ValueError, match="positive integer"):
+        training_config(Path("configs/lora.yaml"), model, data, output, iters)
 
 
 def test_validation_only_selection_saves_actual_weights_and_keeps_best_separate(tmp_path):

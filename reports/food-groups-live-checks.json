@@ -1,0 +1,877 @@
+{
+  "scope": "Selected live Qwen requests, not a frozen accuracy evaluation",
+  "cases": [
+    {
+      "input": "100 g raw lean beef sirloin cap steak",
+      "expected_kcal": "134",
+      "expected_fdc_id": "172173",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g raw lean beef sirloin cap steak",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 134.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g raw lean beef sirloin cap steak",
+        "Estimated total: 134.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "raw lean beef sirloin cap steak",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "172173",
+              "grams": "100",
+              "kcal": "134.0",
+              "source_description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "134.0",
+          "known_subtotal_kcal": "134.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"raw lean beef sirloin cap steak\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.364775458117947,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8382734264,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "raw lean beef sirloin cap steak",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"raw lean beef sirloin cap steak\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.364775458117947,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8382734264,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 2.3991598340217024,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g raw lean pork tenderloin",
+      "expected_kcal": "109",
+      "expected_fdc_id": "168249",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g raw lean pork tenderloin",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 109.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g raw lean pork tenderloin",
+        "Estimated total: 109.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "raw lean pork tenderloin",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168249",
+              "grams": "100",
+              "kcal": "109.0",
+              "source_description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "109.0",
+          "known_subtotal_kcal": "109.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"raw lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.034603083971888,
+            "load_seconds": 8.405186235904694e-08,
+            "peak_mlx_bytes": 8380407736,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "raw lean pork tenderloin",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"raw lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.034603083971888,
+              "load_seconds": 8.405186235904694e-08,
+              "peak_mlx_bytes": 8380407736,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 2.08013749984093,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g raw turkey breast meat only",
+      "expected_kcal": "114",
+      "expected_fdc_id": "171098",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g raw turkey breast meat only",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (raw turkey breast meat)? Choose an exact listed identity: raw turkey breast meat only; roasted turkey breast meat only.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g raw turkey breast meat only",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "raw turkey breast meat",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"raw turkey breast meat\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.8601472908630967,
+            "load_seconds": 8.312053978443146e-08,
+            "peak_mlx_bytes": 8416397240,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "raw turkey breast meat",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"raw turkey breast meat\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.8601472908630967,
+              "load_seconds": 8.312053978443146e-08,
+              "peak_mlx_bytes": 8416397240,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.9231168751139194,
+      "matched_expected": false
+    },
+    {
+      "input": "100 g pear",
+      "expected_kcal": "57",
+      "expected_fdc_id": "169118",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g pear",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 57.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g pear",
+        "Estimated total: 57.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "pear",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "169118",
+              "grams": "100",
+              "kcal": "57.0",
+              "source_description": "Pears, raw",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "57.0",
+          "known_subtotal_kcal": "57.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"pear\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7207594169303775,
+            "load_seconds": 2.0791776478290558e-07,
+            "peak_mlx_bytes": 8410486712,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "pear",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"pear\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7207594169303775,
+              "load_seconds": 2.0791776478290558e-07,
+              "peak_mlx_bytes": 8410486712,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.7679892911110073,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g raw tomato",
+      "expected_kcal": "18",
+      "expected_fdc_id": "170457",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g raw tomato",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 18.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g raw tomato",
+        "Estimated total: 18.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "raw tomato",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "170457",
+              "grams": "100",
+              "kcal": "18.0",
+              "source_description": "Tomatoes, red, ripe, raw, year round average",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "18.0",
+          "known_subtotal_kcal": "18.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"raw tomato\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7622350410092622,
+            "load_seconds": 1.6600824892520905e-07,
+            "peak_mlx_bytes": 8412929976,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "raw tomato",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"raw tomato\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7622350410092622,
+              "load_seconds": 1.6600824892520905e-07,
+              "peak_mlx_bytes": 8412929976,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.8103342088870704,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g cooked brown rice",
+      "expected_kcal": "123",
+      "expected_fdc_id": "169704",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g cooked brown rice",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 123.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g cooked brown rice",
+        "Estimated total: 123.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "cooked brown rice",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "169704",
+              "grams": "100",
+              "kcal": "123.0",
+              "source_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "123.0",
+          "known_subtotal_kcal": "123.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"cooked brown rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.8224792499095201,
+            "load_seconds": 1.25030055642128e-07,
+            "peak_mlx_bytes": 8413894584,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "cooked brown rice",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"cooked brown rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.8224792499095201,
+              "load_seconds": 1.25030055642128e-07,
+              "peak_mlx_bytes": 8413894584,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.8706155829131603,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g skim milk",
+      "expected_kcal": "34",
+      "expected_fdc_id": "171269",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g skim milk",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 34.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g skim milk",
+        "Estimated total: 34.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "skim milk",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171269",
+              "grams": "100",
+              "kcal": "34.0",
+              "source_description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "34.0",
+          "known_subtotal_kcal": "34.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"skim milk\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7702804170548916,
+            "load_seconds": 2.0884908735752106e-07,
+            "peak_mlx_bytes": 8412925880,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "skim milk",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"skim milk\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7702804170548916,
+              "load_seconds": 2.0884908735752106e-07,
+              "peak_mlx_bytes": 8412925880,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.8164317079354078,
+      "matched_expected": true
+    },
+    {
+      "input": "100 g avocado",
+      "expected_kcal": "160",
+      "expected_fdc_id": "171705",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g avocado",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 160.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g avocado",
+        "Estimated total: 160.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "avocado",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "171705",
+              "grams": "100",
+              "kcal": "160.0",
+              "source_description": "Avocados, raw, all commercial varieties",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "160.0",
+          "known_subtotal_kcal": "160.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"avocado\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 1.7389743330422789,
+            "load_seconds": 8.288770914077759e-08,
+            "peak_mlx_bytes": 8410494904,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "avocado",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"avocado\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 1.7389743330422789,
+              "load_seconds": 8.288770914077759e-08,
+              "peak_mlx_bytes": 8410494904,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ],
+      "wall_seconds": 1.7973107090219855,
+      "matched_expected": true
+    }
+  ],
+  "clarification": [
+    {
+      "input": "100 g pork",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g pork",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (pork)? Choose an exact listed identity: pan-broiled lean boneless pork center loin chop; pan-fried sliced pork bacon; raw lean boneless pork center loin chop; raw lean pork tenderloin; roasted lean pork tenderloin; cooked 84/16 ground pork crumbles.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g pork",
+        "Waiting for your answer to the meal question above.",
+        {
+          "status": "incomplete",
+          "items": [
+            {
+              "food": "pork",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": null,
+              "grams": null,
+              "kcal": null,
+              "source_description": null,
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+            }
+          ],
+          "total_kcal": null,
+          "known_subtotal_kcal": "0.0",
+          "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+          "raw_output": "{\"items\": [{\"food\": \"pork\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.0381461249198765,
+            "load_seconds": 2.50060111284256e-07,
+            "peak_mlx_bytes": 8410488760,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "pork",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"pork\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.0381461249198765,
+              "load_seconds": 2.50060111284256e-07,
+              "peak_mlx_bytes": 8410488760,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ]
+    },
+    {
+      "input": "roasted lean pork tenderloin",
+      "response": [
+        [
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "100 g pork",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Which supported food and preparation should replace item 1 (pork)? Choose an exact listed identity: pan-broiled lean boneless pork center loin chop; pan-fried sliced pork bacon; raw lean boneless pork center loin chop; raw lean pork tenderloin; roasted lean pork tenderloin; cooked 84/16 ground pork crumbles.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "user",
+            "metadata": null,
+            "content": [
+              {
+                "text": "roasted lean pork tenderloin",
+                "type": "text"
+              }
+            ],
+            "options": null
+          },
+          {
+            "role": "assistant",
+            "metadata": null,
+            "content": [
+              {
+                "text": "Estimated total: 143.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+                "type": "text"
+              }
+            ],
+            "options": null
+          }
+        ],
+        "### Current meal\n\n100 g roasted lean pork tenderloin",
+        "Estimated total: 143.0 kcal. USDA generic food averages.",
+        {
+          "status": "complete",
+          "items": [
+            {
+              "food": "roasted lean pork tenderloin",
+              "quantity": "100",
+              "unit": "g",
+              "fdc_id": "168250",
+              "grams": "100",
+              "kcal": "143.0",
+              "source_description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+              "source_portion_id": null,
+              "assumption": null,
+              "uncounted_reason": null
+            }
+          ],
+          "total_kcal": "143.0",
+          "known_subtotal_kcal": "143.0",
+          "message": "Estimated total using USDA generic food averages.",
+          "raw_output": "{\"items\": [{\"food\": \"roasted lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+          "metrics": {
+            "text": null,
+            "latency_seconds": 2.054302084026858,
+            "load_seconds": 1.6693957149982452e-07,
+            "peak_mlx_bytes": 8380405688,
+            "process_peak_rss_bytes": 7468351488
+          },
+          "model_extraction": {
+            "status": "ok",
+            "items": [
+              {
+                "food": "roasted lean pork tenderloin",
+                "quantity": "100",
+                "unit": "g"
+              }
+            ],
+            "message": "",
+            "raw_output": "{\"items\": [{\"food\": \"roasted lean pork tenderloin\", \"quantity\": 100, \"unit\": \"g\"}]}",
+            "metrics": {
+              "text": null,
+              "latency_seconds": 2.054302084026858,
+              "load_seconds": 1.6693957149982452e-07,
+              "peak_mlx_bytes": 8380405688,
+              "process_peak_rss_bytes": 7468351488
+            }
+          }
+        },
+        {
+          "__type__": "update"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_cases": 8,
+    "matched_expected": 7,
+    "failed": 1,
+    "limitation": "Raw turkey phrase lost only during extraction and remained uncounted; no alias or weights changed to hide the failure."
+  }
+}

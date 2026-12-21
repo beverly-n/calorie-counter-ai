@@ -1,0 +1,454 @@
+{
+  "updated_utc": "2026-12-21T09:26:26.131186+00:00",
+  "status": "completed",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "scope": "Full pass through existing759 training examples; dataset size unchanged",
+  "training_examples": 759,
+  "training_sources": {
+    "TASTEset": 604,
+    "assistant_authored": 155
+  },
+  "validation_examples": 105,
+  "requested_updates": 759,
+  "last_reported_completed_updates": 759,
+  "batch_size": 1,
+  "sampling_for_later_comparison": "greedy, temperature0,512-token cap",
+  "checkpoint_selection": "Lowest loss on105validation examples; final cases excluded from checkpoint selection",
+  "runtime": {
+    "mlx": "0.33.0",
+    "mlx_lm": "0.32.2",
+    "precision": "bfloat16",
+    "MLX_DISABLE_COMPILE": "1",
+    "AGX_RELAX_CDM_CTXSTORE_TIMEOUT": "1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "last_completed_progress": 63,
+      "validation_interval": 100,
+      "error": "Metal Command buffer execution failed: Internal Error (0000000e)"
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "last_completed_progress": 89,
+      "validation_interval": 25,
+      "error": "Metal Command buffer execution failed: Internal Error (0000000e)"
+    },
+    {
+      "attempt": 3,
+      "status": "completed",
+      "validation_interval": 25,
+      "added_environment": {
+        "AGX_RELAX_CDM_CTXSTORE_TIMEOUT": "1"
+      },
+      "completed_updates": 759,
+      "exit_code": 0
+    }
+  ],
+  "diagnosis": "Identical error signature has upstream interactivity/timeout guidance. Local failingGPU operation and exact cause remain unproved.",
+  "upstream_reference": {
+    "repository": "ml-explore/mlx",
+    "issues": [
+      1231,
+      3267
+    ],
+    "maintainer_identification_comment": 4072891091,
+    "workaround_comment": 4072457752
+  },
+  "comparison": {
+    "status": "completed",
+    "original_case_count": 29,
+    "original_catalog_food_count": 10,
+    "additional_case_count": 40,
+    "additional_catalog_food_count": 45,
+    "additional_cases_sha256": "1d48ed5fac8d5dae0ba469a91d6ece5c1b65f496f549ed7a2bd637fa3b373025",
+    "additional_label_review": "Passed; zero normalized exact overlap with training,validation,or original29; assistant-authored limited probes",
+    "conditions": {
+      "control": {
+        "completed_updates": 74,
+        "adapter_sha256": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+        "sets": {
+          "original29": {
+            "case_count": 29,
+            "counts": {
+              "expected_items": 31,
+              "predicted_items": 32,
+              "food_correct": 27,
+              "quantity_correct": 26,
+              "unit_correct": 25,
+              "false_positives": 5,
+              "missed_items": 4,
+              "complete_extraction_correct": 19,
+              "application_correct": 21,
+              "parse_failure": 1,
+              "grounding_failure": 4,
+              "model_failure": 5
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 27,
+                "denominator": 31,
+                "value": 0.8709677419354839
+              },
+              "quantity_recall": {
+                "numerator": 26,
+                "denominator": 31,
+                "value": 0.8387096774193549
+              },
+              "unit_recall": {
+                "numerator": 25,
+                "denominator": 31,
+                "value": 0.8064516129032258
+              },
+              "food_precision": {
+                "numerator": 27,
+                "denominator": 32,
+                "value": 0.84375
+              },
+              "complete_extraction_correct": {
+                "numerator": 19,
+                "denominator": 27,
+                "value": 0.7037037037037037
+              },
+              "application_correct": {
+                "numerator": 21,
+                "denominator": 29,
+                "value": 0.7241379310344828
+              }
+            },
+            "catalog_sha256": "904d2b369ec318085a0e899583f295b367280ed119ae33c341eca7e96e6f0708",
+            "cases_sha256": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02"
+          },
+          "additional40": {
+            "case_count": 40,
+            "counts": {
+              "expected_items": 43,
+              "predicted_items": 45,
+              "food_correct": 39,
+              "quantity_correct": 38,
+              "unit_correct": 38,
+              "false_positives": 6,
+              "missed_items": 4,
+              "complete_extraction_correct": 33,
+              "application_correct": 33,
+              "parse_failure": 0,
+              "grounding_failure": 2,
+              "model_failure": 2
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 39,
+                "denominator": 43,
+                "value": 0.9069767441860465
+              },
+              "quantity_recall": {
+                "numerator": 38,
+                "denominator": 43,
+                "value": 0.8837209302325582
+              },
+              "unit_recall": {
+                "numerator": 38,
+                "denominator": 43,
+                "value": 0.8837209302325582
+              },
+              "food_precision": {
+                "numerator": 39,
+                "denominator": 45,
+                "value": 0.8666666666666667
+              },
+              "complete_extraction_correct": {
+                "numerator": 33,
+                "denominator": 40,
+                "value": 0.825
+              },
+              "application_correct": {
+                "numerator": 33,
+                "denominator": 40,
+                "value": 0.825
+              }
+            },
+            "catalog_sha256": "b6d4eadcb84eb16629f882589d21ffab29a9ebd6f0eaf16f4fcb934f9adfdbf8",
+            "cases_sha256": "1d48ed5fac8d5dae0ba469a91d6ece5c1b65f496f549ed7a2bd637fa3b373025"
+          }
+        }
+      },
+      "new": {
+        "completed_updates": 699,
+        "adapter_sha256": "918a3c9dc61d6c6f7a5403e9fa6af2aa30cdbd37854fb6d1aa357af981ab3c47",
+        "sets": {
+          "original29": {
+            "case_count": 29,
+            "counts": {
+              "expected_items": 31,
+              "predicted_items": 31,
+              "food_correct": 28,
+              "quantity_correct": 27,
+              "unit_correct": 26,
+              "false_positives": 3,
+              "missed_items": 3,
+              "complete_extraction_correct": 21,
+              "application_correct": 23,
+              "parse_failure": 1,
+              "grounding_failure": 3,
+              "model_failure": 4
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 28,
+                "denominator": 31,
+                "value": 0.9032258064516129
+              },
+              "quantity_recall": {
+                "numerator": 27,
+                "denominator": 31,
+                "value": 0.8709677419354839
+              },
+              "unit_recall": {
+                "numerator": 26,
+                "denominator": 31,
+                "value": 0.8387096774193549
+              },
+              "food_precision": {
+                "numerator": 28,
+                "denominator": 31,
+                "value": 0.9032258064516129
+              },
+              "complete_extraction_correct": {
+                "numerator": 21,
+                "denominator": 27,
+                "value": 0.7777777777777778
+              },
+              "application_correct": {
+                "numerator": 23,
+                "denominator": 29,
+                "value": 0.7931034482758621
+              }
+            },
+            "catalog_sha256": "904d2b369ec318085a0e899583f295b367280ed119ae33c341eca7e96e6f0708",
+            "cases_sha256": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02"
+          },
+          "additional40": {
+            "case_count": 40,
+            "counts": {
+              "expected_items": 43,
+              "predicted_items": 44,
+              "food_correct": 43,
+              "quantity_correct": 42,
+              "unit_correct": 42,
+              "false_positives": 1,
+              "missed_items": 0,
+              "complete_extraction_correct": 37,
+              "application_correct": 37,
+              "parse_failure": 1,
+              "grounding_failure": 0,
+              "model_failure": 1
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 43,
+                "denominator": 43,
+                "value": 1.0
+              },
+              "quantity_recall": {
+                "numerator": 42,
+                "denominator": 43,
+                "value": 0.9767441860465116
+              },
+              "unit_recall": {
+                "numerator": 42,
+                "denominator": 43,
+                "value": 0.9767441860465116
+              },
+              "food_precision": {
+                "numerator": 43,
+                "denominator": 44,
+                "value": 0.9772727272727273
+              },
+              "complete_extraction_correct": {
+                "numerator": 37,
+                "denominator": 40,
+                "value": 0.925
+              },
+              "application_correct": {
+                "numerator": 37,
+                "denominator": 40,
+                "value": 0.925
+              }
+            },
+            "catalog_sha256": "b6d4eadcb84eb16629f882589d21ffab29a9ebd6f0eaf16f4fcb934f9adfdbf8",
+            "cases_sha256": "1d48ed5fac8d5dae0ba469a91d6ece5c1b65f496f549ed7a2bd637fa3b373025"
+          }
+        }
+      },
+      "final": {
+        "completed_updates": 759,
+        "adapter_sha256": "2813f8e120fb6c263f3a9d1d448913d8c1fd91d93444ee6d1dc25ec9439ab268",
+        "sets": {
+          "original29": {
+            "case_count": 29,
+            "counts": {
+              "expected_items": 31,
+              "predicted_items": 32,
+              "food_correct": 29,
+              "quantity_correct": 28,
+              "unit_correct": 26,
+              "false_positives": 3,
+              "missed_items": 2,
+              "complete_extraction_correct": 21,
+              "application_correct": 23,
+              "parse_failure": 0,
+              "grounding_failure": 3,
+              "model_failure": 3
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 29,
+                "denominator": 31,
+                "value": 0.9354838709677419
+              },
+              "quantity_recall": {
+                "numerator": 28,
+                "denominator": 31,
+                "value": 0.9032258064516129
+              },
+              "unit_recall": {
+                "numerator": 26,
+                "denominator": 31,
+                "value": 0.8387096774193549
+              },
+              "food_precision": {
+                "numerator": 29,
+                "denominator": 32,
+                "value": 0.90625
+              },
+              "complete_extraction_correct": {
+                "numerator": 21,
+                "denominator": 27,
+                "value": 0.7777777777777778
+              },
+              "application_correct": {
+                "numerator": 23,
+                "denominator": 29,
+                "value": 0.7931034482758621
+              }
+            },
+            "catalog_sha256": "904d2b369ec318085a0e899583f295b367280ed119ae33c341eca7e96e6f0708",
+            "cases_sha256": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02"
+          },
+          "additional40": {
+            "case_count": 40,
+            "counts": {
+              "expected_items": 43,
+              "predicted_items": 45,
+              "food_correct": 43,
+              "quantity_correct": 42,
+              "unit_correct": 42,
+              "false_positives": 2,
+              "missed_items": 0,
+              "complete_extraction_correct": 37,
+              "application_correct": 37,
+              "parse_failure": 0,
+              "grounding_failure": 1,
+              "model_failure": 1
+            },
+            "rates": {
+              "food_recall": {
+                "numerator": 43,
+                "denominator": 43,
+                "value": 1.0
+              },
+              "quantity_recall": {
+                "numerator": 42,
+                "denominator": 43,
+                "value": 0.9767441860465116
+              },
+              "unit_recall": {
+                "numerator": 42,
+                "denominator": 43,
+                "value": 0.9767441860465116
+              },
+              "food_precision": {
+                "numerator": 43,
+                "denominator": 45,
+                "value": 0.9555555555555556
+              },
+              "complete_extraction_correct": {
+                "numerator": 37,
+                "denominator": 40,
+                "value": 0.925
+              },
+              "application_correct": {
+                "numerator": 37,
+                "denominator": 40,
+                "value": 0.925
+              }
+            },
+            "catalog_sha256": "b6d4eadcb84eb16629f882589d21ffab29a9ebd6f0eaf16f4fcb934f9adfdbf8",
+            "cases_sha256": "1d48ed5fac8d5dae0ba469a91d6ece5c1b65f496f549ed7a2bd637fa3b373025"
+          }
+        }
+      }
+    },
+    "calls_per_condition": 69,
+    "generation_runtime_failures": 0,
+    "source_scope": "Identical frozen source for all three conditions; not a score for the later mutable live app",
+    "original29_changes_selected_vs_control": {
+      "gains": [
+        "peanut-source-tbsp",
+        "egg-large",
+        "missing-unit",
+        "unspecified-banana"
+      ],
+      "regressions": [
+        "missing-amount",
+        "unsupported-serving"
+      ]
+    },
+    "additional40_changes_selected_vs_control": {
+      "gains": [
+        "peanut",
+        "braise-chicken",
+        "broccoli",
+        "beans"
+      ],
+      "regressions": []
+    },
+    "incorrect_complete_totals_observed": {
+      "control": {
+        "original29": 0,
+        "additional40": 0
+      },
+      "new": {
+        "original29": 0,
+        "additional40": 0
+      },
+      "final": {
+        "original29": 0,
+        "additional40": 0
+      }
+    },
+    "raw_reports": "longer-training-evaluation/"
+  },
+  "current_app_adapter": "Original selected74-update adapter retained; new699 candidate saved separately, not automatically promoted",
+  "limitations": [
+    "One training seed",
+    "Small assistant-authored application probe sets; additional set is partly repetitive",
+    "Strict source-unit scoring rejects equivalent kg-to-g conversions even with correct calorie totals",
+    "Selected699 regresses on two original cases despite improved aggregate score",
+    "No automatic serving replacement; broader realistic evaluation remains needed"
+  ],
+  "completed_training_updates": 759,
+  "selected_completed_updates": 699,
+  "selected_validation_loss": 0.005594781134277582,
+  "final_validation_loss": 0.013798664323985577,
+  "adapter_sha256": "918a3c9dc61d6c6f7a5403e9fa6af2aa30cdbd37854fb6d1aa357af981ab3c47",
+  "final_adapter_sha256": "2813f8e120fb6c263f3a9d1d448913d8c1fd91d93444ee6d1dc25ec9439ab268",
+  "execution": {
+    "started_utc": "2026-12-21T08:41:47.102680+00:00",
+    "finished_utc": "2026-12-21T09:18:43.498247+00:00",
+    "exit_code": 0
+  }
+}

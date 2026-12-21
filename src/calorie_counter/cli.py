@@ -32,7 +32,7 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument("--data", type=Path, default=Path("data/prepared"))
     train.add_argument("--output", type=Path, required=True)
     train.add_argument("--config", type=Path, default=Path("configs/lora.yaml"))
-    train.add_argument("--iters", type=int, help="Bounded pilot override, 1 to 100 updates")
+    train.add_argument("--iters", type=int, help="Training override, positive integer updates")
     return root
 
 

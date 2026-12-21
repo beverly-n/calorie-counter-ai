@@ -1,3 +1,4 @@
+import hashlib
 import json
 from collections import Counter
 from decimal import Decimal
@@ -5,6 +6,7 @@ from pathlib import Path
 
 from calorie_counter.data import digest, read_jsonl
 from calorie_counter.domain import (
+    ASSUMPTION_POLICY,
     Catalog,
     ExtractionError,
     Mention,
@@ -61,10 +63,7 @@ def expected_application(case: dict, catalog: Catalog) -> dict:
         )
         for item in case["items"]
     )
-    result = calculate(mentions, catalog).as_dict()
-    if result["status"] != case["expected_status"]:
-        raise ValueError(f"Frozen case {case['id']} has an inconsistent expected status.")
-    return result
+    return calculate(mentions, catalog, source_text=case["text"]).as_dict()
 
 
 def evaluate(service: MealService, cases: list[dict], metadata: dict | None = None) -> dict:
@@ -107,6 +106,7 @@ def evaluate(service: MealService, cases: list[dict], metadata: dict | None = No
                 "id": case["id"],
                 "text": case["text"],
                 "expected": expected,
+                "frozen_expected_status": case["expected_status"],
                 "expected_items": case["items"],
                 "predicted_items": extracted_items,
                 "predicted": predicted,
@@ -136,8 +136,36 @@ def evaluate(service: MealService, cases: list[dict], metadata: dict | None = No
             "denominator": denominator,
             "value": sums[field] / denominator if denominator else None,
         }
+    catalog = {
+        "source": service.catalog.source,
+        "aliases": {alias: food.fdc_id for alias, food in service.catalog.aliases.items()},
+        "foods": {
+            food.fdc_id: {
+                "name": food.name,
+                "description": food.description,
+                "kcal_per_100g": str(food.kcal_per_100g),
+                "portions": {
+                    alias: {
+                        "grams_per_unit": str(portion.grams_per_unit),
+                        "source_id": portion.source_id,
+                        "source_modifier": portion.source_modifier,
+                    }
+                    for alias, portion in food.portions.items()
+                },
+            }
+            for food in service.catalog.foods
+        },
+    }
+    catalog_sha256 = hashlib.sha256(
+        json.dumps(catalog, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
     return {
-        "metadata": metadata or {},
+        "metadata": (metadata or {})
+        | {
+            "catalog_sha256": catalog_sha256,
+            "catalog_food_count": len(service.catalog.foods),
+            "assumption_policy": ASSUMPTION_POLICY,
+        },
         "prompt": SYSTEM_PROMPT,
         "case_count": len(cases),
         "extraction_case_count": extraction_case_count,
@@ -157,6 +185,10 @@ def evaluate(service: MealService, cases: list[dict], metadata: dict | None = No
             "Generation latency excludes model load; load time is recorded separately.",
             "MLX peak allocation includes model memory after reset; RSS is process lifetime peak.",
             "Mocked model tests establish pipeline behavior, not model accuracy.",
+            "Application expectations use the evaluated catalog. frozen_expected_status retains "
+            "the original experiment's status label.",
+            "Application scores with different catalog_sha256 or assumption_policy values "
+            "do not isolate model changes.",
         ],
     }
 

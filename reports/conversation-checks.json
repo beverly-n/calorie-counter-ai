@@ -1,0 +1,305 @@
+{
+  "recorded_date": "2026-12-21",
+  "scope": "Selected real Qwen conversation checks, not a new frozen accuracy evaluation",
+  "condition": "Single Message implementation before supported-food panel removal and heading-only summary cleanup",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter": "artifacts/lora",
+  "source_sha256": {
+    "src/calorie_counter/app.py": "9eaf557e4dda8bfc7c6b8dcd69797db364a95a2dbb5122316592fb56b0207e9b",
+    "src/calorie_counter/conversation.py": "1cc09ff0fc5e9a0f4d9f254399f03247ffbe5f4b5b144f450c765a05413bf361"
+  },
+  "checks": [
+    {
+      "check": "initial",
+      "message": "100 g roasted chicken breast",
+      "draft": "100 g roasted chicken breast",
+      "status": "complete",
+      "total_kcal": "165.0",
+      "message_count": 2,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 165.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "roasted chicken breast",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "171477",
+          "grams": "100",
+          "kcal": "165.0",
+          "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    },
+    {
+      "check": "revised",
+      "message": "150 g cooked white rice and 200 g grilled chicken breast",
+      "draft": "150 g cooked white rice and 200 g grilled chicken breast",
+      "status": "model_error",
+      "total_kcal": null,
+      "message_count": 4,
+      "assistant_reply": [
+        {
+          "text": "Model amount or unit is not explicit for grilled chicken breast. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+      "items": []
+    },
+    {
+      "check": "retry_latest",
+      "message": "retry",
+      "draft": "150 g cooked white rice and 200 g grilled chicken breast",
+      "status": "model_error",
+      "total_kcal": null,
+      "message_count": 6,
+      "assistant_reply": [
+        {
+          "text": "Model amount or unit is not explicit for grilled chicken breast. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+      "items": []
+    },
+    {
+      "check": "corrected_after_failure",
+      "message": "150 g cooked white rice and 100 g roasted chicken breast",
+      "draft": "150 g cooked white rice and 100 g roasted chicken breast",
+      "status": "complete",
+      "total_kcal": "360.0",
+      "message_count": 8,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 360.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "cooked white rice",
+          "quantity": "150",
+          "unit": "g",
+          "fdc_id": "168878",
+          "grams": "150",
+          "kcal": "195.0",
+          "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        },
+        {
+          "food": "roasted chicken breast",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "171477",
+          "grams": "100",
+          "kcal": "165.0",
+          "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    },
+    {
+      "check": "multiline_revision",
+      "message": "100 g cooked white rice\n200 g roasted chicken breast",
+      "draft": "100 g cooked white rice\n200 g roasted chicken breast",
+      "status": "model_error",
+      "total_kcal": null,
+      "message_count": 10,
+      "assistant_reply": [
+        {
+          "text": "Model amount or unit is not explicit for roasted chicken breast. Provide grams beside each food or a supported source measure. Send the corrected full meal in Message, or retry.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+      "items": []
+    },
+    {
+      "check": "explicit_replacement",
+      "message": "replace meal with 100 g cooked white rice",
+      "draft": "100 g cooked white rice",
+      "status": "complete",
+      "total_kcal": "130.0",
+      "message_count": 12,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 130.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "cooked white rice",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "168878",
+          "grams": "100",
+          "kcal": "130.0",
+          "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    },
+    {
+      "check": "reset",
+      "message": "start over",
+      "draft": "",
+      "status": null,
+      "total_kcal": null,
+      "message_count": 0,
+      "assistant_reply": [],
+      "raw_model_output": null,
+      "items": []
+    },
+    {
+      "check": "new_initial",
+      "message": "500 g chicken breast",
+      "draft": "500 g chicken breast",
+      "status": "incomplete",
+      "total_kcal": null,
+      "message_count": 2,
+      "assistant_reply": [
+        {
+          "text": "How was item 1 (chicken breast) prepared? Choose raw, roasted, grilled, stewed, braised, fried, rotisserie. Chicken entries cover meat only, without skin, breading or sauces.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 500, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "chicken breast",
+          "quantity": "500",
+          "unit": "g",
+          "fdc_id": null,
+          "grams": null,
+          "kcal": null,
+          "source_description": null,
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+        }
+      ]
+    },
+    {
+      "check": "preparation",
+      "message": "roasted",
+      "draft": "500 g roasted chicken breast",
+      "status": "complete",
+      "total_kcal": "825.0",
+      "message_count": 4,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 825.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"roasted chicken breast\", \"quantity\": 500, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "roasted chicken breast",
+          "quantity": "500",
+          "unit": "g",
+          "fdc_id": "171477",
+          "grams": "500",
+          "kcal": "825.0",
+          "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    },
+    {
+      "check": "raw_replacement",
+      "message": "500 g raw chicken breast",
+      "draft": "500 g raw chicken breast",
+      "status": "complete",
+      "total_kcal": "600.0",
+      "message_count": 6,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 600.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"raw chicken breast\", \"quantity\": 500, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "raw chicken breast",
+          "quantity": "500",
+          "unit": "g",
+          "fdc_id": "171077",
+          "grams": "500",
+          "kcal": "600.0",
+          "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    },
+    {
+      "check": "reset_again",
+      "message": "new meal",
+      "draft": "",
+      "status": null,
+      "total_kcal": null,
+      "message_count": 0,
+      "assistant_reply": [],
+      "raw_model_output": null,
+      "items": []
+    },
+    {
+      "check": "separate_session",
+      "message": "100 g cooked white rice",
+      "draft": "100 g cooked white rice",
+      "status": "complete",
+      "total_kcal": "130.0",
+      "message_count": 2,
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 130.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "items": [
+        {
+          "food": "cooked white rice",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "168878",
+          "grams": "100",
+          "kcal": "130.0",
+          "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "Revised descriptions and retry retained the newest draft rather than restoring the original meal.",
+    "Both reported mixed-meal failures remain model_error with no total; retaining the draft is a state-management success, not correct extraction.",
+    "The corrected meal, explicit replacement, reset, preparation replies and isolated session returned the recorded results.",
+    "These selected calls do not establish general model or multi-turn accuracy."
+  ]
+}

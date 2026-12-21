@@ -221,18 +221,71 @@ def test_evaluation_reports_correct_meal_and_input_error_with_raw_outputs(tmp_pa
     assert json.loads((tmp_path / "out/result.json").read_text())["case_count"] == 2
 
 
-def test_frozen_statuses_are_consistent_and_hash_matches():
+def test_frozen_statuses_are_consistent_with_original_catalog_and_hash_matches():
     from calorie_counter.data import digest, read_jsonl
     from calorie_counter.domain import Catalog
 
     path = Path("data/heldout.jsonl")
     assert digest(path) == Path("data/heldout.sha256").read_text().split()[0]
+    snapshot = Path("data/evaluation-catalog-v1.json")
+    assert digest(snapshot) == "975abd5465a901349ee904c3c47edbfc2aab0630e5343c585f3609f4626a4d43"
+    original = Catalog(json.loads(snapshot.read_text()))
     for case in read_jsonl(path):
-        assert expected_application(case, Catalog.bundled())["status"] == case["expected_status"]
-    with pytest.raises(ValueError):
-        expected_application(
-            {"id": "bad", "items": [item()], "expected_status": "incomplete"}, Catalog.bundled()
-        )
+        assert expected_application(case, original)["status"] == case["expected_status"]
+
+
+def test_expanded_catalog_scores_current_calculation_and_retains_frozen_status():
+    from calorie_counter.data import read_jsonl
+    from calorie_counter.domain import Catalog
+
+    case = next(c for c in read_jsonl(Path("data/heldout.jsonl")) if c["id"] == "mixed-preparation")
+    original = Catalog(json.loads(Path("data/evaluation-catalog-v1.json").read_text()))
+    assert expected_application(case, original)["status"] == "incomplete"
+    assert expected_application(case, original)["known_subtotal_kcal"] == "95.7"
+    current_expected = expected_application(case, Catalog.bundled())
+    assert current_expected["status"] == "complete"
+    assert current_expected["total_kcal"] == "228.5"
+    service = MealService(FixedModel(json.dumps({"items": case["items"]})))
+    report = evaluate(service, [case])
+    assert report["cases"][0]["frozen_expected_status"] == "incomplete"
+    assert report["cases"][0]["expected"]["status"] == "complete"
+    assert report["counts"]["application_correct"] == 1
+    assert report["metadata"]["catalog_food_count"] == 124
+    assert len(report["metadata"]["catalog_sha256"]) == 64
+
+
+def test_evaluation_catalog_fingerprint_tracks_data_and_aliases_not_order():
+    from copy import deepcopy
+
+    from calorie_counter.domain import Catalog
+
+    data = json.loads(Path("data/evaluation-catalog-v1.json").read_text())
+
+    def fingerprint(source):
+        return evaluate(MealService(FixedModel("unused"), Catalog(source)), [])["metadata"][
+            "catalog_sha256"
+        ]
+
+    original = fingerprint(data)
+    reordered = deepcopy(data)
+    reordered["foods"].reverse()
+    for food in reordered["foods"]:
+        food["aliases"].reverse()
+        food["portions"].reverse()
+    assert fingerprint(reordered) == original
+    for change in ["energy", "alias", "portion", "description", "source"]:
+        changed = deepcopy(data)
+        if change == "energy":
+            changed["foods"][0]["kcal_per_100g"] = "999"
+        elif change == "alias":
+            changed["foods"][0]["aliases"].append("alternate oats alias")
+        elif change == "portion":
+            changed["foods"][0]["portions"][0]["source_grams"] = "999"
+        elif change == "description":
+            changed["foods"][0]["description"] += " changed"
+        else:
+            changed["source"] = "different source"
+        assert fingerprint(changed) != original
 
 
 def test_taste_selection_rejects_broken_spans_and_ambiguous_lines(tmp_path, monkeypatch):
@@ -277,3 +330,25 @@ def test_taste_selection_rejects_broken_spans_and_ambiguous_lines(tmp_path, monk
     assert counts["complex_lines"] == 1
     assert counts["unannotated_or_overlapping_lines"] == 1
     assert counts["ambiguous_quantity_lines"] == 1
+
+
+def test_evaluation_uses_original_text_for_the_assumption_policy():
+    from calorie_counter.domain import ASSUMPTION_POLICY, Catalog
+
+    case = {
+        "id": "bare-chicken",
+        "text": "100 g chicken breast",
+        "items": [{"food": "chicken breast", "quantity": 100, "unit": "g"}],
+        "expected_status": "incomplete",
+    }
+    result = expected_application(case, Catalog.bundled())
+    assert result["status"] == "complete"
+    assert result["total_kcal"] == "120.0"
+    assert "Assumed raw weight" in result["items"][0]["assumption"]
+    service = MealService(FixedModel(json.dumps({"items": case["items"]})))
+    report = evaluate(service, [case], {"assumption_policy": "caller-cannot-spoof"})
+    assert report["metadata"]["assumption_policy"] == ASSUMPTION_POLICY
+    assert report["cases"][0]["frozen_expected_status"] == "incomplete"
+    assert report["counts"]["application_correct"] == 1
+    cooked = case | {"text": "100 g cooked chicken breast"}
+    assert expected_application(cooked, Catalog.bundled())["status"] == "incomplete"

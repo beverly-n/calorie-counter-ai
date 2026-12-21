@@ -1,0 +1,62 @@
+{
+  "recorded_date": "2026-12-21",
+  "scope": "Two selected real-Qwen checks of exact chicken preparation order; not general language accuracy",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter_sha256": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+  "domain_sha256": "3f89f4afbbc3e3b035a22ef1d59a6e12225e7eff7224c5387dda0ac193288262",
+  "source_catalog_sha256": "c07388e0b0bd314b73fbba7ad6a72c9f8cf39bda8def5756e6b4a75c588b1c02",
+  "checks": [
+    {
+      "input": "100 g chicken breast grilled",
+      "status": "complete",
+      "total_kcal": "151.0",
+      "items": [
+        {
+          "food": "chicken breast grilled",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "171534",
+          "grams": "100",
+          "kcal": "151.0",
+          "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"chicken breast grilled\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 151.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "input": "100 g grilled chicken breast",
+      "status": "complete",
+      "total_kcal": "151.0",
+      "items": [
+        {
+          "food": "grilled chicken breast",
+          "quantity": "100",
+          "unit": "g",
+          "fdc_id": "171534",
+          "grams": "100",
+          "kcal": "151.0",
+          "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "source_portion_id": null,
+          "assumption": null,
+          "uncounted_reason": null
+        }
+      ],
+      "raw_model_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+      "assistant_reply": [
+        {
+          "text": "Estimated total: 151.0 kcal. Review the current meal; send a correction or full revised meal in Message.",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

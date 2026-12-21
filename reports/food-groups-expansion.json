@@ -1,0 +1,1298 @@
+{
+  "scope": "Saved USDA source coverage and deterministic arithmetic, not model accuracy",
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "original_catalog_sha256": "c07388e0b0bd314b73fbba7ad6a72c9f8cf39bda8def5756e6b4a75c588b1c02",
+  "original_45_rows_sha256": "718d39f7bc443c110442b9b4d5679709c2f7081097cf77e1ba98dee15cb6d58f",
+  "original_food_count": 45,
+  "added_food_count": 79,
+  "catalog_food_count": 124,
+  "groups": {
+    "beef": 6,
+    "pork": 8,
+    "other protein": 8,
+    "fruit": 13,
+    "vegetable": 20,
+    "grain or starch": 10,
+    "dairy": 8,
+    "nuts and fats": 6
+  },
+  "portion_policy": "All additions require explicit g/kg; portions empty. No live lookup.",
+  "added_foods": [
+    {
+      "fdc_id": "172173",
+      "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+      "name": "raw boneless beef top sirloin cap steak lean only",
+      "aliases": [
+        "raw boneless beef top sirloin cap steak lean only",
+        "raw lean beef sirloin cap steak"
+      ],
+      "kcal_per_100g": "134",
+      "energy_record_id": "1673681",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "134",
+      "probe_alias": "raw lean beef sirloin cap steak"
+    },
+    {
+      "fdc_id": "172170",
+      "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, cooked, grilled",
+      "name": "grilled boneless beef top sirloin cap steak lean only",
+      "aliases": [
+        "grilled boneless beef top sirloin cap steak lean only",
+        "grilled lean beef sirloin cap steak"
+      ],
+      "kcal_per_100g": "181",
+      "energy_record_id": "1673409",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "181",
+      "probe_alias": "grilled lean beef sirloin cap steak"
+    },
+    {
+      "fdc_id": "170839",
+      "description": "Beef, rib eye steak/roast, boneless, lip-on, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+      "name": "raw boneless beef ribeye lip-on lean only",
+      "aliases": [
+        "raw boneless beef ribeye lip-on lean only",
+        "raw lean beef ribeye lip-on"
+      ],
+      "kcal_per_100g": "156",
+      "energy_record_id": "1558260",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "156",
+      "probe_alias": "raw lean beef ribeye lip-on"
+    },
+    {
+      "fdc_id": "171209",
+      "description": "Beef, rib eye steak, boneless, lip-on, separable lean only, trimmed to 1/8\" fat, all grades, cooked, grilled",
+      "name": "grilled boneless beef ribeye lip-on lean only",
+      "aliases": [
+        "grilled boneless beef ribeye lip-on lean only",
+        "grilled lean beef ribeye lip-on"
+      ],
+      "kcal_per_100g": "207",
+      "energy_record_id": "1589887",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "207",
+      "probe_alias": "grilled lean beef ribeye lip-on"
+    },
+    {
+      "fdc_id": "171767",
+      "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, raw",
+      "name": "raw boneless beef tenderloin steak lean only",
+      "aliases": [
+        "raw boneless beef tenderloin steak lean only",
+        "raw lean beef tenderloin steak"
+      ],
+      "kcal_per_100g": "139",
+      "energy_record_id": "1638406",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "139",
+      "probe_alias": "raw lean beef tenderloin steak"
+    },
+    {
+      "fdc_id": "170641",
+      "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled",
+      "name": "grilled boneless beef tenderloin steak lean only",
+      "aliases": [
+        "grilled boneless beef tenderloin steak lean only",
+        "grilled lean beef tenderloin steak"
+      ],
+      "kcal_per_100g": "198",
+      "energy_record_id": "1540578",
+      "portions": [],
+      "food_group": "beef",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "198",
+      "probe_alias": "grilled lean beef tenderloin steak"
+    },
+    {
+      "fdc_id": "168249",
+      "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "name": "raw pork tenderloin lean only",
+      "aliases": [
+        "raw pork tenderloin lean only",
+        "raw lean pork tenderloin"
+      ],
+      "kcal_per_100g": "109",
+      "energy_record_id": "1342518",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "109",
+      "probe_alias": "raw lean pork tenderloin"
+    },
+    {
+      "fdc_id": "168250",
+      "description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+      "name": "roasted pork tenderloin lean only",
+      "aliases": [
+        "roasted pork tenderloin lean only",
+        "roasted lean pork tenderloin"
+      ],
+      "kcal_per_100g": "143",
+      "energy_record_id": "1342638",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "143",
+      "probe_alias": "roasted lean pork tenderloin"
+    },
+    {
+      "fdc_id": "168263",
+      "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, raw",
+      "name": "raw boneless pork center loin chop lean only",
+      "aliases": [
+        "raw boneless pork center loin chop lean only",
+        "raw lean boneless pork center loin chop"
+      ],
+      "kcal_per_100g": "123",
+      "energy_record_id": "1344026",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "123",
+      "probe_alias": "raw lean boneless pork center loin chop"
+    },
+    {
+      "fdc_id": "168285",
+      "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, cooked, pan-broiled",
+      "name": "pan-broiled boneless pork center loin chop lean only",
+      "aliases": [
+        "pan-broiled boneless pork center loin chop lean only",
+        "pan-broiled lean boneless pork center loin chop"
+      ],
+      "kcal_per_100g": "162",
+      "energy_record_id": "1345763",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "162",
+      "probe_alias": "pan-broiled lean boneless pork center loin chop"
+    },
+    {
+      "fdc_id": "168372",
+      "description": "Pork, ground, 84% lean / 16% fat, raw",
+      "name": "raw 84% lean ground pork",
+      "aliases": [
+        "raw 84% lean ground pork",
+        "raw 84/16 ground pork"
+      ],
+      "kcal_per_100g": "218",
+      "energy_record_id": "1355054",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "218",
+      "probe_alias": "raw 84/16 ground pork"
+    },
+    {
+      "fdc_id": "169192",
+      "description": "Pork, ground, 84% lean / 16% fat, cooked, crumbles",
+      "name": "cooked 84% lean ground pork crumbles",
+      "aliases": [
+        "cooked 84% lean ground pork crumbles",
+        "cooked 84/16 ground pork crumbles"
+      ],
+      "kcal_per_100g": "289",
+      "energy_record_id": "1422513",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "289",
+      "probe_alias": "cooked 84/16 ground pork crumbles"
+    },
+    {
+      "fdc_id": "167871",
+      "description": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+      "name": "roasted boneless extra lean ham approximately 5% fat",
+      "aliases": [
+        "roasted boneless extra lean ham approximately 5% fat",
+        "roasted boneless 5% fat ham"
+      ],
+      "kcal_per_100g": "145",
+      "energy_record_id": "1312387",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "145",
+      "probe_alias": "roasted boneless 5% fat ham"
+    },
+    {
+      "fdc_id": "168322",
+      "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+      "name": "pan-fried pre-sliced pork bacon",
+      "aliases": [
+        "pan-fried pre-sliced pork bacon",
+        "pan-fried sliced pork bacon"
+      ],
+      "kcal_per_100g": "468",
+      "energy_record_id": "1349299",
+      "portions": [],
+      "food_group": "pork",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "468",
+      "probe_alias": "pan-fried sliced pork bacon"
+    },
+    {
+      "fdc_id": "171098",
+      "description": "Turkey, whole, breast, meat only, raw",
+      "name": "raw whole-bird turkey breast meat only",
+      "aliases": [
+        "raw whole-bird turkey breast meat only",
+        "raw turkey breast meat only"
+      ],
+      "kcal_per_100g": "114",
+      "energy_record_id": "1580264",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "114",
+      "probe_alias": "raw turkey breast meat only"
+    },
+    {
+      "fdc_id": "171496",
+      "description": "Turkey, whole, breast, meat only, cooked, roasted",
+      "name": "roasted whole-bird turkey breast meat only",
+      "aliases": [
+        "roasted whole-bird turkey breast meat only",
+        "roasted turkey breast meat only"
+      ],
+      "kcal_per_100g": "147",
+      "energy_record_id": "1615214",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "147",
+      "probe_alias": "roasted turkey breast meat only"
+    },
+    {
+      "fdc_id": "175179",
+      "description": "Crustaceans, shrimp, raw",
+      "name": "raw shrimp",
+      "aliases": [
+        "raw shrimp"
+      ],
+      "kcal_per_100g": "85",
+      "energy_record_id": "1919169",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "85",
+      "probe_alias": "raw shrimp"
+    },
+    {
+      "fdc_id": "175180",
+      "description": "Crustaceans, shrimp, cooked",
+      "name": "cooked shrimp",
+      "aliases": [
+        "cooked shrimp"
+      ],
+      "kcal_per_100g": "99",
+      "energy_record_id": "1919270",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "99",
+      "probe_alias": "cooked shrimp"
+    },
+    {
+      "fdc_id": "171955",
+      "description": "Fish, cod, Atlantic, raw",
+      "name": "raw Atlantic cod",
+      "aliases": [
+        "raw Atlantic cod"
+      ],
+      "kcal_per_100g": "82",
+      "energy_record_id": "1653393",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "82",
+      "probe_alias": "raw Atlantic cod"
+    },
+    {
+      "fdc_id": "171956",
+      "description": "Fish, cod, Atlantic, cooked, dry heat",
+      "name": "dry-heat cooked Atlantic cod",
+      "aliases": [
+        "dry-heat cooked Atlantic cod"
+      ],
+      "kcal_per_100g": "105",
+      "energy_record_id": "1653493",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "105",
+      "probe_alias": "dry-heat cooked Atlantic cod"
+    },
+    {
+      "fdc_id": "172475",
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "name": "raw firm tofu prepared with calcium sulfate",
+      "aliases": [
+        "raw firm tofu prepared with calcium sulfate",
+        "raw calcium-sulfate firm tofu"
+      ],
+      "kcal_per_100g": "144",
+      "energy_record_id": "1698051",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "144",
+      "probe_alias": "raw calcium-sulfate firm tofu"
+    },
+    {
+      "fdc_id": "173757",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "name": "boiled chickpeas without salt",
+      "aliases": [
+        "boiled chickpeas without salt",
+        "boiled garbanzo beans without salt"
+      ],
+      "kcal_per_100g": "164",
+      "energy_record_id": "1804150",
+      "portions": [],
+      "food_group": "other protein",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "164",
+      "probe_alias": "boiled chickpeas without salt"
+    },
+    {
+      "fdc_id": "169118",
+      "description": "Pears, raw",
+      "name": "raw pear",
+      "aliases": [
+        "raw pear",
+        "pear",
+        "pears",
+        "raw pears"
+      ],
+      "kcal_per_100g": "57",
+      "energy_record_id": "1414746",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "57",
+      "probe_alias": "pear"
+    },
+    {
+      "fdc_id": "169928",
+      "description": "Peaches, yellow, raw",
+      "name": "raw yellow peach",
+      "aliases": [
+        "raw yellow peach",
+        "peach",
+        "peaches",
+        "raw peach"
+      ],
+      "kcal_per_100g": "39",
+      "energy_record_id": "1480608",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "39",
+      "probe_alias": "peach"
+    },
+    {
+      "fdc_id": "169910",
+      "description": "Mangos, raw",
+      "name": "raw mango",
+      "aliases": [
+        "raw mango",
+        "mango",
+        "mangos",
+        "mangoes"
+      ],
+      "kcal_per_100g": "60",
+      "energy_record_id": "1479085",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "60",
+      "probe_alias": "mango"
+    },
+    {
+      "fdc_id": "169124",
+      "description": "Pineapple, raw, all varieties",
+      "name": "raw pineapple",
+      "aliases": [
+        "raw pineapple",
+        "pineapple"
+      ],
+      "kcal_per_100g": "50",
+      "energy_record_id": "1415319",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "50",
+      "probe_alias": "pineapple"
+    },
+    {
+      "fdc_id": "167765",
+      "description": "Watermelon, raw",
+      "name": "raw watermelon",
+      "aliases": [
+        "raw watermelon",
+        "watermelon"
+      ],
+      "kcal_per_100g": "30",
+      "energy_record_id": "1303457",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "30",
+      "probe_alias": "watermelon"
+    },
+    {
+      "fdc_id": "169092",
+      "description": "Melons, cantaloupe, raw",
+      "name": "raw cantaloupe",
+      "aliases": [
+        "raw cantaloupe",
+        "cantaloupe"
+      ],
+      "kcal_per_100g": "34",
+      "energy_record_id": "1412516",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "34",
+      "probe_alias": "cantaloupe"
+    },
+    {
+      "fdc_id": "168153",
+      "description": "Kiwifruit, green, raw",
+      "name": "raw green kiwifruit",
+      "aliases": [
+        "raw green kiwifruit",
+        "kiwi",
+        "kiwifruit",
+        "raw kiwi"
+      ],
+      "kcal_per_100g": "61",
+      "energy_record_id": "1334471",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "61",
+      "probe_alias": "kiwi"
+    },
+    {
+      "fdc_id": "167755",
+      "description": "Raspberries, raw",
+      "name": "raw raspberries",
+      "aliases": [
+        "raw raspberries",
+        "raspberry",
+        "raspberries"
+      ],
+      "kcal_per_100g": "52",
+      "energy_record_id": "1302621",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "52",
+      "probe_alias": "raspberry"
+    },
+    {
+      "fdc_id": "173946",
+      "description": "Blackberries, raw",
+      "name": "raw blackberries",
+      "aliases": [
+        "raw blackberries",
+        "blackberry",
+        "blackberries"
+      ],
+      "kcal_per_100g": "43",
+      "energy_record_id": "1818132",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "43",
+      "probe_alias": "blackberry"
+    },
+    {
+      "fdc_id": "171719",
+      "description": "Cherries, sweet, raw",
+      "name": "raw sweet cherries",
+      "aliases": [
+        "raw sweet cherries",
+        "sweet cherries"
+      ],
+      "kcal_per_100g": "63",
+      "energy_record_id": "1633845",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "63",
+      "probe_alias": "sweet cherries"
+    },
+    {
+      "fdc_id": "173033",
+      "description": "Grapefruit, raw, pink and red and white, all areas",
+      "name": "raw grapefruit",
+      "aliases": [
+        "raw grapefruit",
+        "grapefruit"
+      ],
+      "kcal_per_100g": "32",
+      "energy_record_id": "1743680",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "32",
+      "probe_alias": "grapefruit"
+    },
+    {
+      "fdc_id": "169911",
+      "description": "Melons, honeydew, raw",
+      "name": "raw honeydew melon",
+      "aliases": [
+        "raw honeydew melon",
+        "honeydew",
+        "honeydew melon"
+      ],
+      "kcal_per_100g": "36",
+      "energy_record_id": "1479184",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "36",
+      "probe_alias": "honeydew"
+    },
+    {
+      "fdc_id": "169949",
+      "description": "Plums, raw",
+      "name": "raw plum",
+      "aliases": [
+        "raw plum",
+        "plum",
+        "plums"
+      ],
+      "kcal_per_100g": "46",
+      "energy_record_id": "1482263",
+      "portions": [],
+      "food_group": "fruit",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "46",
+      "probe_alias": "plum"
+    },
+    {
+      "fdc_id": "170457",
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "name": "raw ripe red tomato",
+      "aliases": [
+        "raw ripe red tomato",
+        "raw red tomato",
+        "raw tomato"
+      ],
+      "kcal_per_100g": "18",
+      "energy_record_id": "1525334",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "18",
+      "probe_alias": "raw tomato"
+    },
+    {
+      "fdc_id": "168409",
+      "description": "Cucumber, with peel, raw",
+      "name": "raw cucumber with peel",
+      "aliases": [
+        "raw cucumber with peel"
+      ],
+      "kcal_per_100g": "15",
+      "energy_record_id": "1358224",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "15",
+      "probe_alias": "raw cucumber with peel"
+    },
+    {
+      "fdc_id": "169247",
+      "description": "Lettuce, cos or romaine, raw",
+      "name": "raw romaine lettuce",
+      "aliases": [
+        "raw romaine lettuce"
+      ],
+      "kcal_per_100g": "17",
+      "energy_record_id": "1426989",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "17",
+      "probe_alias": "raw romaine lettuce"
+    },
+    {
+      "fdc_id": "169248",
+      "description": "Lettuce, iceberg (includes crisphead types), raw",
+      "name": "raw iceberg lettuce",
+      "aliases": [
+        "raw iceberg lettuce"
+      ],
+      "kcal_per_100g": "14",
+      "energy_record_id": "1427072",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "14",
+      "probe_alias": "raw iceberg lettuce"
+    },
+    {
+      "fdc_id": "170108",
+      "description": "Peppers, sweet, red, raw",
+      "name": "raw red sweet pepper",
+      "aliases": [
+        "raw red sweet pepper",
+        "raw red bell pepper"
+      ],
+      "kcal_per_100g": "26",
+      "energy_record_id": "1495485",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "26",
+      "probe_alias": "raw red bell pepper"
+    },
+    {
+      "fdc_id": "170427",
+      "description": "Peppers, sweet, green, raw",
+      "name": "raw green sweet pepper",
+      "aliases": [
+        "raw green sweet pepper",
+        "raw green bell pepper"
+      ],
+      "kcal_per_100g": "20",
+      "energy_record_id": "1522939",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "20",
+      "probe_alias": "raw green bell pepper"
+    },
+    {
+      "fdc_id": "170000",
+      "description": "Onions, raw",
+      "name": "raw onion",
+      "aliases": [
+        "raw onion",
+        "raw onions"
+      ],
+      "kcal_per_100g": "40",
+      "energy_record_id": "1486615",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "40",
+      "probe_alias": "raw onion"
+    },
+    {
+      "fdc_id": "169975",
+      "description": "Cabbage, raw",
+      "name": "raw cabbage",
+      "aliases": [
+        "raw cabbage"
+      ],
+      "kcal_per_100g": "25",
+      "energy_record_id": "1484446",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "25",
+      "probe_alias": "raw cabbage"
+    },
+    {
+      "fdc_id": "169986",
+      "description": "Cauliflower, raw",
+      "name": "raw cauliflower",
+      "aliases": [
+        "raw cauliflower"
+      ],
+      "kcal_per_100g": "25",
+      "energy_record_id": "1485412",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "25",
+      "probe_alias": "raw cauliflower"
+    },
+    {
+      "fdc_id": "170397",
+      "description": "Cauliflower, cooked, boiled, drained, without salt",
+      "name": "boiled drained cauliflower without salt",
+      "aliases": [
+        "boiled drained cauliflower without salt",
+        "boiled cauliflower without salt"
+      ],
+      "kcal_per_100g": "23",
+      "energy_record_id": "1520349",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "23",
+      "probe_alias": "boiled cauliflower without salt"
+    },
+    {
+      "fdc_id": "169291",
+      "description": "Squash, summer, zucchini, includes skin, raw",
+      "name": "raw zucchini with skin",
+      "aliases": [
+        "raw zucchini with skin"
+      ],
+      "kcal_per_100g": "17",
+      "energy_record_id": "1430546",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "17",
+      "probe_alias": "raw zucchini with skin"
+    },
+    {
+      "fdc_id": "169292",
+      "description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+      "name": "boiled drained zucchini with skin without salt",
+      "aliases": [
+        "boiled drained zucchini with skin without salt",
+        "boiled zucchini with skin without salt"
+      ],
+      "kcal_per_100g": "15",
+      "energy_record_id": "1430718",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "15",
+      "probe_alias": "boiled zucchini with skin without salt"
+    },
+    {
+      "fdc_id": "169251",
+      "description": "Mushrooms, white, raw",
+      "name": "raw white mushrooms",
+      "aliases": [
+        "raw white mushrooms"
+      ],
+      "kcal_per_100g": "22",
+      "energy_record_id": "1427429",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "22",
+      "probe_alias": "raw white mushrooms"
+    },
+    {
+      "fdc_id": "169252",
+      "description": "Mushrooms, white, cooked, boiled, drained, without salt",
+      "name": "boiled drained white mushrooms without salt",
+      "aliases": [
+        "boiled drained white mushrooms without salt",
+        "boiled white mushrooms without salt"
+      ],
+      "kcal_per_100g": "28",
+      "energy_record_id": "1427509",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "28",
+      "probe_alias": "boiled white mushrooms without salt"
+    },
+    {
+      "fdc_id": "168389",
+      "description": "Asparagus, raw",
+      "name": "raw asparagus",
+      "aliases": [
+        "raw asparagus"
+      ],
+      "kcal_per_100g": "20",
+      "energy_record_id": "1356754",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "20",
+      "probe_alias": "raw asparagus"
+    },
+    {
+      "fdc_id": "168390",
+      "description": "Asparagus, cooked, boiled, drained",
+      "name": "boiled drained asparagus",
+      "aliases": [
+        "boiled drained asparagus",
+        "boiled asparagus"
+      ],
+      "kcal_per_100g": "22",
+      "energy_record_id": "1356829",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "22",
+      "probe_alias": "boiled asparagus"
+    },
+    {
+      "fdc_id": "170420",
+      "description": "Peas, green, cooked, boiled, drained, without salt",
+      "name": "boiled drained green peas without salt",
+      "aliases": [
+        "boiled drained green peas without salt",
+        "boiled green peas without salt"
+      ],
+      "kcal_per_100g": "84",
+      "energy_record_id": "1522327",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "84",
+      "probe_alias": "boiled green peas without salt"
+    },
+    {
+      "fdc_id": "169999",
+      "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "name": "boiled drained yellow sweet corn without salt",
+      "aliases": [
+        "boiled drained yellow sweet corn without salt",
+        "boiled yellow sweet corn without salt"
+      ],
+      "kcal_per_100g": "96",
+      "energy_record_id": "1486476",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "96",
+      "probe_alias": "boiled yellow sweet corn without salt"
+    },
+    {
+      "fdc_id": "169141",
+      "description": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "name": "boiled drained green beans without salt",
+      "aliases": [
+        "boiled drained green beans without salt",
+        "boiled green beans without salt"
+      ],
+      "kcal_per_100g": "35",
+      "energy_record_id": "1416643",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "35",
+      "probe_alias": "boiled green beans without salt"
+    },
+    {
+      "fdc_id": "169225",
+      "description": "Cucumber, peeled, raw",
+      "name": "raw peeled cucumber",
+      "aliases": [
+        "raw peeled cucumber"
+      ],
+      "kcal_per_100g": "10",
+      "energy_record_id": "1425168",
+      "portions": [],
+      "food_group": "vegetable",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "10",
+      "probe_alias": "raw peeled cucumber"
+    },
+    {
+      "fdc_id": "169704",
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "name": "cooked long-grain brown rice",
+      "aliases": [
+        "cooked long-grain brown rice",
+        "cooked brown rice"
+      ],
+      "kcal_per_100g": "123",
+      "energy_record_id": "1462903",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "123",
+      "probe_alias": "cooked brown rice"
+    },
+    {
+      "fdc_id": "168917",
+      "description": "Quinoa, cooked",
+      "name": "cooked quinoa",
+      "aliases": [
+        "cooked quinoa"
+      ],
+      "kcal_per_100g": "120",
+      "energy_record_id": "1398958",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "120",
+      "probe_alias": "cooked quinoa"
+    },
+    {
+      "fdc_id": "169700",
+      "description": "Couscous, cooked",
+      "name": "cooked couscous",
+      "aliases": [
+        "cooked couscous"
+      ],
+      "kcal_per_100g": "112",
+      "energy_record_id": "1462471",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "112",
+      "probe_alias": "cooked couscous"
+    },
+    {
+      "fdc_id": "170287",
+      "description": "Bulgur, cooked",
+      "name": "cooked bulgur",
+      "aliases": [
+        "cooked bulgur"
+      ],
+      "kcal_per_100g": "83",
+      "energy_record_id": "1509820",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "83",
+      "probe_alias": "cooked bulgur"
+    },
+    {
+      "fdc_id": "170285",
+      "description": "Barley, pearled, cooked",
+      "name": "cooked pearled barley",
+      "aliases": [
+        "cooked pearled barley"
+      ],
+      "kcal_per_100g": "123",
+      "energy_record_id": "1509591",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "123",
+      "probe_alias": "cooked pearled barley"
+    },
+    {
+      "fdc_id": "168483",
+      "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "name": "baked sweet potato flesh without salt",
+      "aliases": [
+        "baked sweet potato flesh without salt",
+        "baked sweet potato flesh no salt"
+      ],
+      "kcal_per_100g": "90",
+      "energy_record_id": "1364254",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "90",
+      "probe_alias": "baked sweet potato flesh no salt"
+    },
+    {
+      "fdc_id": "168484",
+      "description": "Sweet potato, cooked, boiled, without skin",
+      "name": "boiled peeled sweet potato without salt",
+      "aliases": [
+        "boiled peeled sweet potato without salt",
+        "boiled peeled sweet potato no salt"
+      ],
+      "kcal_per_100g": "76",
+      "energy_record_id": "1364346",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "76",
+      "probe_alias": "boiled peeled sweet potato no salt"
+    },
+    {
+      "fdc_id": "174924",
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "name": "commercial white bread untoasted",
+      "aliases": [
+        "commercial white bread untoasted",
+        "untoasted white bread"
+      ],
+      "kcal_per_100g": "266",
+      "energy_record_id": "1898820",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "266",
+      "probe_alias": "untoasted white bread"
+    },
+    {
+      "fdc_id": "175036",
+      "description": "Tortillas, ready-to-bake or -fry, corn",
+      "name": "ready-to-bake or fry corn tortilla",
+      "aliases": [
+        "ready-to-bake or fry corn tortilla",
+        "unbaked corn tortilla"
+      ],
+      "kcal_per_100g": "218",
+      "energy_record_id": "1908719",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "218",
+      "probe_alias": "unbaked corn tortilla"
+    },
+    {
+      "fdc_id": "174899",
+      "description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+      "name": "plain enriched bagel with calcium propionate untoasted",
+      "aliases": [
+        "plain enriched bagel with calcium propionate untoasted",
+        "plain enriched untoasted bagel"
+      ],
+      "kcal_per_100g": "264",
+      "energy_record_id": "1896569",
+      "portions": [],
+      "food_group": "grain or starch",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "264",
+      "probe_alias": "plain enriched untoasted bagel"
+    },
+    {
+      "fdc_id": "171269",
+      "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+      "name": "skim milk with vitamins A and D",
+      "aliases": [
+        "skim milk with vitamins A and D",
+        "skim milk",
+        "nonfat milk"
+      ],
+      "kcal_per_100g": "34",
+      "energy_record_id": "1596075",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Fluid milk at the specified fat level, with added vitamins A and D; no dry, evaporated, sweetened or protein-fortified variants.",
+      "expected_kcal_100g": "34",
+      "probe_alias": "skim milk"
+    },
+    {
+      "fdc_id": "170872",
+      "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
+      "name": "1% milk with vitamins A and D",
+      "aliases": [
+        "1% milk with vitamins A and D",
+        "1% milk",
+        "1% fat milk"
+      ],
+      "kcal_per_100g": "42",
+      "energy_record_id": "1561333",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Fluid milk at the specified fat level, with added vitamins A and D; no dry, evaporated, sweetened or protein-fortified variants.",
+      "expected_kcal_100g": "42",
+      "probe_alias": "1% milk"
+    },
+    {
+      "fdc_id": "171267",
+      "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+      "name": "2% milk with vitamins A and D",
+      "aliases": [
+        "2% milk with vitamins A and D",
+        "2% milk",
+        "2% fat milk"
+      ],
+      "kcal_per_100g": "50",
+      "energy_record_id": "1595921",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Fluid milk at the specified fat level, with added vitamins A and D; no dry, evaporated, sweetened or protein-fortified variants.",
+      "expected_kcal_100g": "50",
+      "probe_alias": "2% milk"
+    },
+    {
+      "fdc_id": "170887",
+      "description": "Yogurt, plain, skim milk",
+      "name": "plain skim-milk yogurt",
+      "aliases": [
+        "plain skim-milk yogurt",
+        "plain nonfat yogurt"
+      ],
+      "kcal_per_100g": "56",
+      "energy_record_id": "1562725",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "56",
+      "probe_alias": "plain nonfat yogurt"
+    },
+    {
+      "fdc_id": "170894",
+      "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "name": "plain nonfat Greek yogurt",
+      "aliases": [
+        "plain nonfat Greek yogurt"
+      ],
+      "kcal_per_100g": "59",
+      "energy_record_id": "1563371",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "59",
+      "probe_alias": "plain nonfat Greek yogurt"
+    },
+    {
+      "fdc_id": "173414",
+      "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+      "name": "cheddar cheese",
+      "aliases": [
+        "cheddar cheese"
+      ],
+      "kcal_per_100g": "403",
+      "energy_record_id": "1776804",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "403",
+      "probe_alias": "cheddar cheese"
+    },
+    {
+      "fdc_id": "170845",
+      "description": "Cheese, mozzarella, whole milk",
+      "name": "whole-milk mozzarella cheese",
+      "aliases": [
+        "whole-milk mozzarella cheese",
+        "whole milk mozzarella"
+      ],
+      "kcal_per_100g": "299",
+      "energy_record_id": "1558922",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "299",
+      "probe_alias": "whole milk mozzarella"
+    },
+    {
+      "fdc_id": "172182",
+      "description": "Cheese, cottage, lowfat, 2% milkfat",
+      "name": "2% milkfat cottage cheese",
+      "aliases": [
+        "2% milkfat cottage cheese",
+        "2% cottage cheese"
+      ],
+      "kcal_per_100g": "81",
+      "energy_record_id": "1674515",
+      "portions": [],
+      "food_group": "dairy",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "81",
+      "probe_alias": "2% cottage cheese"
+    },
+    {
+      "fdc_id": "171705",
+      "description": "Avocados, raw, all commercial varieties",
+      "name": "raw avocado",
+      "aliases": [
+        "raw avocado",
+        "avocado",
+        "avocados"
+      ],
+      "kcal_per_100g": "160",
+      "energy_record_id": "1632814",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Generic fruit aliases use this disclosed raw USDA average; no cooked, dried, canned or sweetened variants.",
+      "expected_kcal_100g": "160",
+      "probe_alias": "avocado"
+    },
+    {
+      "fdc_id": "170567",
+      "description": "Nuts, almonds",
+      "name": "unroasted almonds",
+      "aliases": [
+        "unroasted almonds",
+        "raw almonds"
+      ],
+      "kcal_per_100g": "579",
+      "energy_record_id": "1533885",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "579",
+      "probe_alias": "raw almonds"
+    },
+    {
+      "fdc_id": "170187",
+      "description": "Nuts, walnuts, english",
+      "name": "English walnuts",
+      "aliases": [
+        "English walnuts"
+      ],
+      "kcal_per_100g": "654",
+      "energy_record_id": "1501869",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "654",
+      "probe_alias": "English walnuts"
+    },
+    {
+      "fdc_id": "170162",
+      "description": "Nuts, cashew nuts, raw",
+      "name": "raw cashews",
+      "aliases": [
+        "raw cashews"
+      ],
+      "kcal_per_100g": "553",
+      "energy_record_id": "1499716",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "553",
+      "probe_alias": "raw cashews"
+    },
+    {
+      "fdc_id": "173410",
+      "description": "Butter, salted",
+      "name": "salted butter",
+      "aliases": [
+        "salted butter"
+      ],
+      "kcal_per_100g": "717",
+      "energy_record_id": "1776405",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "717",
+      "probe_alias": "salted butter"
+    },
+    {
+      "fdc_id": "173430",
+      "description": "Butter, without salt",
+      "name": "unsalted butter",
+      "aliases": [
+        "unsalted butter"
+      ],
+      "kcal_per_100g": "717",
+      "energy_record_id": "1778391",
+      "portions": [],
+      "food_group": "nuts and fats",
+      "matching_basis": "Exact saved USDA food identity and preparation; source description discloses variety, trimming, grade and fortification where applicable.",
+      "expected_kcal_100g": "717",
+      "probe_alias": "unsalted butter"
+    }
+  ],
+  "catalog_sha256": "ddffe793f7a8c1ea06309291e133a1406493e86693caee29b5f0b554a29d1cfb",
+  "verification": {
+    "pinned_source_check": {
+      "status": "pass",
+      "food_count": 124,
+      "source_portion_count": 30,
+      "errors": 0
+    },
+    "full_suite": {
+      "passed": 709,
+      "coverage_percent": "98.46",
+      "warnings": "10 upstream Gradio asyncio.iscoroutinefunction deprecation warnings"
+    },
+    "ruff_check": "pass",
+    "ruff_format_check": "pass",
+    "deterministic_scope": "Each of79 additions tested at100g,250g and0.25kg from literal inspected source expectations; all79 reject unverified cups; old45 row semantic hash and frozen original10 verified.",
+    "targeted_subset": "516 tests passed; subset-only coverage72.76% failed80% project gate; subsequent complete suite passed98.46%."
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "scope": "Selected real local model/API regression checks, not general accuracy or a repeated frozen evaluation",
+  "when_utc": "2026-12-21T08:30:47.608180+00:00",
+  "catalog_food_count": 45,
+  "software_tests": {
+    "passed": 203,
+    "coverage_percent": 98.45
+  },
+  "chicken_requests": [
+    {
+      "id": "raw",
+      "input": "100 g raw chicken breast",
+      "expected": [
+        "complete",
+        "120.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "raw chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171077",
+            "grams": "100",
+            "kcal": "120.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "120.0",
+        "known_subtotal_kcal": "120.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"raw chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.567085917107761,
+          "load_seconds": 3.082195834023878,
+          "peak_mlx_bytes": 8424514020,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "roasted",
+      "input": "100 g roasted chicken breast",
+      "expected": [
+        "complete",
+        "165.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "roasted chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "100",
+            "kcal": "165.0",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "165.0",
+        "known_subtotal_kcal": "165.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.8004781669005752,
+          "load_seconds": 7.499475032091141e-07,
+          "peak_mlx_bytes": 8413882148,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "cooked",
+      "input": "100 g cooked chicken breast",
+      "expected": [
+        "incomplete",
+        null
+      ],
+      "passed": true,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "cooked chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7883679170627147,
+          "load_seconds": 8.288770914077759e-08,
+          "peak_mlx_bytes": 8413896612,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "grilled",
+      "input": "100 g grilled chicken breast",
+      "expected": [
+        "complete",
+        "151.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "grilled chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171534",
+            "grams": "100",
+            "kcal": "151.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "151.0",
+        "known_subtotal_kcal": "151.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.779244292061776,
+          "load_seconds": 8.381903171539307e-08,
+          "peak_mlx_bytes": 8413896612,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "boiled",
+      "input": "100 g boiled chicken breast",
+      "expected": [
+        "incomplete",
+        null
+      ],
+      "passed": true,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "boiled chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"boiled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.8383457080926746,
+          "load_seconds": 1.25030055642128e-07,
+          "peak_mlx_bytes": 8413894564,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "fried",
+      "input": "100 g fried chicken breast",
+      "expected": [
+        "complete",
+        "187.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "fried chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171078",
+            "grams": "100",
+            "kcal": "187.0",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, fried",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "187.0",
+        "known_subtotal_kcal": "187.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"fried chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.743887250078842,
+          "load_seconds": 1.25030055642128e-07,
+          "peak_mlx_bytes": 8413894564,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "stewed",
+      "input": "100 g stewed chicken breast",
+      "expected": [
+        "complete",
+        "151.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "stewed chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171478",
+            "grams": "100",
+            "kcal": "151.0",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "151.0",
+        "known_subtotal_kcal": "151.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"stewed chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.8509119171649218,
+          "load_seconds": 2.50060111284256e-07,
+          "peak_mlx_bytes": 8415582120,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "braised",
+      "input": "100 g braised chicken breast",
+      "expected": [
+        "complete",
+        "157.0"
+      ],
+      "passed": false,
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented or repeated a food absent from input: bailed chicken breast.",
+        "raw_output": "{\"items\": [{\"food\": \"bailed chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.814395375084132,
+          "load_seconds": 1.671724021434784e-07,
+          "peak_mlx_bytes": 8415582120,
+          "process_peak_rss_bytes": 6684508160
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      }
+    },
+    {
+      "id": "rotisserie",
+      "input": "100 g rotisserie chicken breast",
+      "expected": [
+        "complete",
+        "137.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "rotisserie chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171518",
+            "grams": "100",
+            "kcal": "137.0",
+            "source_description": "Chicken, broilers or fryers, rotisserie, original seasoning, breast, meat only, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "137.0",
+        "known_subtotal_kcal": "137.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"rotisserie chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.8755814160685986,
+          "load_seconds": 1.6693957149982452e-07,
+          "peak_mlx_bytes": 8416401324,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    },
+    {
+      "id": "mixed",
+      "input": "150 g cooked white rice and 100 g grilled chicken breast",
+      "expected": [
+        "complete",
+        "346.0"
+      ],
+      "passed": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "150",
+            "kcal": "195.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "grilled chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171534",
+            "grams": "100",
+            "kcal": "151.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "346.0",
+        "known_subtotal_kcal": "346.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.9756179999094456,
+          "load_seconds": 1.6693957149982452e-07,
+          "peak_mlx_bytes": 8388927432,
+          "process_peak_rss_bytes": 6684508160
+        }
+      }
+    }
+  ],
+  "broader_requests": [
+    {
+      "input": "150 g cooked white rice and 100 g roasted chicken breast",
+      "expected_status": "complete",
+      "expected_total": "360.0",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "150",
+            "kcal": "195.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "100",
+            "kcal": "165.0",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "360.0",
+        "known_subtotal_kcal": "360.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 3.267883416963741,
+          "load_seconds": 8.405186235904694e-08,
+          "peak_mlx_bytes": 8388925376,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "50 g dry oats and 200 g whole milk",
+      "expected_status": "complete",
+      "expected_total": "311.5",
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model amount or unit is not explicit for whole milk. Provide grams beside each food or a supported source measure.",
+        "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.8298609170597047,
+          "load_seconds": 4.0978193283081055e-08,
+          "peak_mlx_bytes": 8384223168,
+          "process_peak_rss_bytes": 5506547712
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "passed": false
+    },
+    {
+      "input": "100 g olive oil",
+      "expected_status": "complete",
+      "expected_total": "884.0",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "olive oil",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171413",
+            "grams": "100",
+            "kcal": "884.0",
+            "source_description": "Oil, olive, salad or cooking",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "884.0",
+        "known_subtotal_kcal": "884.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"olive oil\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7244362500496209,
+          "load_seconds": 2.498272806406021e-07,
+          "peak_mlx_bytes": 8412929984,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "100 g cooked spaghetti",
+      "expected_status": "complete",
+      "expected_total": "158.0",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked spaghetti",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "169737",
+            "grams": "100",
+            "kcal": "158.0",
+            "source_description": "Pasta, cooked, enriched, without added salt",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "158.0",
+        "known_subtotal_kcal": "158.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked spaghetti\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7156516250688583,
+          "load_seconds": 4.998873919248581e-07,
+          "peak_mlx_bytes": 8412929984,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "500 g raw 90% lean ground beef",
+      "expected_status": "complete",
+      "expected_total": "880.0",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "raw 90% lean ground beef",
+            "quantity": "500",
+            "unit": "g",
+            "fdc_id": "174030",
+            "grams": "500",
+            "kcal": "880.0",
+            "source_description": "Beef, ground, 90% lean meat / 10% fat, raw",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "880.0",
+        "known_subtotal_kcal": "880.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"raw 90% lean ground beef\", \"quantity\": 500, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.045399583177641,
+          "load_seconds": 2.919696271419525e-07,
+          "peak_mlx_bytes": 8382730176,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "500 g ground beef",
+      "expected_status": "incomplete",
+      "expected_total": null,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "ground beef",
+            "quantity": "500",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"ground beef\", \"quantity\": 500, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.698110125027597,
+          "load_seconds": 2.0791776478290558e-07,
+          "peak_mlx_bytes": 8412934080,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "some dry oats",
+      "expected_status": "incomplete",
+      "expected_total": null,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "dry oats",
+            "quantity": null,
+            "unit": null,
+            "fdc_id": "173904",
+            "grams": null,
+            "kcal": null,
+            "source_description": "Cereals, oats, regular and quick, not fortified, dry",
+            "source_portion_id": null,
+            "uncounted_reason": "Amount is missing. Provide grams or a supported source measure."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": null, \"unit\": null}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.5001404169015586,
+          "load_seconds": 1.25030055642128e-07,
+          "peak_mlx_bytes": 8407568320,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    },
+    {
+      "input": "100 g mystery stew",
+      "expected_status": "incomplete",
+      "expected_total": null,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "mystery stew",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"mystery stew\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7393412089440972,
+          "load_seconds": 2.0815059542655945e-07,
+          "peak_mlx_bytes": 8412923840,
+          "process_peak_rss_bytes": 5506547712
+        }
+      },
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Cases and expected outputs were recorded before the corresponding requests. All outcomes including model failures are retained.",
+    "All five added USDA records and the original40 were source-verified. Catalog correctness does not guarantee extraction success.",
+    "No missing-preparation assumption was enabled. User choice remains pending.",
+    "The model, prompt, adapter and original heldout data remain unchanged."
+  ]
+}

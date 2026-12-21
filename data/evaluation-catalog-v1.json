@@ -1,0 +1,440 @@
+{
+  "source": "USDA FoodData Central SR Legacy April 2018 archive",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "license": "US government public-domain food data; attribution retained",
+  "basis_grams": "100",
+  "note": "Generic source averages estimate energy. Only explicit aliases and inspected food-specific source measures are supported. Plain rice, raw rice, chicken, milk, yogurt and peanut butter remain ambiguous.",
+  "foods": [
+    {
+      "fdc_id": "173904",
+      "description": "Cereals, oats, regular and quick, not fortified, dry",
+      "name": "dry oats",
+      "aliases": [
+        "dry oats",
+        "dry oatmeal",
+        "uncooked oats"
+      ],
+      "kcal_per_100g": "379",
+      "energy_record_id": "1815029",
+      "portions": [
+        {
+          "source_portion_id": "93454",
+          "source_modifier": "cup",
+          "source_amount": "1",
+          "source_grams": "81",
+          "aliases": [
+            "cup",
+            "cups"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "168878",
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "name": "cooked enriched long-grain white rice",
+      "aliases": [
+        "cooked white rice",
+        "cooked enriched long-grain white rice",
+        "cooked long-grain white rice"
+      ],
+      "kcal_per_100g": "130",
+      "energy_record_id": "1395843",
+      "portions": [
+        {
+          "source_portion_id": "83928",
+          "source_modifier": "cup",
+          "source_amount": "1",
+          "source_grams": "158",
+          "aliases": [
+            "cup",
+            "cups"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "171477",
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "name": "roasted chicken breast, meat only",
+      "aliases": [
+        "roasted chicken breast",
+        "roasted chicken breast meat",
+        "roasted chicken breast meat only"
+      ],
+      "kcal_per_100g": "165",
+      "energy_record_id": "1613020",
+      "portions": [
+        {
+          "source_portion_id": "88817",
+          "source_modifier": "cup, chopped or diced",
+          "source_amount": "1",
+          "source_grams": "140",
+          "aliases": [
+            "cup chopped or diced"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "171265",
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "name": "whole milk, 3.25% fat, vitamin D added",
+      "aliases": [
+        "whole milk",
+        "whole milk 3.25%",
+        "whole milk 3.25% fat"
+      ],
+      "kcal_per_100g": "61",
+      "energy_record_id": "1595709",
+      "portions": [
+        {
+          "source_portion_id": "88314",
+          "source_modifier": "cup",
+          "source_amount": "1",
+          "source_grams": "244",
+          "aliases": [
+            "cup",
+            "cups"
+          ]
+        },
+        {
+          "source_portion_id": "88315",
+          "source_modifier": "fl oz",
+          "source_amount": "1",
+          "source_grams": "30.5",
+          "aliases": [
+            "fl oz",
+            "fluid ounce",
+            "fluid ounces"
+          ]
+        },
+        {
+          "source_portion_id": "88316",
+          "source_modifier": "tbsp",
+          "source_amount": "1",
+          "source_grams": "15",
+          "aliases": [
+            "tbsp",
+            "tablespoon",
+            "tablespoons"
+          ]
+        },
+        {
+          "source_portion_id": "88317",
+          "source_modifier": "quart",
+          "source_amount": "1",
+          "source_grams": "976",
+          "aliases": [
+            "quart",
+            "quarts"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "171284",
+      "description": "Yogurt, plain, whole milk",
+      "name": "plain whole-milk yogurt",
+      "aliases": [
+        "plain whole-milk yogurt",
+        "plain whole milk yogurt"
+      ],
+      "kcal_per_100g": "61",
+      "energy_record_id": "1597393",
+      "portions": [
+        {
+          "source_portion_id": "88362",
+          "source_modifier": "container (6 oz)",
+          "source_amount": "1",
+          "source_grams": "170",
+          "aliases": [
+            "6 oz container"
+          ]
+        },
+        {
+          "source_portion_id": "88363",
+          "source_modifier": "container (8 oz)",
+          "source_amount": "1",
+          "source_grams": "227",
+          "aliases": [
+            "8 oz container"
+          ]
+        },
+        {
+          "source_portion_id": "88365",
+          "source_modifier": "cup (8 fl oz)",
+          "source_amount": "1",
+          "source_grams": "245",
+          "aliases": [
+            "cup",
+            "cups",
+            "cup 8 fl oz"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "171688",
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "name": "raw apple with skin",
+      "aliases": [
+        "apple",
+        "apples",
+        "raw apple",
+        "raw apple with skin",
+        "apple with skin"
+      ],
+      "kcal_per_100g": "52",
+      "energy_record_id": "1631310",
+      "portions": [
+        {
+          "source_portion_id": "89190",
+          "source_modifier": "cup, quartered or chopped",
+          "source_amount": "1",
+          "source_grams": "125",
+          "aliases": [
+            "cup quartered or chopped"
+          ]
+        },
+        {
+          "source_portion_id": "89191",
+          "source_modifier": "cup slices",
+          "source_amount": "1",
+          "source_grams": "109",
+          "aliases": [
+            "cup slices"
+          ]
+        },
+        {
+          "source_portion_id": "89192",
+          "source_modifier": "large (3-1/4\" dia)",
+          "source_amount": "1",
+          "source_grams": "223",
+          "aliases": [
+            "large"
+          ]
+        },
+        {
+          "source_portion_id": "89193",
+          "source_modifier": "medium (3\" dia)",
+          "source_amount": "1",
+          "source_grams": "182",
+          "aliases": [
+            "medium"
+          ]
+        },
+        {
+          "source_portion_id": "89194",
+          "source_modifier": "small (2-3/4\" dia)",
+          "source_amount": "1",
+          "source_grams": "149",
+          "aliases": [
+            "small"
+          ]
+        },
+        {
+          "source_portion_id": "89195",
+          "source_modifier": "extra small (2-1/2\" dia)",
+          "source_amount": "1",
+          "source_grams": "101",
+          "aliases": [
+            "extra small"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "173944",
+      "description": "Bananas, raw",
+      "name": "raw banana",
+      "aliases": [
+        "banana",
+        "bananas",
+        "raw banana"
+      ],
+      "kcal_per_100g": "89",
+      "energy_record_id": "1817900",
+      "portions": [
+        {
+          "source_portion_id": "93511",
+          "source_modifier": "cup, mashed",
+          "source_amount": "1",
+          "source_grams": "225",
+          "aliases": [
+            "cup mashed"
+          ]
+        },
+        {
+          "source_portion_id": "93512",
+          "source_modifier": "cup, sliced",
+          "source_amount": "1",
+          "source_grams": "150",
+          "aliases": [
+            "cup sliced"
+          ]
+        },
+        {
+          "source_portion_id": "93513",
+          "source_modifier": "extra small (less than 6\" long)",
+          "source_amount": "1",
+          "source_grams": "81",
+          "aliases": [
+            "extra small"
+          ]
+        },
+        {
+          "source_portion_id": "93514",
+          "source_modifier": "small (6\" to 6-7/8\" long)",
+          "source_amount": "1",
+          "source_grams": "101",
+          "aliases": [
+            "small"
+          ]
+        },
+        {
+          "source_portion_id": "93515",
+          "source_modifier": "medium (7\" to 7-7/8\" long)",
+          "source_amount": "1",
+          "source_grams": "118",
+          "aliases": [
+            "medium"
+          ]
+        },
+        {
+          "source_portion_id": "93516",
+          "source_modifier": "large (8\" to 8-7/8\" long)",
+          "source_amount": "1",
+          "source_grams": "136",
+          "aliases": [
+            "large"
+          ]
+        },
+        {
+          "source_portion_id": "93517",
+          "source_modifier": "extra large (9\" or longer)",
+          "source_amount": "1",
+          "source_grams": "152",
+          "aliases": [
+            "extra large"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "173424",
+      "description": "Egg, whole, cooked, hard-boiled",
+      "name": "hard-boiled whole egg",
+      "aliases": [
+        "hard-boiled egg",
+        "hard-boiled eggs",
+        "hard boiled egg",
+        "hard boiled eggs"
+      ],
+      "kcal_per_100g": "155",
+      "energy_record_id": "1777847",
+      "portions": [
+        {
+          "source_portion_id": "92498",
+          "source_modifier": "cup, chopped",
+          "source_amount": "1",
+          "source_grams": "136",
+          "aliases": [
+            "cup chopped"
+          ]
+        },
+        {
+          "source_portion_id": "92499",
+          "source_modifier": "tbsp",
+          "source_amount": "1",
+          "source_grams": "8.5",
+          "aliases": [
+            "tbsp",
+            "tablespoon",
+            "tablespoons"
+          ]
+        },
+        {
+          "source_portion_id": "92500",
+          "source_modifier": "large",
+          "source_amount": "1",
+          "source_grams": "50",
+          "aliases": [
+            "large"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "172688",
+      "description": "Bread, whole-wheat, commercially prepared",
+      "name": "commercial whole-wheat bread, untoasted",
+      "aliases": [
+        "whole-wheat bread",
+        "whole wheat bread",
+        "commercial whole-wheat bread"
+      ],
+      "kcal_per_100g": "252",
+      "energy_record_id": "1715446",
+      "portions": [
+        {
+          "source_portion_id": "91108",
+          "source_modifier": "slice",
+          "source_amount": "1",
+          "source_grams": "32",
+          "aliases": [
+            "slice",
+            "slices"
+          ]
+        },
+        {
+          "source_portion_id": "91109",
+          "source_modifier": "oz",
+          "source_amount": "1",
+          "source_grams": "28.35",
+          "aliases": [
+            "oz",
+            "ounce",
+            "ounces"
+          ]
+        }
+      ]
+    },
+    {
+      "fdc_id": "174266",
+      "description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+      "name": "smooth peanut butter with salt",
+      "aliases": [
+        "smooth peanut butter with salt",
+        "salted smooth peanut butter"
+      ],
+      "kcal_per_100g": "598",
+      "energy_record_id": "1844869",
+      "portions": [
+        {
+          "source_portion_id": "94049",
+          "source_modifier": "tbsp",
+          "source_amount": "2",
+          "source_grams": "32",
+          "aliases": [
+            "tbsp",
+            "tablespoon",
+            "tablespoons"
+          ]
+        },
+        {
+          "source_portion_id": "94050",
+          "source_modifier": "cup",
+          "source_amount": "1",
+          "source_grams": "258",
+          "aliases": [
+            "cup",
+            "cups"
+          ]
+        }
+      ]
+    }
+  ],
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+}

@@ -1,0 +1,1317 @@
+{
+  "status": "pass",
+  "scope": "USDA source provenance, not model accuracy",
+  "expected_archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "catalog_sha256": "ddffe793f7a8c1ea06309291e133a1406493e86693caee29b5f0b554a29d1cfb",
+  "errors": [],
+  "foods": [
+    {
+      "fdc_id": "173904",
+      "description": "Cereals, oats, regular and quick, not fortified, dry",
+      "energy_record_id": "1815029",
+      "kcal_per_100g": "379",
+      "source_portions": [
+        {
+          "id": "93454",
+          "fdc_id": "173904",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup",
+          "gram_weight": "81",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "168878",
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "energy_record_id": "1395843",
+      "kcal_per_100g": "130",
+      "source_portions": [
+        {
+          "id": "83928",
+          "fdc_id": "168878",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup",
+          "gram_weight": "158",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "171477",
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "energy_record_id": "1613020",
+      "kcal_per_100g": "165",
+      "source_portions": [
+        {
+          "id": "88817",
+          "fdc_id": "171477",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup, chopped or diced",
+          "gram_weight": "140",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "171265",
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "energy_record_id": "1595709",
+      "kcal_per_100g": "61",
+      "source_portions": [
+        {
+          "id": "88314",
+          "fdc_id": "171265",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup",
+          "gram_weight": "244",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "88315",
+          "fdc_id": "171265",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "fl oz",
+          "gram_weight": "30.5",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "88316",
+          "fdc_id": "171265",
+          "seq_num": "3",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "tbsp",
+          "gram_weight": "15",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "88317",
+          "fdc_id": "171265",
+          "seq_num": "4",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "quart",
+          "gram_weight": "976",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "171284",
+      "description": "Yogurt, plain, whole milk",
+      "energy_record_id": "1597393",
+      "kcal_per_100g": "61",
+      "source_portions": [
+        {
+          "id": "88362",
+          "fdc_id": "171284",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "container (6 oz)",
+          "gram_weight": "170",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "88363",
+          "fdc_id": "171284",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "container (8 oz)",
+          "gram_weight": "227",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "88365",
+          "fdc_id": "171284",
+          "seq_num": "4",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup (8 fl oz)",
+          "gram_weight": "245",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "171688",
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1631310",
+      "kcal_per_100g": "52",
+      "source_portions": [
+        {
+          "id": "89190",
+          "fdc_id": "171688",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup, quartered or chopped",
+          "gram_weight": "125",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "89191",
+          "fdc_id": "171688",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup slices",
+          "gram_weight": "109",
+          "data_points": "60",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "89192",
+          "fdc_id": "171688",
+          "seq_num": "3",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "large (3-1/4\" dia)",
+          "gram_weight": "223",
+          "data_points": "113",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "89193",
+          "fdc_id": "171688",
+          "seq_num": "4",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "medium (3\" dia)",
+          "gram_weight": "182",
+          "data_points": "113",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "89194",
+          "fdc_id": "171688",
+          "seq_num": "5",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "small (2-3/4\" dia)",
+          "gram_weight": "149",
+          "data_points": "113",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "89195",
+          "fdc_id": "171688",
+          "seq_num": "6",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "extra small (2-1/2\" dia)",
+          "gram_weight": "101",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "173944",
+      "description": "Bananas, raw",
+      "energy_record_id": "1817900",
+      "kcal_per_100g": "89",
+      "source_portions": [
+        {
+          "id": "93511",
+          "fdc_id": "173944",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup, mashed",
+          "gram_weight": "225",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93512",
+          "fdc_id": "173944",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup, sliced",
+          "gram_weight": "150",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93513",
+          "fdc_id": "173944",
+          "seq_num": "3",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "extra small (less than 6\" long)",
+          "gram_weight": "81",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93514",
+          "fdc_id": "173944",
+          "seq_num": "4",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "small (6\" to 6-7/8\" long)",
+          "gram_weight": "101",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93515",
+          "fdc_id": "173944",
+          "seq_num": "5",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "medium (7\" to 7-7/8\" long)",
+          "gram_weight": "118",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93516",
+          "fdc_id": "173944",
+          "seq_num": "6",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "large (8\" to 8-7/8\" long)",
+          "gram_weight": "136",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "93517",
+          "fdc_id": "173944",
+          "seq_num": "7",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "extra large (9\" or longer)",
+          "gram_weight": "152",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "173424",
+      "description": "Egg, whole, cooked, hard-boiled",
+      "energy_record_id": "1777847",
+      "kcal_per_100g": "155",
+      "source_portions": [
+        {
+          "id": "92498",
+          "fdc_id": "173424",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup, chopped",
+          "gram_weight": "136",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "92499",
+          "fdc_id": "173424",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "tbsp",
+          "gram_weight": "8.5",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "92500",
+          "fdc_id": "173424",
+          "seq_num": "3",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "large",
+          "gram_weight": "50",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "172688",
+      "description": "Bread, whole-wheat, commercially prepared",
+      "energy_record_id": "1715446",
+      "kcal_per_100g": "252",
+      "source_portions": [
+        {
+          "id": "91108",
+          "fdc_id": "172688",
+          "seq_num": "1",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "slice",
+          "gram_weight": "32",
+          "data_points": "19",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "91109",
+          "fdc_id": "172688",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "oz",
+          "gram_weight": "28.35",
+          "data_points": "",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "174266",
+      "description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1844869",
+      "kcal_per_100g": "598",
+      "source_portions": [
+        {
+          "id": "94049",
+          "fdc_id": "174266",
+          "seq_num": "1",
+          "amount": "2",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "tbsp",
+          "gram_weight": "32",
+          "data_points": "7",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        },
+        {
+          "id": "94050",
+          "fdc_id": "174266",
+          "seq_num": "2",
+          "amount": "1",
+          "measure_unit_id": "9999",
+          "portion_description": "",
+          "modifier": "cup",
+          "gram_weight": "258",
+          "data_points": "1",
+          "footnote": "",
+          "min_year_acquired": "",
+          "measure_unit_name": "undetermined"
+        }
+      ]
+    },
+    {
+      "fdc_id": "174030",
+      "description": "Beef, ground, 90% lean meat / 10% fat, raw",
+      "energy_record_id": "1825870",
+      "kcal_per_100g": "176",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "174036",
+      "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+      "energy_record_id": "1826495",
+      "kcal_per_100g": "254",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171794",
+      "description": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+      "energy_record_id": "1641169",
+      "kcal_per_100g": "230",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171799",
+      "description": "Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned",
+      "energy_record_id": "1641684",
+      "kcal_per_100g": "272",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169736",
+      "description": "Pasta, dry, enriched",
+      "energy_record_id": "1465472",
+      "kcal_per_100g": "371",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169737",
+      "description": "Pasta, cooked, enriched, without added salt",
+      "energy_record_id": "1465622",
+      "kcal_per_100g": "158",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169738",
+      "description": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1465760",
+      "kcal_per_100g": "352",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168910",
+      "description": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1398264",
+      "kcal_per_100g": "149",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171287",
+      "description": "Egg, whole, raw, fresh",
+      "energy_record_id": "1597626",
+      "kcal_per_100g": "143",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172183",
+      "description": "Egg, white, raw, fresh",
+      "energy_record_id": "1674704",
+      "kcal_per_100g": "52",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173423",
+      "description": "Egg, whole, cooked, fried",
+      "energy_record_id": "1777824",
+      "kcal_per_100g": "196",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172187",
+      "description": "Egg, whole, cooked, scrambled",
+      "energy_record_id": "1675184",
+      "kcal_per_100g": "149",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172186",
+      "description": "Egg, whole, cooked, poached",
+      "energy_record_id": "1674965",
+      "kcal_per_100g": "143",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170093",
+      "description": "Potatoes, baked, flesh and skin, without salt",
+      "energy_record_id": "1494294",
+      "kcal_per_100g": "93",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170440",
+      "description": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "energy_record_id": "1524014",
+      "kcal_per_100g": "86",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169967",
+      "description": "Broccoli, cooked, boiled, drained, without salt",
+      "energy_record_id": "1483810",
+      "kcal_per_100g": "35",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170394",
+      "description": "Carrots, cooked, boiled, drained, without salt",
+      "energy_record_id": "1520137",
+      "kcal_per_100g": "35",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168463",
+      "description": "Spinach, cooked, boiled, drained, without salt",
+      "energy_record_id": "1362639",
+      "kcal_per_100g": "23",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171413",
+      "description": "Oil, olive, salad or cooking",
+      "energy_record_id": "1607768",
+      "kcal_per_100g": "884",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "167762",
+      "description": "Strawberries, raw",
+      "energy_record_id": "1303238",
+      "kcal_per_100g": "32",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169097",
+      "description": "Oranges, raw, all commercial varieties",
+      "energy_record_id": "1413019",
+      "kcal_per_100g": "47",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171711",
+      "description": "Blueberries, raw",
+      "energy_record_id": "1633245",
+      "kcal_per_100g": "57",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "174683",
+      "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+      "energy_record_id": "1877584",
+      "kcal_per_100g": "69",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173735",
+      "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "energy_record_id": "1802378",
+      "kcal_per_100g": "132",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173740",
+      "description": "Beans, kidney, all types, mature seeds, cooked, boiled, without salt",
+      "energy_record_id": "1802710",
+      "kcal_per_100g": "127",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172421",
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "energy_record_id": "1693800",
+      "kcal_per_100g": "116",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "175168",
+      "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "energy_record_id": "1918253",
+      "kcal_per_100g": "206",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "175167",
+      "description": "Fish, salmon, Atlantic, farmed, raw",
+      "energy_record_id": "1918084",
+      "kcal_per_100g": "208",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173709",
+      "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1800249",
+      "kcal_per_100g": "86",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171077",
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+      "energy_record_id": "1578066",
+      "kcal_per_100g": "120",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171078",
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, fried",
+      "energy_record_id": "1578177",
+      "kcal_per_100g": "187",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171140",
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+      "energy_record_id": "1584538",
+      "kcal_per_100g": "157",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171478",
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
+      "energy_record_id": "1613149",
+      "kcal_per_100g": "151",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171518",
+      "description": "Chicken, broilers or fryers, rotisserie, original seasoning, breast, meat only, cooked",
+      "energy_record_id": "1617283",
+      "kcal_per_100g": "137",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171534",
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+      "energy_record_id": "1619276",
+      "kcal_per_100g": "151",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172173",
+      "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+      "energy_record_id": "1673681",
+      "kcal_per_100g": "134",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172170",
+      "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, cooked, grilled",
+      "energy_record_id": "1673409",
+      "kcal_per_100g": "181",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170839",
+      "description": "Beef, rib eye steak/roast, boneless, lip-on, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+      "energy_record_id": "1558260",
+      "kcal_per_100g": "156",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171209",
+      "description": "Beef, rib eye steak, boneless, lip-on, separable lean only, trimmed to 1/8\" fat, all grades, cooked, grilled",
+      "energy_record_id": "1589887",
+      "kcal_per_100g": "207",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171767",
+      "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, raw",
+      "energy_record_id": "1638406",
+      "kcal_per_100g": "139",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170641",
+      "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled",
+      "energy_record_id": "1540578",
+      "kcal_per_100g": "198",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168249",
+      "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "energy_record_id": "1342518",
+      "kcal_per_100g": "109",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168250",
+      "description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+      "energy_record_id": "1342638",
+      "kcal_per_100g": "143",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168263",
+      "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, raw",
+      "energy_record_id": "1344026",
+      "kcal_per_100g": "123",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168285",
+      "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, cooked, pan-broiled",
+      "energy_record_id": "1345763",
+      "kcal_per_100g": "162",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168372",
+      "description": "Pork, ground, 84% lean / 16% fat, raw",
+      "energy_record_id": "1355054",
+      "kcal_per_100g": "218",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169192",
+      "description": "Pork, ground, 84% lean / 16% fat, cooked, crumbles",
+      "energy_record_id": "1422513",
+      "kcal_per_100g": "289",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "167871",
+      "description": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+      "energy_record_id": "1312387",
+      "kcal_per_100g": "145",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168322",
+      "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+      "energy_record_id": "1349299",
+      "kcal_per_100g": "468",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171098",
+      "description": "Turkey, whole, breast, meat only, raw",
+      "energy_record_id": "1580264",
+      "kcal_per_100g": "114",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171496",
+      "description": "Turkey, whole, breast, meat only, cooked, roasted",
+      "energy_record_id": "1615214",
+      "kcal_per_100g": "147",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "175179",
+      "description": "Crustaceans, shrimp, raw",
+      "energy_record_id": "1919169",
+      "kcal_per_100g": "85",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "175180",
+      "description": "Crustaceans, shrimp, cooked",
+      "energy_record_id": "1919270",
+      "kcal_per_100g": "99",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171955",
+      "description": "Fish, cod, Atlantic, raw",
+      "energy_record_id": "1653393",
+      "kcal_per_100g": "82",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171956",
+      "description": "Fish, cod, Atlantic, cooked, dry heat",
+      "energy_record_id": "1653493",
+      "kcal_per_100g": "105",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172475",
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "energy_record_id": "1698051",
+      "kcal_per_100g": "144",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173757",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "energy_record_id": "1804150",
+      "kcal_per_100g": "164",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169118",
+      "description": "Pears, raw",
+      "energy_record_id": "1414746",
+      "kcal_per_100g": "57",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169928",
+      "description": "Peaches, yellow, raw",
+      "energy_record_id": "1480608",
+      "kcal_per_100g": "39",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169910",
+      "description": "Mangos, raw",
+      "energy_record_id": "1479085",
+      "kcal_per_100g": "60",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169124",
+      "description": "Pineapple, raw, all varieties",
+      "energy_record_id": "1415319",
+      "kcal_per_100g": "50",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "167765",
+      "description": "Watermelon, raw",
+      "energy_record_id": "1303457",
+      "kcal_per_100g": "30",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169092",
+      "description": "Melons, cantaloupe, raw",
+      "energy_record_id": "1412516",
+      "kcal_per_100g": "34",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168153",
+      "description": "Kiwifruit, green, raw",
+      "energy_record_id": "1334471",
+      "kcal_per_100g": "61",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "167755",
+      "description": "Raspberries, raw",
+      "energy_record_id": "1302621",
+      "kcal_per_100g": "52",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173946",
+      "description": "Blackberries, raw",
+      "energy_record_id": "1818132",
+      "kcal_per_100g": "43",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171719",
+      "description": "Cherries, sweet, raw",
+      "energy_record_id": "1633845",
+      "kcal_per_100g": "63",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173033",
+      "description": "Grapefruit, raw, pink and red and white, all areas",
+      "energy_record_id": "1743680",
+      "kcal_per_100g": "32",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169911",
+      "description": "Melons, honeydew, raw",
+      "energy_record_id": "1479184",
+      "kcal_per_100g": "36",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169949",
+      "description": "Plums, raw",
+      "energy_record_id": "1482263",
+      "kcal_per_100g": "46",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170457",
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "energy_record_id": "1525334",
+      "kcal_per_100g": "18",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168409",
+      "description": "Cucumber, with peel, raw",
+      "energy_record_id": "1358224",
+      "kcal_per_100g": "15",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169247",
+      "description": "Lettuce, cos or romaine, raw",
+      "energy_record_id": "1426989",
+      "kcal_per_100g": "17",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169248",
+      "description": "Lettuce, iceberg (includes crisphead types), raw",
+      "energy_record_id": "1427072",
+      "kcal_per_100g": "14",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170108",
+      "description": "Peppers, sweet, red, raw",
+      "energy_record_id": "1495485",
+      "kcal_per_100g": "26",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170427",
+      "description": "Peppers, sweet, green, raw",
+      "energy_record_id": "1522939",
+      "kcal_per_100g": "20",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170000",
+      "description": "Onions, raw",
+      "energy_record_id": "1486615",
+      "kcal_per_100g": "40",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169975",
+      "description": "Cabbage, raw",
+      "energy_record_id": "1484446",
+      "kcal_per_100g": "25",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169986",
+      "description": "Cauliflower, raw",
+      "energy_record_id": "1485412",
+      "kcal_per_100g": "25",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170397",
+      "description": "Cauliflower, cooked, boiled, drained, without salt",
+      "energy_record_id": "1520349",
+      "kcal_per_100g": "23",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169291",
+      "description": "Squash, summer, zucchini, includes skin, raw",
+      "energy_record_id": "1430546",
+      "kcal_per_100g": "17",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169292",
+      "description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+      "energy_record_id": "1430718",
+      "kcal_per_100g": "15",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169251",
+      "description": "Mushrooms, white, raw",
+      "energy_record_id": "1427429",
+      "kcal_per_100g": "22",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169252",
+      "description": "Mushrooms, white, cooked, boiled, drained, without salt",
+      "energy_record_id": "1427509",
+      "kcal_per_100g": "28",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168389",
+      "description": "Asparagus, raw",
+      "energy_record_id": "1356754",
+      "kcal_per_100g": "20",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168390",
+      "description": "Asparagus, cooked, boiled, drained",
+      "energy_record_id": "1356829",
+      "kcal_per_100g": "22",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170420",
+      "description": "Peas, green, cooked, boiled, drained, without salt",
+      "energy_record_id": "1522327",
+      "kcal_per_100g": "84",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169999",
+      "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "energy_record_id": "1486476",
+      "kcal_per_100g": "96",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169141",
+      "description": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "energy_record_id": "1416643",
+      "kcal_per_100g": "35",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169225",
+      "description": "Cucumber, peeled, raw",
+      "energy_record_id": "1425168",
+      "kcal_per_100g": "10",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169704",
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1462903",
+      "kcal_per_100g": "123",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168917",
+      "description": "Quinoa, cooked",
+      "energy_record_id": "1398958",
+      "kcal_per_100g": "120",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "169700",
+      "description": "Couscous, cooked",
+      "energy_record_id": "1462471",
+      "kcal_per_100g": "112",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170287",
+      "description": "Bulgur, cooked",
+      "energy_record_id": "1509820",
+      "kcal_per_100g": "83",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170285",
+      "description": "Barley, pearled, cooked",
+      "energy_record_id": "1509591",
+      "kcal_per_100g": "123",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168483",
+      "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "energy_record_id": "1364254",
+      "kcal_per_100g": "90",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "168484",
+      "description": "Sweet potato, cooked, boiled, without skin",
+      "energy_record_id": "1364346",
+      "kcal_per_100g": "76",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "174924",
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "energy_record_id": "1898820",
+      "kcal_per_100g": "266",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "175036",
+      "description": "Tortillas, ready-to-bake or -fry, corn",
+      "energy_record_id": "1908719",
+      "kcal_per_100g": "218",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "174899",
+      "description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+      "energy_record_id": "1896569",
+      "kcal_per_100g": "264",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171269",
+      "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+      "energy_record_id": "1596075",
+      "kcal_per_100g": "34",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170872",
+      "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
+      "energy_record_id": "1561333",
+      "kcal_per_100g": "42",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171267",
+      "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+      "energy_record_id": "1595921",
+      "kcal_per_100g": "50",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170887",
+      "description": "Yogurt, plain, skim milk",
+      "energy_record_id": "1562725",
+      "kcal_per_100g": "56",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170894",
+      "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1563371",
+      "kcal_per_100g": "59",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173414",
+      "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+      "energy_record_id": "1776804",
+      "kcal_per_100g": "403",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170845",
+      "description": "Cheese, mozzarella, whole milk",
+      "energy_record_id": "1558922",
+      "kcal_per_100g": "299",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "172182",
+      "description": "Cheese, cottage, lowfat, 2% milkfat",
+      "energy_record_id": "1674515",
+      "kcal_per_100g": "81",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "171705",
+      "description": "Avocados, raw, all commercial varieties",
+      "energy_record_id": "1632814",
+      "kcal_per_100g": "160",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170567",
+      "description": "Nuts, almonds",
+      "energy_record_id": "1533885",
+      "kcal_per_100g": "579",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170187",
+      "description": "Nuts, walnuts, english",
+      "energy_record_id": "1501869",
+      "kcal_per_100g": "654",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "170162",
+      "description": "Nuts, cashew nuts, raw",
+      "energy_record_id": "1499716",
+      "kcal_per_100g": "553",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173410",
+      "description": "Butter, salted",
+      "energy_record_id": "1776405",
+      "kcal_per_100g": "717",
+      "source_portions": []
+    },
+    {
+      "fdc_id": "173430",
+      "description": "Butter, without salt",
+      "energy_record_id": "1778391",
+      "kcal_per_100g": "717",
+      "source_portions": []
+    }
+  ],
+  "energy_nutrient": {
+    "id": "1008",
+    "name": "Energy",
+    "unit_name": "KCAL",
+    "nutrient_nbr": "208",
+    "rank": "300.0"
+  },
+  "food_count": 124,
+  "source_portion_count": 30
+}

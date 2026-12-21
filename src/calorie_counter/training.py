@@ -24,8 +24,8 @@ def training_config(
     )
     if iters is not None:
         config["iters"] = iters
-    if not 1 <= config["iters"] <= 100:
-        raise ValueError("Use 1 to 100 updates for this bounded experiment.")
+    if type(config["iters"]) is not int or config["iters"] < 1:
+        raise ValueError("Use a positive integer number of updates.")
     if config["fine_tune_type"] != "lora" or config["batch_size"] != 1:
         raise ValueError("The experiment requires ordinary LoRA with batch size 1.")
     for filename in ("train.jsonl", "valid.jsonl", "manifest.json"):

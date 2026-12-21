@@ -1,0 +1,209 @@
+{
+  "verified_utc": "2026-12-21T08:38:40.383148+00:00",
+  "scope": "Labeled raw-weight default for otherwise unqualified chicken breast with explicit grams/kg",
+  "source_fdc_id": "171077",
+  "policy": "raw-chicken-breast-v1",
+  "software_checks": {
+    "tests_passed": 251,
+    "coverage_percent": 98.39,
+    "ruff": "pass",
+    "format": "pass",
+    "diff": "pass",
+    "warnings": "Two Gradio asyncio.iscoroutinefunction deprecation warnings"
+  },
+  "actual_model_api_cases": [
+    {
+      "id": "bare",
+      "input": "500 g chicken breast",
+      "expected_status": "complete",
+      "expected_total": "600.0",
+      "expect_assumption": true,
+      "matched_expectation": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "chicken breast",
+            "quantity": "500",
+            "unit": "g",
+            "fdc_id": "171077",
+            "grams": "500",
+            "kcal": "600.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+            "source_portion_id": null,
+            "assumption": "Assumed raw weight for chicken breast. Uses skinless, boneless meat only.",
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "600.0",
+        "known_subtotal_kcal": "600.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 500, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 5.515563749941066,
+          "load_seconds": 3.8018248749431223,
+          "peak_mlx_bytes": 8423497472,
+          "process_peak_rss_bytes": 5652119552
+        }
+      }
+    },
+    {
+      "id": "cooked",
+      "input": "100 g cooked chicken breast",
+      "expected_status": "incomplete",
+      "expected_total": null,
+      "expect_assumption": false,
+      "matched_expectation": true,
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "cooked chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "assumption": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 4.382598666939884,
+          "load_seconds": 2.922024577856064e-07,
+          "peak_mlx_bytes": 8413890468,
+          "process_peak_rss_bytes": 5652119552
+        }
+      }
+    },
+    {
+      "id": "grilled",
+      "input": "100 g grilled chicken breast",
+      "expected_status": "complete",
+      "expected_total": "151.0",
+      "expect_assumption": false,
+      "matched_expectation": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "grilled chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171534",
+            "grams": "100",
+            "kcal": "151.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+            "source_portion_id": null,
+            "assumption": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "151.0",
+        "known_subtotal_kcal": "151.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"grilled chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 4.4744210408534855,
+          "load_seconds": 8.381903171539307e-08,
+          "peak_mlx_bytes": 8413896612,
+          "process_peak_rss_bytes": 5652119552
+        }
+      }
+    },
+    {
+      "id": "mixed",
+      "input": "150 g cooked white rice and 100 g chicken breast",
+      "expected_status": "complete",
+      "expected_total": "315.0",
+      "expect_assumption": true,
+      "matched_expectation": true,
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "150",
+            "kcal": "195.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "assumption": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171077",
+            "grams": "100",
+            "kcal": "120.0",
+            "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+            "source_portion_id": null,
+            "assumption": "Assumed raw weight for chicken breast. Uses skinless, boneless meat only.",
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "315.0",
+        "known_subtotal_kcal": "315.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 7.339797624852508,
+          "load_seconds": 8.749775588512421e-07,
+          "peak_mlx_bytes": 8386944964,
+          "process_peak_rss_bytes": 5652119552
+        }
+      }
+    },
+    {
+      "id": "missing_amount",
+      "input": "chicken breast",
+      "expected_status": "incomplete",
+      "expected_total": null,
+      "expect_assumption": false,
+      "matched_expectation": false,
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model amount or unit is not explicit for chicken breast. Provide grams beside each food or a supported source measure.",
+        "raw_output": "{\"items\": [{\"food\": \"chicken breast\", \"quantity\": 1, \"unit\": null}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 3.775443042162806,
+          "load_seconds": 1.6693957149982452e-07,
+          "peak_mlx_bytes": 8407568324,
+          "process_peak_rss_bytes": 5652119552
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      }
+    }
+  ],
+  "interpretation": "Four of five predeclared response expectations matched. Missing-amount chicken generated an invented quantity and was safely rejected as model_error rather than the expected incomplete response. No total or raw assumption was returned for that failure. These are selected regression checks, not general model accuracy.",
+  "browser": [
+    "45-food introduction explains raw default",
+    "500 g chicken breast visibly returned600.0 kcal and Assumed raw weight for chicken breast. Uses skinless, boneless meat only.",
+    "JSON preserved original chicken breast phrase and exposed source171077 and assumption field"
+  ],
+  "independent_review": "pass",
+  "limitations": [
+    "Unknown or ambiguous extra clauses can block a default and require explicit preparation.",
+    "The default is limited to chicken breast, not unspecified chicken cuts or other foods.",
+    "Existing extraction errors remain."
+  ],
+  "model_prompt_catalog_unchanged": true,
+  "published": false
+}

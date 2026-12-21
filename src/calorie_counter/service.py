@@ -53,6 +53,6 @@ class MealService:
         if extraction["status"] != "ok":
             return extraction | {"total_kcal": None, "known_subtotal_kcal": None}
         mentions = parse_extraction(extraction["raw_output"], text)
-        return calculate(mentions, self.catalog, extraction["raw_output"]).as_dict() | {
-            "metrics": extraction["metrics"]
-        }
+        return calculate(
+            mentions, self.catalog, extraction["raw_output"], source_text=text
+        ).as_dict() | {"metrics": extraction["metrics"]}

@@ -1,0 +1,216 @@
+{
+  "documented_utc": "2026-12-21T09:27:23.645140+00:00",
+  "scope": "Documentation snapshot of completed comparison runs. No new training or generation performed.",
+  "training_updates_completed": 759,
+  "validation_selected_update": 699,
+  "selection_criterion": "lowest validation cross-entropy; final cases never used",
+  "conditions": {
+    "original29": {
+      "case_count": 29,
+      "cases_sha256": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02",
+      "catalog_sha256": "904d2b369ec318085a0e899583f295b367280ed119ae33c341eca7e96e6f0708",
+      "catalog_food_count": 10,
+      "original_adapter": {
+        "complete_extraction": {
+          "numerator": 19,
+          "denominator": 27,
+          "value": 0.7037037037037037
+        },
+        "strict_application": {
+          "numerator": 21,
+          "denominator": 29,
+          "value": 0.7241379310344828
+        },
+        "counts": {
+          "expected_items": 31,
+          "predicted_items": 32,
+          "food_correct": 27,
+          "quantity_correct": 26,
+          "unit_correct": 25,
+          "false_positives": 5,
+          "missed_items": 4,
+          "complete_extraction_correct": 19,
+          "application_correct": 21,
+          "parse_failure": 1,
+          "grounding_failure": 4,
+          "model_failure": 5
+        }
+      },
+      "selected_699_adapter": {
+        "complete_extraction": {
+          "numerator": 21,
+          "denominator": 27,
+          "value": 0.7777777777777778
+        },
+        "strict_application": {
+          "numerator": 23,
+          "denominator": 29,
+          "value": 0.7931034482758621
+        },
+        "counts": {
+          "expected_items": 31,
+          "predicted_items": 31,
+          "food_correct": 28,
+          "quantity_correct": 27,
+          "unit_correct": 26,
+          "false_positives": 3,
+          "missed_items": 3,
+          "complete_extraction_correct": 21,
+          "application_correct": 23,
+          "parse_failure": 1,
+          "grounding_failure": 3,
+          "model_failure": 4
+        }
+      },
+      "final_759_adapter": {
+        "complete_extraction": {
+          "numerator": 21,
+          "denominator": 27,
+          "value": 0.7777777777777778
+        },
+        "strict_application": {
+          "numerator": 23,
+          "denominator": 29,
+          "value": 0.7931034482758621
+        },
+        "counts": {
+          "expected_items": 31,
+          "predicted_items": 32,
+          "food_correct": 29,
+          "quantity_correct": 28,
+          "unit_correct": 26,
+          "false_positives": 3,
+          "missed_items": 2,
+          "complete_extraction_correct": 21,
+          "application_correct": 23,
+          "parse_failure": 0,
+          "grounding_failure": 3,
+          "model_failure": 3
+        }
+      }
+    },
+    "additional40": {
+      "case_count": 40,
+      "cases_sha256": "1d48ed5fac8d5dae0ba469a91d6ece5c1b65f496f549ed7a2bd637fa3b373025",
+      "catalog_sha256": "b6d4eadcb84eb16629f882589d21ffab29a9ebd6f0eaf16f4fcb934f9adfdbf8",
+      "catalog_food_count": 45,
+      "original_adapter": {
+        "complete_extraction": {
+          "numerator": 33,
+          "denominator": 40,
+          "value": 0.825
+        },
+        "strict_application": {
+          "numerator": 33,
+          "denominator": 40,
+          "value": 0.825
+        },
+        "counts": {
+          "expected_items": 43,
+          "predicted_items": 45,
+          "food_correct": 39,
+          "quantity_correct": 38,
+          "unit_correct": 38,
+          "false_positives": 6,
+          "missed_items": 4,
+          "complete_extraction_correct": 33,
+          "application_correct": 33,
+          "parse_failure": 0,
+          "grounding_failure": 2,
+          "model_failure": 2
+        }
+      },
+      "selected_699_adapter": {
+        "complete_extraction": {
+          "numerator": 37,
+          "denominator": 40,
+          "value": 0.925
+        },
+        "strict_application": {
+          "numerator": 37,
+          "denominator": 40,
+          "value": 0.925
+        },
+        "counts": {
+          "expected_items": 43,
+          "predicted_items": 44,
+          "food_correct": 43,
+          "quantity_correct": 42,
+          "unit_correct": 42,
+          "false_positives": 1,
+          "missed_items": 0,
+          "complete_extraction_correct": 37,
+          "application_correct": 37,
+          "parse_failure": 1,
+          "grounding_failure": 0,
+          "model_failure": 1
+        }
+      },
+      "final_759_adapter": {
+        "complete_extraction": {
+          "numerator": 37,
+          "denominator": 40,
+          "value": 0.925
+        },
+        "strict_application": {
+          "numerator": 37,
+          "denominator": 40,
+          "value": 0.925
+        },
+        "counts": {
+          "expected_items": 43,
+          "predicted_items": 45,
+          "food_correct": 43,
+          "quantity_correct": 42,
+          "unit_correct": 42,
+          "false_positives": 2,
+          "missed_items": 0,
+          "complete_extraction_correct": 37,
+          "application_correct": 37,
+          "parse_failure": 0,
+          "grounding_failure": 1,
+          "model_failure": 1
+        }
+      }
+    }
+  },
+  "comparison_status": "completed",
+  "runs": [
+    {
+      "condition": "control",
+      "exit_code": 0,
+      "case_calls": 69,
+      "generation_runtime_failures": 0
+    },
+    {
+      "condition": "new",
+      "exit_code": 0,
+      "case_calls": 69,
+      "generation_runtime_failures": 0
+    },
+    {
+      "condition": "final",
+      "exit_code": 0,
+      "case_calls": 69,
+      "generation_runtime_failures": 0
+    }
+  ],
+  "adapter_sha256": {
+    "original_adapter": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+    "selected_699_adapter": "918a3c9dc61d6c6f7a5403e9fa6af2aa30cdbd37854fb6d1aa357af981ab3c47",
+    "final_759_adapter": "2813f8e120fb6c263f3a9d1d448913d8c1fd91d93444ee6d1dc25ec9439ab268"
+  },
+  "summary_file_sha256": {
+    "control-summary.json": "3341d1eec76a56401d70e0d28c1534dd310bd3e7b97052948ca0039e76ac2fd7",
+    "new-summary.json": "1f24691e15711ab57cf1e447287327fe16debc5bcc5fb622aaa47273b78e0c0f",
+    "final-summary.json": "5f3ee5b6e8fc989fa66291e8df2ed16f6e6f028eda1d47afc000d1c6a07d5353"
+  },
+  "limits": [
+    "Original29 uses10food catalog; additional40 uses45food catalog. Report separately.",
+    "One training seed and small assistant-authored sets; not general calorie accuracy.",
+    "Update699 selected by validation loss before application scoring; final759 is a diagnostic comparison.",
+    "No numeric accuracy target was recorded.",
+    "This document does not assert that the running app has changed adapters.",
+    "Original base and selected74 reports are preserved unchanged."
+  ]
+}

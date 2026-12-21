@@ -1,0 +1,127 @@
+[
+  {
+    "condition": "base",
+    "original_extraction": 12,
+    "replayed_extraction": 12,
+    "original_application": 14,
+    "replayed_application": 14,
+    "cases": 29,
+    "changed": [
+      {
+        "id": "oats-milk",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "banana-source-size",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "bread-source-slice",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "peanut-source-tbsp",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "rice-source-cup",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "fraction",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "duplicate",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "egg-large",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "apple-size",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "missing-amount",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "missing-unit",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "unspecified-banana",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "unsupported-volume",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      },
+      {
+        "id": "chicken-volume",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      }
+    ]
+  },
+  {
+    "condition": "adapter",
+    "original_extraction": 19,
+    "replayed_extraction": 19,
+    "original_application": 21,
+    "replayed_application": 21,
+    "cases": 29,
+    "changed": [
+      {
+        "id": "egg-large",
+        "old_status": "incomplete",
+        "new_status": "model_error",
+        "old_application_correct": false,
+        "new_application_correct": false
+      }
+    ]
+  }
+]

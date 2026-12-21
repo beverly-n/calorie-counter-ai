@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-12-21T07:27:09.949600+00:00",
+  "source_base": "76bcf4eae712931ce6b145bb8ec7072152e115ce",
+  "changes": "reviewed quantity grounding and Mac launcher",
+  "checks": [
+    {
+      "command": ".venv/bin/pytest",
+      "exit_code": 0,
+      "tests_passed": 128,
+      "coverage_percent": 98.1
+    },
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "zsh ./run-local.command",
+      "exit_code": 0,
+      "result": "locked MLX environment checked; recognized running correct-title app without duplicate"
+    }
+  ],
+  "model_accuracy_claim": false,
+  "original_reports_unchanged": true
+}
