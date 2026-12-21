@@ -50,7 +50,7 @@ Nutrition records supply energy values. Extraction examples teach foods and amou
 | Choice | Default and benefit | Alternative and tradeoff |
 | --- | --- | --- |
 | Nutrition | The bundled USDA SR Legacy April 2018 snapshot retains FDC IDs, exact descriptions, energy record IDs and values, and checked source portions. Expected calculations are inspectable. | Open Food Facts or manufacturer labels support specific products. Live lookup adds coverage, identity checks, network failures, and changing responses. USDA values are historical and generic. |
-| Food coverage | The historical 45-record evaluation snapshot retains the ten original records and adds 35 food and preparation records. [Food coverage](food-coverage.md) describes the expanded catalog. | Unlisted identities remain unsupported. Additions require grams or kilograms. Source checks do not establish model extraction. |
+| Food coverage | The application catalog contains 124 records. Historical evaluations retain separate ten-record and 45-record snapshots. [Food coverage](food-coverage.md) describes the application catalog. | Unlisted identities remain unsupported. Additions require grams or kilograms. Source checks do not establish model extraction. |
 | Storage | Bundled JSON is readable and versioned. | SQLite supports indexed queries and persistent edits but adds setup for this small read-only catalog. JSON changes need a checked snapshot. |
 | Extraction examples | Filtered TASTEset lines and assistant-authored meals with gram amounts cover ingredient text and the app's input style. | Manual meals fit the app but take labeling work. Generated examples add variety and need independent checks. Both source and authored labels can contain errors. |
 | Source handling | Pin TASTEset commit `80bb783f521023db9193a90202fa9339afc8f678`, verify its hash, retain its MIT notice, and reject broken spans or complex or ambiguous lines. | Repairing rows retains data but adds judgment and label risk. Filtering reduces variety. |
@@ -144,7 +144,7 @@ Extraction scoring includes generation failures across 27 valid-input cases. App
 
 Pytest provides fixtures and parameterized checks; standard-library `unittest` avoids that dependency with different test setup. Ruff combines lint and formatting; separate tools add configuration. The repository sets an 80% source coverage gate. Fixed labels expose mistakes without relying on a subjective LLM judge. Real model, API, browser, and remote behavior require separate evidence.
 
-GitHub Actions run `50746401497` passed the published implementation's 86 tests. The guard and launcher passed 128 local tests. Software test counts do not measure model accuracy or establish CI for later changes.
+GitHub Actions run `50776193252` passed for commit `e2ab6d1`. The software suite contains 709 tests. Test counts do not measure model accuracy.
 
 ## Local serving and temporary cloud access
 
@@ -164,18 +164,15 @@ AWS is optional. Retained storage and active compute have separate costs; the co
 
 The README, config, and source describe the implementation. Official metadata describe checkpoint files. [Results](results.md) record the experiment and actual requests without establishing a hardware speed winner. [Known issues](known-issues.md) track extraction failures, conservative validation, finite coverage, and the offline cloud endpoint.
 
-
 ## Preparation default for chicken breast
 
 The independent `/analyze` API applies a labeled raw assumption when chicken-breast preparation is unstated. It checks the original input before selecting the raw meat-only record. Explicit cooked or other preparation details keep their own meaning. Missing quantities and unsupported units remain uncounted. This reduces clarification for a bare gram amount while making the assumed weight basis visible. It can differ from the food actually eaten, so the user can specify a cooking method instead.
 
 The rule lives in calculation code, separate from the model's literal extraction and the catalog's exact aliases. API items retain the extracted food and include `assumption`; API responses include the disclosure for both complete estimates and partial subtotals. The conversation asks for preparation rather than applying this default. Evaluation reports identify the assumption policy separately from the catalog fingerprint. Historical model and application scores describe their recorded policy.
 
-
 ## Changes after testing
 
 [Errors, changes and tradeoffs](iterations.md) documents the evidence behind the amount guard, preparation questions, one-input conversation, revised-meal routing and labeled summary. It records benefits and costs separately from the original frozen model results.
-
 
 ## December 21 food-group expansion
 

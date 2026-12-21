@@ -66,7 +66,7 @@ Additional cases, frozen 45-food catalog:
 
 The update-699 candidate improved strict correctness by two cases on the original set and four on the additional set. Aggregate improvement can hide regressions, so the [follow-up](training-followup.md) retains case-level changes. Update 759 tied the exact-match totals but produced different raw errors and counts. It was a diagnostic comparison, not the checkpoint-selection rule. Lower validation loss alone did not establish these application results.
 
-These comparisons use frozen conditions rather than later live app changes. They do not replace the historical base-versus-update-74 experiment or establish general calorie accuracy. This write-up does not claim that the serving adapter changed. See the [original-set outputs](../reports/longer-training-evaluation/new-original29.json) and [additional-set outputs](../reports/longer-training-evaluation/new-additional40.json) for the selected candidate.
+These comparisons use frozen conditions rather than later live app changes. They do not replace the historical base-versus-update-74 experiment or establish general calorie accuracy. The serving adapter remains update 74. See the [original-set outputs](../reports/longer-training-evaluation/new-original29.json) and [additional-set outputs](../reports/longer-training-evaluation/new-additional40.json) for the selected candidate.
 
 ## Conversation and layout changes
 
@@ -76,7 +76,7 @@ The implementation keeps a meal draft and confirmed fields for each browser sess
 
 | Problem or feedback | What changed and why | Benefit | Tradeoff |
 | --- | --- | --- | --- |
-| Message and a separate meal editor offered competing ways to change the same meal. Both inputs could change the same meal. | Keep one Message input for meals, answers and revisions. | There is one place to type and submit changes. | The app must distinguish a short correction from a full replacement. |
+| Message and a separate meal editor offered competing ways to change the same meal. | Keep one Message input for meals, answers and revisions. | There is one place to type and submit changes. | The app must distinguish a short correction from a full replacement. |
 | A complete revised description was rejected as a short correction, leaving the original draft visible. | Recognize full descriptions and support explicit `replace meal with …` or `my meal is …` replacements. Keep the latest submitted draft on extraction failure and retry. | A rejected model output does not restore an older meal. | Automatic recognition is bounded. Explicit replacement wording handles other revisions. |
 | `500 g raw chicken breast` after roasted chicken was parsed as an amount with the invalid unit `g raw`. | Recognize an exact food-and-amount replacement before stripping the old food label; validate units against the selected food. | The observed replacement returned raw chicken at 600.0 kcal without corrupting the draft. | This is a supported correction grammar, not unrestricted conversational understanding. |
 | A correction could be misrouted while another food was awaiting an answer, or could target a duplicate food name. | Preserve valid answers to the pending question; route explicit interruptions and ask which item when ambiguous. | Confirmed foods and amounts remain available across clarifications. | More interaction paths need separate behavior checks. |
@@ -116,14 +116,8 @@ The paired checkpoint comparison is complete. Broader model, conversation and us
 
 Remote browser and API access were verified during a bounded Linux test. That endpoint is offline after shutdown. Remote access requires a running session and a verified URL.
 
-
 ## December 21 food-group expansion
 
-The catalog expanded from 45 to 124 saved records, with 79 additions across beef, pork, other proteins, produce, grains and starches, dairy, nuts and fats. The previous 45 records remain unchanged. [Food coverage](food-coverage.md) lists the groups and links exact source identities.
+The catalog expanded from 45 to 124 checked USDA records without changing the serving adapter or historical frozen scores. Bundled records keep calculation and source checks reproducible, but coverage remains finite. New records require grams or kilograms; conversation suggestions preserve amounts while asking for an explicit food identity. [Food coverage](food-coverage.md) lists the additions and source checks.
 
-The implementation extends the pinned USDA catalog instead of adding a live lookup. This keeps source checks reproducible and calculations inspectable. The tradeoff is bounded coverage and specific names for cuts and preparations. New records accept grams or kilograms; unverified household portions remain unsupported. Conversation suggestions help users select a saved identity while preserving their amount. They do not silently resolve ambiguous foods.
-
-Independent source and behavior reviews passed. The full suite passed 709 tests with 98.46% source coverage. These checks validate catalog data and application behavior. Selected live model checks are recorded separately; this expansion does not change the original frozen accuracy scores or the serving adapter.
-
-
-The eight selected live requests covered one addition per group. Seven matched the expected USDA record and 100 g total. `100 g raw turkey breast meat only` produced `raw turkey breast meat`, dropping `only`; exact matching left it uncounted. This is a retained extraction failure, not missing source data. See [raw requests](../reports/food-groups-live-checks.json). A native browser check also returned 143.0 kcal for 100 g roasted lean pork tenderloin.
+Seven of eight selected live requests matched their expected record and total. The turkey request lost `only` from its name and remained uncounted. A browser request returned 143.0 kcal for 100 g roasted lean pork tenderloin. [Raw requests](../reports/food-groups-live-checks.json) retain the outcomes.

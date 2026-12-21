@@ -2,13 +2,13 @@
 
 The first LoRA experiment completed 100 updates on a prepared set of 759 training examples. With a batch size of one, this covered less than one full pass. Validation selected the adapter saved after update 74. The original training and evaluation reports remain the record of that experiment.
 
-## Current experiment
+## 759-update experiment
 
 A separate run completed 759 updates to cover the existing training set once. The set contains 604 examples from TASTEset and 155 assistant-authored examples. Another 105 examples are reserved for validation. This experiment increased training exposure while preserving the data, model revision, BF16 precision, seed, and LoRA settings.
 
 The training wrapper's initial 100-update ceiling was removed. It accepts positive integer update counts and retains 100 as its default. A regression check reproduced the rejection of 759 before the change and passed afterward. The pre-run software suite passed all 211 tests.
 
-Validation selected update 699 with loss 0.00559478. The final 759-update weights had validation loss 0.01379866. The paired application comparison is complete. The [follow-up report](../reports/longer-training.json), [all training metrics](../reports/longer-training-metrics.jsonl), and [per-case evaluation reports](../reports/longer-training-evaluation/) retain the measured results. Raw GPU failure logs remain in the workspace verification evidence.
+Validation selected update 699 with loss 0.00559478. The final 759-update weights had validation loss 0.01379866. The paired application comparison is complete. The [follow-up report](../reports/longer-training.json), [all training metrics](../reports/longer-training-metrics.jsonl), and [per-case evaluation reports](../reports/longer-training-evaluation/) retain the measured results.
 
 After the README's local setup and data preparation, the same full-pass settings can be requested with the original LoRA configuration and an empty output directory:
 
@@ -31,10 +31,10 @@ Validation loss selected update 699 before application testing. All three adapte
 | Adapter | Validation loss | Exact extraction, original | Strict application, original | Strict application, additional |
 | --- | --- | --- | --- | --- |
 | Original selected update 74 | 0.01526434 | 19/27 | 21/29 | 33/40 |
-| New validation-selected update 699 | 0.00559478 | 21/27 | 23/29 | 37/40 |
+| Validation-selected update 699 | 0.00559478 | 21/27 | 23/29 | 37/40 |
 | Final update 759, diagnostic only | 0.01379866 | 21/27 | 23/29 | 37/40 |
 
-Each condition completed 69 actual model calls with zero generation runtime failures. Schema and extraction failures remain in the scores. Exact extraction excludes two input-error cases in the original set. Strict application scoring also requires the expected extracted items, so an equivalent kg-to-g conversion fails that strict measure even when its calorie total is correct.
+Each condition completed 69 evaluated requests with zero generation runtime failures. Schema and extraction failures remain in the scores. Exact extraction excludes two input-error cases in the original set. Strict application scoring also requires the expected extracted items, so an equivalent kg-to-g conversion fails that strict measure even when its calorie total is correct.
 
 The selected adapter improved four original cases, including eggs and peanut-butter identity, but regressed on two. It merged `dry oats and 109 g whole milk` into one food and omitted the explicit `serving` unit from chicken. Both regressions were rejected by the application instead of producing a complete total. On the additional cases, it fixed four food-identity cases and introduced no strict-score regressions. Remaining failures include non-meal requests, instruction-like inputs, a literal banana/plural mismatch, and source-unit preservation. No incorrect complete calorie total was observed in these 69 cases for any of the three conditions. This is limited test evidence, not a general safety guarantee.
 

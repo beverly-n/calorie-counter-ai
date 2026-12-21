@@ -99,7 +99,7 @@ The cloud report records shutdown verification and its limits. An early manual s
 
 ## Software and artifact checks
 
-The published implementation passed GitHub Actions run `50746401497` with 86 software tests. Its saved local check reported 98.04% source coverage. After the amount guard and portable launcher were added, all 128 tests passed with 98.10% coverage. Ruff lint, formatting and independent correctness review passed. The local model/API rechecks above passed their regression acceptance checks. The 128-test follow-up is local evidence, not a new CI result. These checks validate software behavior. They do not measure general model accuracy. See [follow-up checks](../reports/guard-software-checks.json).
+The suite passed 709 software tests with 98.46% source coverage on December 21, 2026. Ruff lint and formatting passed. GitHub Actions run `50776193252` passed for commit `e2ab6d1`. These checks validate software behavior; they do not measure general model accuracy. Historical [amount-guard checks](../reports/guard-software-checks.json) record the earlier 128-test stage.
 
 [Original check output](../reports/software-checks.txt) and [original source hashes](../reports/checked-source-hashes.json) identify the implementation used for the completed training experiment. The amount guard is a later software change; it does not alter that recorded experiment.
 
@@ -109,13 +109,11 @@ The [export/load report](../reports/main-export-transformers-check.json) records
 
 The local CLI binds only to localhost. The temporary cloud test ended without an active presentation endpoint. Presentation delivery remains separate from the completed test. This experiment establishes no model or runtime speed advantage.
 
-
 ## Evaluation across catalog versions
 
 The frozen 29-case inputs and extraction labels are unchanged. Their original application-status labels describe the ten-food catalog in [the version 1 snapshot](../data/evaluation-catalog-v1.json). The original base and adapter reports retain those historical results.
 
 Application expectations use the catalog supplied to each evaluation. For example, the frozen fried-and-roasted chicken case becomes complete when fried chicken is supported. Each case retains `frozen_expected_status` alongside the expected result for the evaluated catalog. Report metadata includes `catalog_sha256` for its food records, aliases, source and portion mappings, plus the food count. Application scores from different catalog hashes combine catalog and model effects. They cannot establish a model improvement alone.
-
 
 ## Chicken preparation verification, December 21, 2026
 
@@ -123,8 +121,7 @@ At this stage, the catalog contained 45 records. Five additions cover grilled, s
 
 Actual local model/API requests returned 151.0 kcal for 100 g grilled chicken, 187.0 for fried, 151.0 for stewed and 137.0 for rotisserie. The mixed rice/grilled-chicken meal returned 346.0 kcal. Raw and roasted regression requests returned 120.0 and 165.0 kcal per 100 g. Bare cooked and unsupported boiled descriptions stayed incomplete. Braised chicken produced the invented name `bailed chicken breast` and was rejected. The oats/milk request also retained a quantity error. All outcomes are saved in [the request report](../reports/chicken-verification.json). These selected checks do not establish general model accuracy.
 
-Native Chrome verified the 45-food disclosure, the cooking-method choices for explicit cooked chicken and the grilled-chicken result. The completed local suite passed 203 software tests with 98.45% coverage. Ruff lint, formatting and diff checks passed. Source data and application behavior were reviewed independently. No missing-preparation assumption, retraining, publication or cloud restart was performed.
-
+Native Chrome verified the 45-food disclosure, the cooking-method choices for explicit cooked chicken and the grilled-chicken result. The completed local suite passed 203 software tests with 98.45% coverage. Ruff lint, formatting and diff checks passed. Source data and application behavior were reviewed independently. This check preceded the raw-weight default and did not retrain the model or restart the cloud process.
 
 ## Labeled raw-weight default, December 21, 2026
 
@@ -133,7 +130,6 @@ The `/analyze` API uses a disclosed raw-weight assumption for chicken breast whe
 Actual model/API checks returned 600.0 kcal with the disclosure for `500 g chicken breast`, 315.0 kcal with the disclosure for rice and unqualified chicken breast, and 151.0 kcal without an assumption for explicit grilled chicken. Explicit cooked chicken remained incomplete with no raw assumption. A no-amount chicken request still caused the model to invent a quantity. Validation rejected it and withheld the total. Four of five predeclared response expectations matched, with all outcomes retained in [the default report](../reports/raw-assumption-checks.json).
 
 The final local suite passed 251 tests with 98.39% coverage. Independent review, Ruff lint, formatting and diff checks passed. Native Chrome verified the introduction and the visible 600.0 kcal raw-weight disclosure. Complex descriptions can still require clarification, and extraction errors remain. No model, prompt, source catalog, training or frozen experiment result changed for this feature.
-
 
 ## Conversation checks, December 21, 2026
 
@@ -152,7 +148,6 @@ The [recorded requests](../reports/conversation-checks.json) preserve drafts, ra
 
 The [preparation-order check](../reports/word-order-checks.json) returned 151.0 kcal for both `100 g grilled chicken breast` and `100 g chicken breast grilled`, resolving to the same USDA record while retaining literal model output. Seven runtime aliases handle these bounded chicken preparation reversals. Source food records are unchanged; unsupported modifiers remain unresolved. Two successful examples do not establish order independence for arbitrary foods or descriptions.
 
-
 ## December 21 food-group expansion
 
 The requested scope grew from 45 to 124 saved records, with 79 additions across beef, pork, other proteins, produce, grains and starches, dairy, nuts and fats. The previous 45 records remain unchanged. [Food coverage](food-coverage.md) lists the groups and links exact source identities.
@@ -160,6 +155,5 @@ The requested scope grew from 45 to 124 saved records, with 79 additions across 
 The implementation extends the pinned USDA catalog instead of adding a live lookup. This keeps source checks reproducible and calculations inspectable. The tradeoff is bounded coverage and specific names for cuts and preparations. New records accept grams or kilograms; unverified household portions remain unsupported. Conversation suggestions help users select a saved identity while preserving their amount. They do not silently resolve ambiguous foods.
 
 Independent source and behavior reviews passed. The full suite passed 709 tests with 98.46% source coverage. These checks validate catalog data and application behavior. Selected live model checks are recorded separately; this expansion does not change the original frozen accuracy scores or the serving adapter.
-
 
 The eight selected live requests covered one addition per group. Seven matched the expected USDA record and 100 g total. `100 g raw turkey breast meat only` produced `raw turkey breast meat`, dropping `only`; exact matching left it uncounted. This is a retained extraction failure, not missing source data. See [raw requests](../reports/food-groups-live-checks.json). A native browser check also returned 143.0 kcal for 100 g roasted lean pork tenderloin.

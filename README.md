@@ -183,7 +183,7 @@ uv run calorie-counter evaluate --model "$MODEL_PATH" \
   --cases data/heldout.jsonl --output outputs/adapter.json
 ```
 
-Reports retain every input, expected item, prediction, raw output, failure and application result. They score individual fields and complete meals. Item order does not matter; duplicate counts, extra foods and missing foods do. Rejected invented foods still count against extraction.
+Reports retain every input, expected item, prediction, raw output, failure and application result. They score individual fields and complete meals. The scoring contract ignores item order and counts duplicates, extra foods and missing foods. The amount validator can reject reordered rows for repeated identical foods with different amounts. See [known issue Q7](docs/known-issues.md). Rejected invented foods still count against extraction.
 
 Extraction uses the 27 valid inputs, including failures. Application scoring adds two invalid inputs, which must be rejected without generation. Replaying saved outputs through the amount guard preserved these scores without new model calls. [Measured results](docs/results.md) and [decision notes](docs/decisions.md#evaluation-separates-extraction-from-application-behavior) define the full scoring contract.
 
@@ -245,11 +245,9 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-The lint and test commands do not call a model or network service. Installing dependencies with `uv sync` can use the network. The repository requires 80% source coverage. GitHub Actions run `50746401497` passed the published implementation's 86 tests.
+The lint and test commands do not call a model or network service. Dependency installation can use the network. The suite passed 709 tests with 98.46% source coverage on December 21, 2026. Ruff lint and formatting passed. The coverage requirement is 80%. GitHub Actions run `50776193252` passed for commit `e2ab6d1`.
 
-The amount guard and launcher passed 128 local tests with 98.10% coverage, Ruff lint and formatting. [Follow-up checks](reports/guard-software-checks.json) record that evidence. Those changes have no new published CI result. Model, browser and cloud checks are recorded separately in [measured results](docs/results.md).
-
-Saved catalog checks include source verification for 40 records and 30 portions, 184 local tests with 98.13% coverage, and eight selected live requests. These results refer to the recorded source versions. Later UI edits need their own checks. The expanded catalog has no new frozen accuracy score.
+Software checks verify calculation, validation, catalog matching and conversation behavior. They do not measure model accuracy. [Measured results](docs/results.md) separate software checks, frozen evaluation and selected live requests.
 
 ## Sources and licenses
 
@@ -257,10 +255,3 @@ Saved catalog checks include source verification for 40 records and 30 portions,
 - [TASTEset](https://github.com/taisti/TASTEset/tree/80bb783f521023db9193a90202fa9339afc8f678) supplies ingredient annotations. Its MIT notice is in `data/licenses/`, and `data/source-manifest.json` records the source and hashes.
 - [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) supplies the base model. Retain its model card and license notices with exported weights. [Saved checkpoint metadata](docs/model-sources.json) support the model comparison.
 - [MLX LM](https://github.com/ml-explore/mlx-lm) supplies Mac training and inference. [Gradio](https://www.gradio.app/) supplies the browser interface and API. The implementation was checked against MLX LM 0.32.2 and Gradio 6.34.0.
-
-The 45-record chicken extension passed 203 local software tests with 98.45% coverage. Selected real model/API checks returned estimates for grilled, fried, stewed and rotisserie chicken. Braised chicken and the oats/milk quantity retained model errors. See the [complete request results](reports/chicken-verification.json).
-
-For plain chicken breast with an explicit gram or kilogram amount and no preparation, the `/analyze` API assumes raw weight and displays **Assumed raw weight** with the estimate. The source is raw skinless, boneless chicken breast meat only. This default does not apply to an unspecified chicken cut, missing amounts or explicitly cooked chicken. Ambiguous extra clauses can also require an explicit preparation. Add a cooking method to use a cooked record. The API preserves the original extracted food and includes an `assumption` field for each item.
-
-
-The latest food-group expansion contains 124 source-checked records. All 79 additions passed calculation tests. The full local suite passed 709 tests with 98.46% source coverage, plus Ruff lint and formatting. Seven of eight selected live requests matched their expected source record and total; turkey lost a modifier and remained uncounted. These checks are separate from the original frozen evaluation. See [food coverage](docs/food-coverage.md) and [raw live requests](reports/food-groups-live-checks.json).
