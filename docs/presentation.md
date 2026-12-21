@@ -2,6 +2,8 @@
 
 Calorie Counter AI estimates calories from a text meal description. A language model extracts foods, quantities and units. Python validates the extraction and calculates estimates from saved USDA records. The browser and API share the same service.
 
+<img width="1444" height="704" alt="image" src="https://github.com/user-attachments/assets/dc828c43-d85b-45e6-b1c4-4966ef802ac4" />
+
 ## Meal input and response
 
 The recorded request `150 g cooked white rice and 100 g roasted chicken breast` returned **360.0 kcal** in local and cloud checks. Results include each matched food, its amount, source identity and estimated calories. Unsupported foods remain uncounted. An incomplete result does not mean the meal contains zero calories.
