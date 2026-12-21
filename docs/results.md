@@ -93,13 +93,13 @@ These requests verified remote access and the listed examples. They are not a fr
 
 The first request recorded 45.54 seconds of model loading. Later observed generation took about 1 to 2 seconds. Load time, generation time, and client wall time are separate fields. These requests were not a controlled Mac-versus-cloud speed comparison.
 
-The default CLI kept `share=False`. A separate cloud wrapper used `share=True` to provide the tested temporary public HTTPS URL without an application login. The process stopped at 07:35 UTC on December 21, 2026. That URL is offline. Temporary control resources and staging were cleaned up. The model, environment, and 50 GB persistent storage were retained.
+The default CLI kept `share=False`. A separate cloud wrapper used `share=True` to provide the tested temporary public HTTPS URL without an application login. The process stopped after remote-access verification. That URL is offline. Temporary control resources and staging were cleaned up. The model, environment, and 50 GB persistent storage were retained.
 
 The cloud report records shutdown verification and its limits. An early manual stop ended the test before the scheduled deadline, so future schedule delivery was not observed. A future presentation needs another bounded start and a new verified URL.
 
 ## Software and artifact checks
 
-The suite passed 709 software tests with 98.46% source coverage on December 21, 2026. Ruff lint and formatting passed. GitHub Actions run `50776193252` passed for commit `e2ab6d1`. These checks validate software behavior; they do not measure general model accuracy. Historical [amount-guard checks](../reports/guard-software-checks.json) record the earlier 128-test stage.
+The suite passed 709 software tests with 98.46% source coverage. Ruff lint and formatting passed. GitHub Actions run `50776193252` passed for commit `e2ab6d1`. These checks validate software behavior; they do not measure general model accuracy. Historical [amount-guard checks](../reports/guard-software-checks.json) record the earlier 128-test stage.
 
 [Original check output](../reports/software-checks.txt) and [original source hashes](../reports/checked-source-hashes.json) identify the implementation used for the completed training experiment. The amount guard is a later software change; it does not alter that recorded experiment.
 
@@ -115,7 +115,7 @@ The frozen 29-case inputs and extraction labels are unchanged. Their original ap
 
 Application expectations use the catalog supplied to each evaluation. For example, the frozen fried-and-roasted chicken case becomes complete when fried chicken is supported. Each case retains `frozen_expected_status` alongside the expected result for the evaluated catalog. Report metadata includes `catalog_sha256` for its food records, aliases, source and portion mappings, plus the food count. Application scores from different catalog hashes combine catalog and model effects. They cannot establish a model improvement alone.
 
-## Chicken preparation verification, December 21, 2026
+## Chicken preparation verification
 
 At this stage, the catalog contained 45 records. Five additions cover grilled, stewed, braised, fried and rotisserie chicken breast meat only. The original 40 records are unchanged. All 45 source records and 30 included portions match the pinned USDA archive.
 
@@ -123,7 +123,7 @@ Actual local model/API requests returned 151.0 kcal for 100 g grilled chicken, 1
 
 Native Chrome verified the 45-food disclosure, the cooking-method choices for explicit cooked chicken and the grilled-chicken result. The completed local suite passed 203 software tests with 98.45% coverage. Ruff lint, formatting and diff checks passed. Source data and application behavior were reviewed independently. This check preceded the raw-weight default and did not retrain the model or restart the cloud process.
 
-## Labeled raw-weight default, December 21, 2026
+## Labeled raw-weight default
 
 The `/analyze` API uses a disclosed raw-weight assumption for chicken breast when preparation is unstated. The API retains the original food phrase and exposes an assumption field. The screen displays the assumption for complete and partial results. Explicit cooked and other preparation details cannot trigger this fallback.
 
@@ -131,7 +131,7 @@ Actual model/API checks returned 600.0 kcal with the disclosure for `500 g chick
 
 The final local suite passed 251 tests with 98.39% coverage. Independent review, Ruff lint, formatting and diff checks passed. Native Chrome verified the introduction and the visible 600.0 kcal raw-weight disclosure. Complex descriptions can still require clarification, and extraction errors remain. No model, prompt, source catalog, training or frozen experiment result changed for this feature.
 
-## Conversation checks, December 21, 2026
+## Conversation checks
 
 The browser moved from independent full-meal submissions to a session-local conversation with one Message input. This changed interaction and validation; it did not retrain the model or update the original frozen scores. [Errors, changes and tradeoffs](iterations.md) explains the layout and state-management decisions.
 
@@ -148,7 +148,7 @@ The [recorded requests](../reports/conversation-checks.json) preserve drafts, ra
 
 The [preparation-order check](../reports/word-order-checks.json) returned 151.0 kcal for both `100 g grilled chicken breast` and `100 g chicken breast grilled`, resolving to the same USDA record while retaining literal model output. Seven runtime aliases handle these bounded chicken preparation reversals. Source food records are unchanged; unsupported modifiers remain unresolved. Two successful examples do not establish order independence for arbitrary foods or descriptions.
 
-## December 21 food-group expansion
+## Food-group expansion
 
 The requested scope grew from 45 to 124 saved records, with 79 additions across beef, pork, other proteins, produce, grains and starches, dairy, nuts and fats. The previous 45 records remain unchanged. [Food coverage](food-coverage.md) lists the groups and links exact source identities.
 

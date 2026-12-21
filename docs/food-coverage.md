@@ -1,6 +1,6 @@
 # Food coverage
 
-The saved catalog contains 124 USDA records. The December 21 expansion added 79 records while preserving the previous 45. These are specific food identities, not every possible food or recipe.
+The saved catalog contains 124 USDA records. The food-group expansion added 79 records while preserving the previous 45. These are specific food identities, not every possible food or recipe.
 
 | Added group | New records | Examples |
 | --- | ---: | --- |

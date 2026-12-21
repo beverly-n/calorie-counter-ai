@@ -1,88 +1,85 @@
-# Calorie Counter AI technical overview
+# How Calorie Counter AI works
 
-Calorie Counter AI estimates calories from a text meal description. A language model extracts foods, quantities and units. Python validates the extraction and calculates estimates from saved USDA records. The browser and API share the same service.
+Calorie Counter AI estimates calories from a written meal description. A language model reads the foods and amounts. Python checks those details and calculates an estimate using saved food records from the United States Department of Agriculture, or USDA. The app shows which foods were counted and explains anything it could not count.
 
-<img width="1444" height="704" alt="image" src="https://github.com/user-attachments/assets/dc828c43-d85b-45e6-b1c4-4966ef802ac4" />
+<img width="1444" height="704" alt="Calorie Counter AI browser interface" src="https://github.com/user-attachments/assets/dc828c43-d85b-45e6-b1c4-4966ef802ac4" />
 
-## Meal input and response
+## What a user can do
 
-The recorded request `150 g cooked white rice and 100 g roasted chicken breast` returned **360.0 kcal** in local and cloud checks. Results include each matched food, its amount, source identity and estimated calories. Unsupported foods remain uncounted. An incomplete result does not mean the meal contains zero calories.
+A recorded request for `150 g cooked white rice and 100 g roasted chicken breast` returned 360.0 kcal, or dietary Calories, in local and cloud checks. The result includes matched foods, weights, source records and item estimates. This is an estimate based on average food data, not a measurement of the actual meal.
 
-The browser uses one Message input. Follow-up questions collect missing quantities or preparation details without requiring the entire meal again. A read-only Current meal summary displays retained information.
+The browser has one Message input for meal descriptions, follow-up answers and corrections. The Current meal summary shows the information the app has retained. This example illustrates the conversation:
 
-| Message | Recorded behavior |
+| Message | What the app does |
 | --- | --- |
-| `500 g chicken breast` | Requests preparation. |
-| `roasted` | Retains 500 g and returns 825.0 kcal. |
-| `Actually, grilled` | Changes preparation and returns 755.0 kcal. |
-| `100 g` | Retains grilled preparation and returns 151.0 kcal. |
-| `replace meal with 100 g cooked white rice` | Replaces chicken with rice and returns 130.0 kcal. |
-| `start over` | Clears the meal draft. |
+| `500 g chicken breast` | The app asks how the chicken was prepared. |
+| `roasted` | The app retains the 500 g amount and returns 825.0 kcal. |
+| `Actually, grilled` | The app changes the preparation to grilled and returns 755.0 kcal. |
+| `100 g` | The app keeps the grilled preparation, changes the amount and returns 151.0 kcal. |
+| `replace meal with 100 g cooked white rice` | The app replaces the chicken with rice and returns 130.0 kcal. |
+| `start over` | The published interface clears the meal draft. |
 
-Send submits a change. A short correction can retain other confirmed fields. `replace meal with …` or `my meal is …` replaces the whole meal. See [recorded conversation checks](../reports/conversation-checks.json).
+Send submits the message. A short correction can preserve other meal details. An explicit replacement discards the previous meal. These interactions have a limited supported grammar; they do not establish unrestricted conversational understanding. [Recorded conversation checks](../reports/conversation-checks.json) include successful requests and failures.
 
-## Architecture and design tradeoffs
+## How the app turns text into calories
 
-The [system flow diagrams](system-flow.md) illustrate meal processing and the separate training and evaluation process.
+Qwen3-4B-Instruct-2507 is the language model. It returns food names, amounts and units in JSON, a text format that programs can read. Python checks the format and verifies that the food and claimed amount appear in the meal description. It rejects some invented foods and changed amounts before calculating a result.
 
-| Component | Responsibility | Benefit and limit |
-| --- | --- | --- |
-| Qwen3-4B-Instruct-2507 | Extract literal food phrases, amounts and units as JSON. | Handles language variation but can omit foods or change quantities. |
-| Python validation | Check structure, literal food text and amounts beside their foods. | Rejects observed invented portions and changed amounts; conservative checks can reject valid wording. |
-| Bundled USDA catalog | Match explicit food and preparation identities to saved source records. | Makes source values reproducible; coverage and matching remain bounded. |
-| Python calculation | Convert checked portions to grams and calculate energy. | Keeps arithmetic inspectable; generic nutrition values do not measure the actual meal. |
-| Conversation controller | Retain confirmed fields and route corrections or replacements. | Avoids repeated meal entry; supported interactions are bounded. |
+The model does not choose calorie values. Python matches accepted food names to a bundled USDA catalog with 124 records. It converts supported portions to grams, multiplies each weight by its source calories per 100 g and adds the results. For example, 150 g of cooked white rice at 130 kcal per 100 g contributes 195 kcal.
 
-The catalog contains 124 saved records after the December 21, 2026 expansion. [Food coverage](food-coverage.md) lists the supported groups and exact identities. Historical evaluation sets retain their original ten-record and 45-record catalogs.
+The catalog is stored with the app, so requests do not search USDA or call a nutrition service. This makes the source values inspectable and avoids request-time network failures. The tradeoff is limited coverage. A record for one preparation cannot silently stand in for a different preparation. Added foods require grams or kilograms unless a household measure has been checked against the source. [Food coverage](food-coverage.md) explains those limits.
 
-The app does not search USDA live. It passes matched nutrition values directly to calculation code rather than supplying retrieved text to the model. Live lookup would add breadth along with network, identity-selection, caching and reproducibility work.
+The browser and API use the same extraction and calculation service. An API is a way for another program to request a result. The browser adds session-specific meal memory and follow-up questions. The [system diagrams](system-flow.md) show meal processing and the separate training process. [Design decisions](decisions.md) explain the alternatives and tradeoffs.
 
-LoRA trains small added weight updates while retaining the base model. It reduces the number of trainable weights, but the adapter needs its base model and training can introduce regressions. The [design rationale](decisions.md) compares model sizes, serving options, data choices and alternatives. The alternative models were not evaluated on this meal task.
+## What training changed
 
-## Original training and evaluation
+The project uses LoRA, a method that trains a small set of weight changes while retaining the original model. The saved changes are an adapter, which needs the matching base model to run. Training used 759 examples, with another 105 examples reserved for validation. Validation helps choose a saved training state before final testing.
 
-The dataset contained 759 training examples and 105 validation examples. The original run completed 100 updates with batch size one, less than one full pass. Validation selected update 74.
+The original run completed 100 updates with one training example per update, less than one full pass through the data. Validation selected update 74. The app uses that adapter.
 
-Base and adapter evaluation used identical frozen cases, prompt, greedy decoding and a 512-token output limit. Greedy decoding chooses the highest-scored next token. It reduces sampling variation but can still produce wrong answers.
+The base model and selected adapter were tested on identical frozen cases. A frozen set keeps its inputs and expected answers fixed so comparisons use the same questions. Both models used greedy decoding, which chooses the highest-scored next piece of text at each step, and a limit of 512 generated tokens. Tokens are the pieces of text a model processes and produces. This reduces random variation but does not guarantee correct answers.
 
 | Measure | Base model | Selected update 74 |
 | --- | ---: | ---: |
-| Complete food, quantity and unit extraction | 12/27, 44.4% | 19/27, 70.4% |
-| Strict application correctness | 14/29, 48.3% | 21/29, 72.4% |
-| Food recall | 16/31, 51.6% | 27/31, 87.1% |
-| Food precision | 16/30, 53.3% | 27/32, 84.4% |
+| All food names, amounts and units matched the expected answer. | 12 of 27 meals, or 44.4% | 19 of 27 meals, or 70.4% |
+| The full application result matched the strict expected behavior. | 14 of 29 requests, or 48.3% | 21 of 29 requests, or 72.4% |
+| The model found an expected food occurrence. | 16 of 31 occurrences, or 51.6% | 27 of 31 occurrences, or 87.1% |
+| A returned food occurrence matched an expected occurrence. | 16 of 30 returned occurrences, or 53.3% | 27 of 32 returned occurrences, or 84.4% |
 
-Complete extraction improved by seven cases, while eight valid inputs still failed. Extraction uses 27 valid inputs; application correctness also includes two invalid-input guards. These are exact-match task scores from a small, assistant-authored set and one training seed. They do not measure calorie accuracy for arbitrary meals. [Measured results](results.md) retain the outputs and failures.
+Complete extraction improved by seven meals, while eight valid meals still failed. Application scoring includes two invalid inputs that must be rejected without calling the model. The scoring rules require exact expected fields; even an equivalent kilogram-to-gram conversion can fail the strict rule.
 
-## Longer-training comparison
+These scores do not mean calorie estimates are 70.4% accurate on arbitrary meals. The evaluation is small, assistant-authored and based on one training seed, a setting that controls some training randomness. The original comparison used a ten-food catalog. Adding more catalog foods does not change its historical scores. [Measured results](results.md) retains the expected answers, raw outputs and failures.
 
-A separate run completed one full pass through the existing 759 examples. Validation selected update 699 before application scoring. Final update 759 was a diagnostic comparison.
+## What happened with longer training
 
-| Set and measure | Original update 74 | Selected update 699 | Final update 759 diagnostic |
+A separate run completed 759 updates, one full pass through the existing training data. Validation selected update 699 before application scoring. The final update 759 was tested as an additional comparison rather than used to choose the checkpoint.
+
+| Evaluation | Original update 74 | Selected update 699 | Final update 759 |
 | --- | ---: | ---: | ---: |
-| Original 29, complete extraction, ten foods | 19/27 | 21/27 | 21/27 |
-| Original 29, strict application, ten foods | 21/29 | 23/29 | 23/29 |
-| Additional 40, complete extraction, 45 foods | 33/40 | 37/40 | 37/40 |
-| Additional 40, strict application, 45 foods | 33/40 | 37/40 | 37/40 |
+| All extraction fields matched on the original set, using ten foods. | 19 of 27 | 21 of 27 | 21 of 27 |
+| The application result matched on the original set, using ten foods. | 21 of 29 | 23 of 29 | 23 of 29 |
+| All extraction fields matched on the additional set, using 45 foods. | 33 of 40 | 37 of 40 | 37 of 40 |
+| The application result matched on the additional set, using 45 foods. | 33 of 40 | 37 of 40 | 37 of 40 |
 
-All three conditions completed 69 recorded calls without generation-runtime failures. The sets use different catalogs and are reported separately. Update 699 improved aggregate totals but regressed on two original cases. Update 759 tied these totals while producing different errors. The candidate remains saved separately; it has not replaced the original serving adapter.
+Each condition completed 69 evaluated requests without a generation-runtime failure. That means the runs did not stop because model generation crashed. It does not mean every answer was valid or correct. The two input-error cases were rejected without generation.
 
-Two training attempts stopped with Metal Internal Errors after 63 and 89 updates. A third completed after additional runtime configuration. The exact failed local GPU operation remains unproved. [Training follow-up](training-followup.md) records failures, recovery, case-level changes and limitations. The [comparison snapshot](../reports/documentation-comparison.json) preserves counts and artifact identities.
+Update 699 improved the totals but made two original cases worse. Update 759 reached the same totals with different errors. The larger catalog in the additional set also means the two sets must be reported separately. The candidate remains saved separately and has not replaced the app's update-74 adapter.
 
-## Observed failures and corrective changes
+Two training attempts stopped with errors from Metal, the Mac GPU runtime, after 63 and 89 updates. A third completed after runtime configuration changes. The exact failed GPU operation remains unidentified. [Training follow-up](training-followup.md) records the failures, recovery and individual case changes.
 
-| Failure | Change | Remaining limit |
-| --- | --- | --- |
-| `50 g dry oats and 200 g whole milk` became 50 g oats and 20 g milk, yielding 201.7 rather than the checked 311.5 kcal. | An amount guard rejects the unsupported quantity and withholds the total. | Rejection does not repair extraction or detect every omission. |
-| Missing amounts became invented 100 g portions. | Validate claimed quantities against the meal text. | The user must supply a supported amount. |
-| `chicken breast grilled` triggered another preparation question despite an explicit method. | Seven bounded reverse-order chicken aliases. Both orders returned 151.0 kcal for 100 g using FDC 171534. | Unsupported sauce, breading and conflicting preparations remain unresolved. |
-| A failed revised meal left an older draft visible. | Preserve the latest submitted draft on extraction failure and retry. | A retained draft can still fail extraction and receive no total. |
+## Which failures led to changes
 
-The [guard checks](../reports/guard-live-api-checks.json), [word-order checks](../reports/word-order-checks.json) and [change record](iterations.md) retain the evidence and tradeoffs. Source expansion and interface changes do not revise historical model scores.
+The model changed `200 g whole milk` to `20 g` in a meal with oats. Python calculated correctly from those wrong fields, producing 201.7 kcal instead of the checked 311.5 kcal. An amount guard was added to reject unsupported quantities and withhold the total. The guard also rejects invented 100 g portions when no such amount appears in the input. It does not repair the model's answer or find every omitted food.
 
-## API and deployment
+The phrase `chicken breast grilled` triggered another preparation question even though the cooking method was explicit. Seven accepted reverse-order chicken names were added. Recorded requests for both word orders returned 151.0 kcal for 100 g from the same USDA record. This fixes those specific names without establishing that all word orders work.
 
-`/extract` returns model fields. `/analyze` applies validation and calculation. Both are available through the Gradio service. A client request to a running local server is:
+A failed revised meal could leave an older draft visible. The conversation retains the submitted draft on extraction failure and retry so the summary shows what was actually submitted. A visible draft can still fail extraction and receive no total.
+
+A separate validator defect remains open. For `100 g banana and 200 g banana`, correct model rows pass in source order but fail when reversed. The validator associates repeated names with text positions before comparing amounts. [Known issues](known-issues.md) records this defect alongside banana, egg, braised-chicken and other extraction failures. [The change record](iterations.md) explains the corrections and their limits.
+
+## How other programs can call the app
+
+Gradio exposes `/extract` for validated food details and available raw model output. `/analyze` adds catalog matches, weights, estimates and reasons for uncounted foods. A program can call a running local server with:
 
 ```python
 from gradio_client import Client
@@ -92,16 +89,22 @@ meal = "150 g cooked white rice and 100 g roasted chicken breast"
 print(client.predict(meal, api_name="/analyze"))
 ```
 
-The recorded `/analyze` response is 360.0 kcal. The independent API retains a disclosed raw-weight default for unqualified chicken breast; the guided conversation requests preparation. Gradio requests use POST and an event stream. [Setup and API instructions](../README.md#api) describe the request procedure.
+That meal returned 360.0 kcal in recorded checks. Gradio uses a submitted request followed by an event stream that supplies the result. [The API instructions](../README.md#api) include raw HTTP examples and response details.
 
-The original selected artifact ran on Linux with an NVIDIA L4 in SageMaker CodeEditor. All 11 transferred model files matched the Mac export by size and SHA-256. Client requests, raw HTTP and browser interaction reached a temporary HTTPS endpoint. The process stopped at 07:35 UTC on December 21, 2026, and that endpoint is offline.
+The independent API and guided browser conversation differ when chicken-breast preparation is missing. The conversation asks for preparation. The `/analyze` API can assume raw weight for an explicit gram or kilogram amount and labels that assumption. Callers should provide preparation when they know it.
 
-The first cloud request recorded 45.54 seconds of loading. Later generation took about one to two seconds. These observations were not a controlled hardware comparison. [Cloud verification](../reports/cloud-verification.json) records the deployment and requests. Continuous remote availability has not been established.
+## Where the model ran
 
-## Limitations and further evaluation
+Training and local serving used an Apple Silicon Mac. For Linux testing, the selected adapter was combined with its base weights and transferred to an AWS SageMaker environment with an NVIDIA L4 GPU. All 11 transferred files matched the Mac export by size and checksum. Transformers loaded the combined model, and browser, API-client and raw HTTP requests reached it through a temporary public HTTPS link.
 
-The model can omit foods, change quantities and fail on supported names. Validation rejects some failures and can reject valid complex wording. A complete response counts all returned items without proving that every input food was found. USDA values are generic averages.
+The first cloud request recorded 45.54 seconds of model loading. Later generation took about one to two seconds. These are observations from selected requests, not a controlled comparison of Mac and cloud speed.
 
-Further evaluation should include varied independently labeled meals, multiple training seeds, multi-turn corrections, ambiguous targets and recovery. A rules-only parser or another model needs the same fixed conditions for comparison. Training-data improvements need separate held-out cases. Interface usability has not been studied formally.
+The cloud process stopped after verification, and that endpoint is offline. The test link had no application login and depended on a running process. This demonstrates temporary remote access, not continuous service availability. [Cloud verification](../reports/cloud-verification.json) records the environment, requests and shutdown evidence. [The README](../README.md) provides setup and deployment instructions.
 
-Software tests verify calculation, validation and session behavior. Their counts and coverage do not establish model accuracy. [Known issues](known-issues.md) documents the remaining limits.
+## What the results do and do not establish
+
+The project demonstrates model adaptation, a checked nutrition catalog, an API and a browser conversation. It also shows why a working calculation is insufficient when the model supplies wrong food details.
+
+A complete response means all returned foods were counted. It does not prove that the model found every food or preserved every detail. Unsupported foods remain uncounted. If part of a meal cannot be counted, the app withholds the full total and shows the known subtotal. Missing values do not mean zero calories. Even a correct extraction uses generic USDA averages rather than measuring the actual meal.
+
+Further evaluation needs more varied independently labeled meals, repeated training runs, multi-turn corrections, ambiguous targets and recovery after errors. Other models or a rules-only parser need the same fixed conditions for a fair comparison. No formal usability study has been completed. Software tests check the calculation, validation and conversation code; their counts and coverage do not measure general model accuracy.

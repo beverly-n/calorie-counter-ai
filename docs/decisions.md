@@ -1,183 +1,114 @@
-# Why this calorie app uses this design
+# Why the app uses this design
 
-Qwen extracts foods, quantities, and units from meal text. Python validates the output, matches food records, converts portions, and calculates estimated energy. Keeping these steps separate helps locate mistakes.
+Calorie Counter AI turns a written meal description into a calorie estimate. Qwen, a language model, identifies the foods and amounts. Python checks those details, finds matching food records from the United States Department of Agriculture, or USDA and calculates the estimate. This division makes it easier to tell whether a mistake came from reading the meal, choosing a food record or doing the calculation.
 
-The December 21, 2026 experiment completed 100 training updates and frozen before/after evaluation. The merged model passed Linux GPU and temporary remote-access checks. The cloud process stopped after that test. [Results](results.md) retain the gains, regressions, and wrong quantities. See the [README](../README.md) for setup.
+For example, `150 g cooked white rice and 100 g roasted chicken breast` returned 360.0 kcal, or dietary Calories, in recorded local and cloud checks. That result shows that this particular request worked. It does not establish accuracy for other meals. [Measured results](results.md) include successful requests, failures and evaluation scores.
 
-## System design
+## Why the model reads the meal and Python calculates calories
 
-| Component | Implementation | Benefit and limit |
-| --- | --- | --- |
-| Extraction | `Qwen/Qwen3-4B-Instruct-2507` returns foods, quantities and units. | Handles meal language, but can omit foods or change amounts. |
-| Calculation | Python validates fields and calculates from saved USDA records. | Separates extraction errors from arithmetic and source matching. |
-| Training | LoRA on Apple Silicon with MLX. | Limits trainable weights; the adapter requires its base model. |
-| Missing amounts | Use checked food-specific portions or request clarification. | Avoids unsupported portion guesses; some foods remain uncounted. |
-| Evaluation | Score individual fields, complete extraction and application behavior. | Distinguishes error types; small test sets limit broader conclusions. |
-| Access | Browser interface and API, with local serving and a completed temporary cloud test. | Supports interactive and programmatic requests; the tested public endpoint is offline. |
+The model handles variations in written descriptions. It returns food names, amounts and units in JSON, a structured text format that programs can read. It does not supply the calorie values.
 
-## The request passes through four checks
+Python checks the response before using it. Food names must appear in the input, and claimed amounts must be written beside the relevant food. Python then looks for an accepted name in the saved food catalog. Raw and cooked foods have separate records because their energy per gram can differ.
 
-| Stage | Action and purpose | Limitation |
-| --- | --- | --- |
-| Extract | Qwen returns literal food phrases, quantities, and units as JSON. The model handles language. | It can omit food, lose modifiers, or change quantities. |
-| Validate | Python checks structure, literal food text, and amounts and units beside each food occurrence. It rejects malformed output, invented food, and observed unsupported amounts. | Conservative checks can reject valid complex wording. They do not detect every omitted food. |
-| Match and convert | Exact aliases select a record. Grams or a checked food-specific portion establish weight. Raw and cooked foods remain distinct. | Reasonable unlisted phrases and unsupported foods remain uncounted. |
-| Calculate | Python multiplies grams by source energy per 100 g and reports counted and uncounted items. | Generic source values and uncertain food identity limit the estimate. |
+For each matched food, Python multiplies its weight in grams by the USDA calories per 100 g, then divides by 100. For example, 150 g of cooked white rice at 130 kcal per 100 g contributes 195 kcal. Python adds the unrounded item values and rounds the total to one decimal place. Decimal arithmetic makes the rounding rules explicit; it cannot make an average nutrition value exact for a particular plate of food.
 
-A rules-only extractor avoids training and handles fixed phrases predictably. Language variation needs more rules; this alternative was not evaluated on the meal task. Direct model calorie predictions avoid catalog work but make source values, portions, and arithmetic harder to inspect. The service has no substitute parser after extraction fails.
+A model that predicts calories directly would combine language interpretation, food selection and arithmetic in one answer. That would make errors harder to inspect. A parser built entirely from rules would avoid model training, but it would need rules for each supported wording pattern. Neither alternative was evaluated as a replacement.
 
-## Why Qwen3 4B is the starting model
+These checks have limits. They can reject valid but complicated descriptions, and they do not detect every food the model omits. The validator also rejects some correct responses when repeated identical foods with different amounts appear in a different row order. [Known issue Q7](known-issues.md) records that defect.
 
-A parameter is a learned model number. BF16 is the weight precision in the saved official Hub metadata, checked December 21, 2026. The table describes original checkpoint files, not local Ollama models. GB means decimal gigabytes. Weight size does not measure total memory, request time, or meal accuracy.
+## Why Qwen3 4B was used
 
-| Candidate | Parameters | Approximate BF16 weight/index size | Original access and license | Practical benefit | Cost and appropriate role |
-| --- | ---: | ---: | --- | --- | --- |
-| [SmolLM2-360M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) | 0.362 billion | 0.72 GB | Ungated, Apache-2.0 | Smallest weight footprint here. | Meal behavior unknown. Alternative if resources are limited. |
-| [Llama-3.2-1B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) | 1.236 billion | 2.47 GB | Gated, Llama 3.2 Community License | Smaller Llama alternative. | Meal accuracy is unmeasured. Access and training compatibility need checks. |
-| [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | 1.544 billion | 3.09 GB | Ungated, Apache-2.0 | Smaller Qwen alternative; its card discusses structured output. | Meal accuracy is unmeasured. JSON claims do not prove correct portions. |
-| [Llama-3.2-3B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) | 3.213 billion | 6.43 GB | Gated, Llama 3.2 Community License | Three-billion-parameter Llama alternative. | Ollama weights are not automatically an MLX training artifact. Optional serving comparison. |
-| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | 4.022 billion | 8.05 GB | Ungated, Apache-2.0 | Selected instruction model with direct, non-thinking responses. Saved metadata showed substantial download activity. | Larger weights than the smaller candidates. Task quality and training benefit need experimental evidence. |
-| [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | 7.616 billion | 15.23 GB | Ungated, Apache-2.0 | Larger Qwen alternative. | Largest weight footprint here. Food-extraction accuracy is unmeasured. |
+The project uses `Qwen/Qwen3-4B-Instruct-2507`, an instruction-following model with about four billion parameters. Parameters are learned numbers that determine how a model responds. This version produces direct answers without a separate reasoning response.
 
-Qwen3 is pinned to revision `cdbee75f17c01a7cc42f958dc650907174af0554` so upstream changes cannot silently change the experiment. Run reports record actual dtype and package versions. [Official metadata](model-sources.json) retain source URLs, revisions, parameter counts, weight bytes, and access/license fields for all six candidates.
+The following candidates were compared using saved model information. Only the selected Qwen3 model was evaluated on this meal task. File size, download activity and performance on other tasks do not establish meal-extraction quality.
 
-These facts support a feasible starting experiment, not a model ranking. Results on other tasks do not establish meal-extraction accuracy. Model selection must remain separate from frozen final cases.
+| Candidate | Approximate model size | Approximate BF16 file size | Practical consideration |
+| --- | ---: | ---: | --- |
+| SmolLM2-360M-Instruct | 0.362 billion parameters | 0.72 GB | It has the smallest files in this comparison. Its meal accuracy was not measured. |
+| Llama-3.2-1B-Instruct | 1.236 billion parameters | 2.47 GB | It is a smaller alternative, but access and training compatibility need checks. |
+| Qwen2.5-1.5B-Instruct | 1.544 billion parameters | 3.09 GB | It is a smaller Qwen alternative. Its structured-output claims do not prove correct food amounts. |
+| Llama-3.2-3B-Instruct | 3.213 billion parameters | 6.43 GB | It offers another model size. A model packaged for Ollama cannot be assumed to work directly with the Mac training tools. |
+| Qwen3-4B-Instruct-2507 | 4.022 billion parameters | 8.05 GB | It is the selected model. Its larger files require more storage than the smaller candidates. |
+| Qwen2.5-7B-Instruct | 7.616 billion parameters | 15.23 GB | It has the largest files in this comparison. Its meal accuracy was not measured. |
 
-## Data supports two different jobs
+BF16 is the numeric format used to store the model weights in this comparison. These sizes describe the saved files, not the total memory needed to run or train a model. The Llama models require access approval and use the Llama 3.2 Community License. The other candidates can be downloaded without access approval and use Apache-2.0. [Saved model information](model-sources.json) contains the source links, licenses and exact versions.
 
-Nutrition records supply energy values. Extraction examples teach foods and amounts. TASTEset ingredient annotations have no calorie labels.
+The selected Qwen3 revision is fixed in the project configuration so an upstream model update cannot silently change the experiment. This model was a starting point for testing; the candidate table does not establish that it is the best model for the task.
 
-| Choice | Default and benefit | Alternative and tradeoff |
-| --- | --- | --- |
-| Nutrition | The bundled USDA SR Legacy April 2018 snapshot retains FDC IDs, exact descriptions, energy record IDs and values, and checked source portions. Expected calculations are inspectable. | Open Food Facts or manufacturer labels support specific products. Live lookup adds coverage, identity checks, network failures, and changing responses. USDA values are historical and generic. |
-| Food coverage | The application catalog contains 124 records. Historical evaluations retain separate ten-record and 45-record snapshots. [Food coverage](food-coverage.md) describes the application catalog. | Unlisted identities remain unsupported. Additions require grams or kilograms. Source checks do not establish model extraction. |
-| Storage | Bundled JSON is readable and versioned. | SQLite supports indexed queries and persistent edits but adds setup for this small read-only catalog. JSON changes need a checked snapshot. |
-| Extraction examples | Filtered TASTEset lines and assistant-authored meals with gram amounts cover ingredient text and the app's input style. | Manual meals fit the app but take labeling work. Generated examples add variety and need independent checks. Both source and authored labels can contain errors. |
-| Source handling | Pin TASTEset commit `80bb783f521023db9193a90202fa9339afc8f678`, verify its hash, retain its MIT notice, and reject broken spans or complex or ambiguous lines. | Repairing rows retains data but adds judgment and label risk. Filtering reduces variety. |
-| Splits | Group recipes before variants and keep authored meal/portion groups together. Remove normalized input overlap and frozen-case overlap. | Random row splits can share duplicates or variants across splits. Recipe grouping alone misses repeated ingredient text. |
+## Why nutrition data is stored with the app
 
-Preparation produced 759 training and 105 validation examples. The 29 frozen final cases used the original ten-food catalog. The longer-training comparison reports the original cases and 40 additional probes with their separate ten-record and 45-record catalogs. The small, assistant-authored set cannot establish broad nutrition accuracy. Hashes, source IDs, and the preparation audit permit inspection without proving every label correct.
+The app includes 124 records from the USDA SR Legacy April 2018 dataset. Each record retains its source identifier, food description, energy value and any checked household portions. A source checker compares the saved records with the original archive. [Food coverage](food-coverage.md) describes the supported foods and links the check results.
 
-A local snapshot avoids request-time network failures, credentials, changing responses, and search-result identity selection. Each addition costs source review and leaves coverage finite. `Catalog`, `Food`, `Portion`, and `MealResult` retain lookup and calculation. The expansion needed no provider layer or matcher change.
+Keeping the catalog in the repository makes the inputs to each calculation inspectable. Requests do not need a nutrition service, credentials or a network connection. The cost is limited coverage. Adding another food requires checking its identity, preparation and source values.
 
-The [source checker](../README.md#verify-the-catalog-source) pins a supplied archive's SHA-256, then checks IDs, descriptions, energy values, and included portions. See its [report](../reports/catalog-source-check.json). An earlier 30-record expansion passed source and calculation checks, and eight selected live requests matched expected outcomes. Those checks describe that recorded source version and do not replace the frozen evaluation.
+A live service such as Open Food Facts could provide more product-specific information. It would also require handling unavailable services, changing records and uncertain matches. SQLite, a small database, could support searches and edits, but the read-only catalog fits in a JSON file without database setup.
 
-Food identity rules remain explicit:
+The app does not use retrieval-augmented generation, or RAG. RAG supplies retrieved information to a model before it answers. Here, Python reads the matched nutrition record directly and performs the calculation. Asking the model to interpret retrieved calorie values would add another step to evaluate.
 
-- Ground beef needs fat percentage and preparation. `raw chicken breast` selects FDC 171077, skinless, boneless, meat only. The conversation asks how plain `chicken breast` was prepared. The `/analyze` API uses a labeled raw-weight assumption when the original input has no preparation.
-- Bare pasta selects neither dry nor cooked pasta. Exact aliases `cooked pasta`, `cooked spaghetti`, `boiled pasta`, and `boiled spaghetti` use FDC 169737, a generic cooked-pasta average. The source description remains visible. This approximation does not establish recipe, brand, or salt precision.
-- Whole-wheat, protein, sauce, raw, and dry modifiers do not inherit the generic cooked-pasta record. Like the cooked-rice alias, these aliases accept ordinary wording with a disclosed approximation.
+## Why food identity and portions must be explicit
 
-RAG means retrieval-augmented generation. It gives a model retrieved material before generation. This app passes exact catalog values directly to calculation code. RAG would add model-dependent interpretation to evaluate without resolving the arithmetic task. Catalog expansion neither retrains the model nor establishes new model accuracy.
+An amount alone does not identify a food. Ground beef needs a fat percentage and preparation. Plain pasta needs a dry or cooked description. Skin, breading and sauce cannot be assumed to belong to a meat-only record.
 
-## Portions and arithmetic remain explicit
+Accepted names map to specific saved records. For example, `raw chicken breast` selects the skinless, boneless, meat-only record. The exact phrases `cooked pasta`, `cooked spaghetti`, `boiled pasta` and `boiled spaghetti` select a generic enriched, no-added-salt cooked-pasta record. That is an approximation, not a claim about a recipe or brand. Whole-wheat, protein-fortified, sauced, raw and dry descriptions cannot silently use that record.
 
-For each counted item, `kcal = grams × source_kcal_per_100g / 100`. Decimal arithmetic preserves base-ten values. Code sums unrounded energy, then displays one decimal with half-up rounding. Rounded item values can differ slightly from the displayed sum. Decimal arithmetic cannot make generic nutrition values exact.
+All listed foods accept grams or kilograms. Only the original ten foods have checked household measures, such as a cup of cooked white rice. The added foods require mass measurements. A generic serving or an unsized banana cannot inherit a guessed weight. In recorded requests, the rice cup worked, while medium-banana and large-egg requests failed model extraction despite having catalog support.
 
-Binary floating point fits JSON numbers but can differ at rounding boundaries. Decimal needs explicit conversion and display rules. Fuzzy or embedding matching accepts more wording but needs checks against selecting another food or preparation. Exact aliases trade coverage for inspectable matching.
+The browser conversation asks how plain chicken breast was prepared. The independent `/analyze` API has a different policy: it can assume raw weight for unqualified chicken breast with an explicit gram or kilogram amount. It checks the original input and displays the assumption. Explicit cooking details prevent that default. The response retains the model's food phrase and includes an `assumption` field. This convenience can differ from the food actually eaten, so callers should specify preparation when they know it.
 
-Listed foods accept grams and kilograms. Other units need a matching source portion, such as a cup of cooked white rice or medium banana. The actual cup request worked; medium-banana and large-egg requests failed. A generic serving, unsized banana, plain rice, raw rice, or chicken broth cannot inherit another record's weight or value.
+If any extracted item cannot be counted, `total_kcal` is `null`. The response gives a `known_subtotal_kcal` for counted items and explains exclusions. If nothing can be counted, the screen says so. An excluded food does not have zero calories. A complete result means all returned items were counted; it does not prove that the model found every input food.
 
-Incomplete meals have `total_kcal: null`, a labeled `known_subtotal_kcal`, and a reason for each excluded item. Unsupported foods remain uncounted even with grams. If every calorie field is null, the headline says no foods could be counted. Otherwise it shows the known subtotal, including counted amounts that round to `0.0`. Uncounted food does not have zero calories. A `complete` response means all returned items were counted; it does not prove the model found every food.
+## Why training and evaluation use separate data
 
-## Training is a bounded experiment
+Nutrition records supply calorie values. Training examples teach the model to identify foods and amounts. TASTEset supplies ingredient annotations without calorie labels. Filtered TASTEset lines and assistant-authored examples produced 759 training examples and 105 validation examples.
 
-LoRA, or low-rank adaptation, trains small added weight updates while retaining the base model. The adapter needs its base model.
+Preparation keeps related recipe examples together, checks for repeated input text across groups and removes overlap with the final evaluation cases. The source version and file checksums are saved so the preparation can be inspected. Rejecting ambiguous or broken examples reduces labeling risk but also removes language variety. Authored examples fit the app's input style, but they can contain mistakes and do not represent every way people describe meals.
 
-| Choice | Default and benefit | Alternative and tradeoff |
-| --- | --- | --- |
-| Runtime | MLX LM trains and serves on Apple silicon. | PyTorch with PEFT supports a broad ecosystem. CUDA/Unsloth is not a drop-in Mac workflow. |
-| Base representation | Original unquantized checkpoint with ordinary LoRA. | Quantized LoRA reduces precision and can reduce memory but changes the experiment and needs quality checks. Full fine-tuning adds training state for all weights. Prompting avoids training but does not measure adaptation benefits. |
-| Formatting | Data and requests share the chat template and system prompt. Prompt masking trains assistant output. | Different formats can confound the comparison. |
-| Selection | Save the lowest-validation-loss adapter, including a separate final validation pass. | Final-step selection can keep a worse adapter. Training loss can favor memorization. Test-score selection contaminates assessment. |
-| Handoff | Fuse full weights for Linux Transformers. The exact export passed Mac CPU and Linux L4 loading and requests. | Mac serving avoids transfer. Direct MLX adapter use in PEFT or Ollama is unverified. Compatibility evidence applies to the recorded artifact and environment. |
+Training data teaches the model. Validation data helps choose a saved training state, called a checkpoint. Frozen evaluation cases are kept separate to measure the chosen model afterward. Selecting a checkpoint using final evaluation scores would make those scores less independent.
 
-Validation loss measures target-token prediction. Lower loss does not establish better meal extraction. Selection can retain the zero-update adapter if training fails to improve validation loss. [configs/lora.yaml](../configs/lora.yaml) records these settings; none is proven optimal.
+## Why training uses LoRA on the Mac
 
-| Setting | Value | Benefit and tradeoff |
-| --- | --- | --- |
-| Update budget | At most 100 | Bounds the experiment. Undertraining, overfitting, and uncertain completion time remain possible. |
-| LoRA capacity | Rank 8, last 4 layers, scale 16, dropout 0 | Limits trainable updates. More capacity adds work and needs validation. |
-| Batch and accumulation | Batch 1, accumulation 1 | Limits initial memory needs. Larger effective batches change memory or update behavior. |
-| Optimizer | Adam, learning rate 0.0001 | Defines the step size. Larger rates can damage behavior; smaller rates can learn little within the budget. |
-| Sequence cap | 768 tokens | Rejects overlong examples without cutting labels. Longer sequences add work and memory. |
-| Gradient checkpointing | Enabled | Reduces saved activation memory by recomputing intermediate values. |
-| Seed | 42 | Records one source of variability. It offers no quality benefit or guarantee of identical computation. |
-| Validation and saving | Full validation every 25 updates; reports every 5; saves every 25 | Adds selection evidence and evaluation cost. Final validation is separate. |
+LoRA, or low-rank adaptation, trains a small set of added weight changes while retaining the original model. Those changes form an adapter. The adapter needs the matching base model and cannot run alone.
 
-The run completed 100 updates after a Metal failure required disabling global compilation. Validation selected update 74. The portable adapter reloaded for actual API and browser requests, including wrong quantities recorded in [results](results.md).
+MLX LM provides training and inference on Apple Silicon. Training uses the original, unquantized model. Quantization stores weights with fewer bits and can reduce memory, but it changes the experiment and needs its own quality checks. Training all model weights would require more training state. Using prompts alone would avoid training, but would not measure the benefit of adaptation.
 
-## Inference and the API share one service
+The original run used a 100-update budget and batch size one, so it saw less than one full pass through the training set. The settings limit the experiment's size; they are not proven optimal. [The training configuration](../configs/lora.yaml) records rank 8, the last four layers, scale 16, dropout 0, Adam with learning rate 0.0001, a sequence limit of 768 tokens and seed 42. Tokens are the pieces of text the model processes. A seed controls some training randomness; it does not guarantee identical results. Gradient checkpointing reduces stored intermediate values by recalculating them when needed. Longer sequences, larger batches or more trainable weights require separate memory and quality checks.
 
-An API lets another program request extraction or analysis. It uses the same service as the screen. Nutrition lookup reads local data. Training happens before serving.
+Training and requests use the same chat format and instructions. Training computes its target loss on the assistant response rather than the prompt. Validation checks how well the model predicts the expected response text. The wrapper saves the adapter with the lowest validation loss, including a separate final validation check. It can retain a zero-update adapter if training never improves that loss. Lower loss alone does not establish better meal extraction.
 
-| Choice | Default and benefit | Alternative and tradeoff |
-| --- | --- | --- |
-| Language | Python connects MLX, calculation, Gradio, and tests. | A JavaScript frontend supports custom interactions but adds a build and interface boundary. |
-| Interface and API | Gradio supplies a screen plus `/extract` and `/analyze`. | FastAPI gives explicit API control with custom frontend work. Streamlit offers a Python interface but needs separate model API design. |
-| Model lifetime | One process lazily loads and reuses a fixed base and optional adapter. A generation lock and UI queue allow one request at a time. | Per-request loading repeats work. More workers add concurrency and model allocations. Serialization makes requests wait under load. |
-| Sampling | Greedy decoding chooses the highest-scored next token. MLX uses temperature zero; Transformers disables sampling. | Random sampling adds creative variation but can vary extraction. Greedy output can be wrong or differ across platforms. |
-| Budget | 512 generated tokens; 1200 input characters | Bounds requests. Truncated output can fail validation. Larger limits add work. |
-| Validation | After generation, check exact JSON keys, at most 20 items, finite positive numeric quantities or null, literal foods, and adjacent amounts/units. Retain rejected raw output. | Free text is harder to check. Schema-constrained generation can prevent structural errors but cannot prove correct foods or quantities. |
-| Errors | Return `input_error` or `model_error` with available raw output. Report unknown foods and unsupported portions. | Guessing or substitute parsing hides failures and distorts evaluation. |
-| Environment | Python 3.14, `uv`, lockfile, optional MLX and Transformers dependencies | System installs need fewer steps but can interfere with other projects. Optional dependencies keep lightweight checks separate from model packages. |
-| Loading | Local model paths, no remote code execution, weights outside the repository | Automatic downloads ease setup but add network-dependent requests. Explicit downloads expose the artifact. |
+The first compiled run stopped with a Metal Internal Error, a failure reported by the Mac GPU runtime. A fresh run completed after global compilation was disabled. The exact failed GPU operation remains unidentified. The completed 100-update run selected update 74. A separate 759-update experiment selected update 699. That candidate improved aggregate scores but also introduced regressions. It remains separate from the serving adapter. [Training follow-up](training-followup.md) records the comparison and recovery attempts.
 
-Gradio operations use POST and an event stream. API quantities are decimal strings; raw model JSON uses numbers. See [API examples](../README.md#api).
+## Why the browser and API share one service
 
-Python 3.14 matches the checked local runtime without demonstrating a performance advantage. Older Python could broaden compatibility but needs dependency and runtime checks. The lockfile records local resolution. The Linux check installed extras without a frozen lockfile install; the cloud report records its package versions.
+Gradio provides the browser interface and an application programming interface, or API, that other programs can call. Both use the same extraction and calculation service. `/extract` returns validated food details and available raw model output. `/analyze` adds food records, weights, calorie estimates and reasons for exclusions.
 
-## Evaluation separates extraction from application behavior
+Python connects the model, catalog, calculations and interface. A custom JavaScript interface or FastAPI service would offer more control but require additional interface code. The project uses Python 3.14, `uv` and a dependency lockfile to record the local environment. Optional model packages keep ordinary software tests separate from model installation. The cloud test recorded its package versions but did not install from a frozen lockfile.
 
-Compare base and adapter in separate processes using identical frozen cases, prompt, base representation, greedy decoding, and token cap. Choose settings with validation data before viewing final results.
+The server loads local model files on the first request and reuses them. A lock allows one generation at a time. This avoids repeated loading and overlapping model allocations, but callers must wait when the model is busy. Missing model files are not downloaded during a request, and loading does not execute remote model code.
 
-| Evidence | Question | Limit |
-| --- | --- | --- |
-| Field recall and food precision | Which foods, quantities, or units were missed, changed, or added? | Averages can hide wrong meals. Report counts and denominators. |
-| Complete extraction | Does the full food/quantity/unit multiset match, including duplicates and extra items? | Correct extraction does not prove correct catalog matching. |
-| Application correctness | Does the result, including errors and incomplete behavior, match expectations? | Rejection cannot erase a model error from extraction scores. |
-| Parse and grounding failures | Did structure fail, or did valid JSON invent food absent from the input? | Passing does not prove full understanding. |
-| Latency and memory | What did the recorded run use? | Weight size does not answer this. Separate loading from generation. MLX peak includes the model; process RSS is a lifetime peak. |
-| Behavior tests | Do calculation, validation, service, and API meet their contracts? | Stub-model tests and coverage do not measure Qwen accuracy. |
+Both backends use greedy decoding: at each step, the model chooses the highest-scored next piece of text. MLX uses temperature zero; Transformers disables random sampling. This reduces variation between requests, but the model can still be wrong and results can differ across platforms. Requests are limited to 1200 input characters and 512 generated tokens. These limits bound work, but a cut-off response can fail validation.
 
-Extraction scoring includes generation failures across 27 valid-input cases. Application scoring uses all 29 cases. The two invalid inputs earn credit only for rejection without generation. Quantity and unit credit need the correct literal food. Duplicates and extra predictions count. Schema-valid invented foods remain scored even if the app rejects them.
+Validation checks the JSON structure, at most 20 items, valid positive quantities or missing values, literal food names and adjacent amounts. Failures return `input_error` or `model_error` and retain available raw output. The app does not substitute guessed results. API clients submit a request and read its result through Gradio's event stream. [API examples](../README.md#api) show the client and HTTP procedures.
 
-Pytest provides fixtures and parameterized checks; standard-library `unittest` avoids that dependency with different test setup. Ruff combines lint and formatting; separate tools add configuration. The repository sets an 80% source coverage gate. Fixed labels expose mistakes without relying on a subjective LLM judge. Real model, API, browser, and remote behavior require separate evidence.
+## Why the conversation retains a meal draft
 
-GitHub Actions run `50776193252` passed for commit `e2ab6d1`. The software suite contains 709 tests. Test counts do not measure model accuracy.
+Each browser session keeps its own meal draft. The user enters meals, answers and corrections in Message. Python retains confirmed amounts and preparation details, asks one question at a time and applies supported corrections. Qwen reads initial descriptions and completed revised drafts.
 
-## Local serving and temporary cloud access
+A food-specific correction preserves other confirmed foods. `replace meal with` followed by a description replaces the whole draft. The published interface also supports `start over` to clear it. The read-only Current meal summary shows what the app retained. This makes state visible, but the controller supports a limited correction grammar rather than unrestricted conversation. The independent API operations do not retain this browser conversation state.
 
-The CLI binds to `127.0.0.1` with sharing disabled. The browser retains one meal draft per session, asks one clarification at a time and supports short corrections or full-draft edits. Qwen extracts the initial meal and completed revised drafts; Python tracks confirmed fields and calculates calories. The existing `/extract` and `/analyze` APIs remain independent requests.
+## How the evaluation separates model and application errors
 
-Follow-up questions preserve the meal while collecting missing amounts and preparation details. The controller accepts descriptions, follow-up answers and corrections through Message. A food-specific correction preserves the other confirmed foods. An explicit `replace meal with …` message replaces the whole draft; `start over` clears it. The Current meal summary has a visible heading and plain text rather than an input-style container.
+Base and adapted models use the same cases, instructions, numeric precision, greedy decoding and output limit in separate processes. Extraction scoring checks whether food names, quantities and units match the expected items. It counts duplicates, omissions and extra foods. Application scoring also checks the expected result or error. Rejecting an invented food does not turn that extraction into a correct prediction.
 
-The bounded test used Linux NVIDIA L4 in SageMaker CodeEditor `ml.g6.xlarge`. Transformers served the Mac export. All 11 files matched by size and SHA-256. Remote browser, Gradio-client, and raw HTTP requests reached the process. The [cloud report](../reports/cloud-verification.json) retains successes and failures.
+The original set contains 27 valid meal inputs and two invalid inputs. The invalid inputs count as correct application behavior only when rejected without model generation. Exact scoring can reject a physically equivalent answer, such as 207 g in place of an expected 0.207 kg. This makes the scoring rule clear but limits what the score means.
 
-A separate wrapper set `share=True` for a temporary public Gradio HTTPS tunnel without application login. Cloud hosting adds compute, storage, setup and lifecycle management. A local-machine tunnel depends on that machine remaining available.
+Historical comparisons retain ten-food and 45-food catalog snapshots. The app's 124-record catalog is separate. Comparing application scores across different catalogs mixes food-coverage changes with model changes. The small, assistant-authored sets and one training seed do not establish accuracy on arbitrary meals.
 
-The cloud process stopped at 07:35 UTC on December 21, 2026. Temporary control resources and staging were removed. Model, environment, and persistent storage were retained. Remote access requires a running session and verified URL. Local serving does not require that restart.
+Software tests check calculation, validation and conversation behavior. They do not measure Qwen's accuracy. Timing reports separate model loading from generation, and memory reports depend on what the runtime measures. Neither model file size nor a few observed requests establishes a hardware speed advantage. [Measured results](results.md) retains the definitions, outputs and limits.
 
-AWS is optional. Retained storage and active compute have separate costs; the completed test does not provide continuous hosting.
+## Why remote access was a temporary test
 
-## Evidence and remaining uncertainty
+The default command serves only on the local machine with sharing disabled. For Linux testing, the selected adapter was combined with its base weights into one model directory. All 11 transferred files matched the Mac export by size and checksum. Transformers loaded that export on an NVIDIA L4 in AWS SageMaker CodeEditor, using `ml.g6.xlarge`. Browser, API-client and raw HTTP requests reached the model.
 
-The README, config, and source describe the implementation. Official metadata describe checkpoint files. [Results](results.md) record the experiment and actual requests without establishing a hardware speed winner. [Known issues](known-issues.md) track extraction failures, conservative validation, finite coverage, and the offline cloud endpoint.
+A separate wrapper enabled a temporary public Gradio HTTPS link without an application login. The cloud process stopped after verification, and that endpoint is offline. Temporary control resources and staging were removed; the model, environment and persistent storage were retained. Retained storage and running compute have separate costs. A local-machine tunnel depends on the local machine staying available.
 
-## Preparation default for chicken breast
-
-The independent `/analyze` API applies a labeled raw assumption when chicken-breast preparation is unstated. It checks the original input before selecting the raw meat-only record. Explicit cooked or other preparation details keep their own meaning. Missing quantities and unsupported units remain uncounted. This reduces clarification for a bare gram amount while making the assumed weight basis visible. It can differ from the food actually eaten, so the user can specify a cooking method instead.
-
-The rule lives in calculation code, separate from the model's literal extraction and the catalog's exact aliases. API items retain the extracted food and include `assumption`; API responses include the disclosure for both complete estimates and partial subtotals. The conversation asks for preparation rather than applying this default. Evaluation reports identify the assumption policy separately from the catalog fingerprint. Historical model and application scores describe their recorded policy.
-
-## Changes after testing
-
-[Errors, changes and tradeoffs](iterations.md) documents the evidence behind the amount guard, preparation questions, one-input conversation, revised-meal routing and labeled summary. It records benefits and costs separately from the original frozen model results.
-
-## December 21 food-group expansion
-
-The catalog expanded from 45 to 124 saved records, with 79 additions across beef, pork, other proteins, produce, grains and starches, dairy, nuts and fats. The previous 45 records remain unchanged. [Food coverage](food-coverage.md) lists the groups and links exact source identities.
-
-The implementation extends the pinned USDA catalog instead of adding a live lookup. This keeps source checks reproducible and calculations inspectable. The tradeoff is bounded coverage and specific names for cuts and preparations. New records accept grams or kilograms; unverified household portions remain unsupported. Conversation suggestions help users select a saved identity while preserving their amount. They do not silently resolve ambiguous foods.
-
-Independent source and behavior reviews passed. The full suite passed 709 tests with 98.46% source coverage. These checks validate catalog data and application behavior. Selected live model checks are recorded separately; this expansion does not change the original frozen accuracy scores or the serving adapter.
+This test established that the recorded model export could run remotely. It did not establish continuous hosting, authenticated access or direct compatibility between an MLX adapter and PEFT or Ollama. Remote use needs a running process and a verified URL. [The cloud report](../reports/cloud-verification.json) records the tested environment, requests and shutdown evidence.

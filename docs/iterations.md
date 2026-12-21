@@ -1,6 +1,6 @@
 # Errors, changes and tradeoffs
 
-This record documents model errors, validation changes, source coverage and interaction behavior measured on December 21, 2026. [Design rationale](decisions.md), [measured results](results.md) and the [technical overview](presentation.md) describe the system and its evaluation.
+This record documents model errors, validation changes, source coverage and interaction behavior measured in the recorded experiments. [Design rationale](decisions.md), [measured results](results.md) and the [technical overview](presentation.md) describe the system and its evaluation.
 
 ## What the results showed
 
@@ -116,7 +116,7 @@ The paired checkpoint comparison is complete. Broader model, conversation and us
 
 Remote browser and API access were verified during a bounded Linux test. That endpoint is offline after shutdown. Remote access requires a running session and a verified URL.
 
-## December 21 food-group expansion
+## Food-group expansion
 
 The catalog expanded from 45 to 124 checked USDA records without changing the serving adapter or historical frozen scores. Bundled records keep calculation and source checks reproducible, but coverage remains finite. New records require grams or kilograms; conversation suggestions preserve amounts while asking for an explicit food identity. [Food coverage](food-coverage.md) lists the additions and source checks.
 

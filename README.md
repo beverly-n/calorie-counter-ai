@@ -24,7 +24,7 @@ The frozen evaluation has 27 valid inputs and two invalid inputs. Both runs used
 
 Later live requests exposed invented portions and a milk quantity changed from 200 g to 20 g. An amount guard rejects claims it cannot match beside the food in the input and withholds the total. It does not repair model output or catch every omitted food. Banana and egg extraction failures remain. See [known issues](docs/known-issues.md). [Errors, changes and tradeoffs](docs/iterations.md) explains the model failures, validation changes and conversation-layout pivots.
 
-The selected merged model ran on a Linux NVIDIA L4. Remote browser, Gradio client and raw HTTP checks reached a temporary HTTPS endpoint. That test ended on December 21, 2026, at 07:35 UTC. The endpoint is offline. See [Linux and temporary remote access](#linux-and-temporary-remote-access) for the deployment procedure.
+The selected merged model ran on a Linux NVIDIA L4. Remote browser, Gradio client and raw HTTP checks reached a temporary HTTPS endpoint. That test ended after remote-access verification. The endpoint is offline. See [Linux and temporary remote access](#linux-and-temporary-remote-access) for the deployment procedure.
 
 The [design rationale](docs/decisions.md) explains the architecture and its tradeoffs. The [technical overview](docs/presentation.md) summarizes the application, evaluation and deployment evidence.
 
@@ -185,7 +185,7 @@ uv run calorie-counter evaluate --model "$MODEL_PATH" \
 
 Reports retain every input, expected item, prediction, raw output, failure and application result. They score individual fields and complete meals. The scoring contract ignores item order and counts duplicates, extra foods and missing foods. The amount validator can reject reordered rows for repeated identical foods with different amounts. See [known issue Q7](docs/known-issues.md). Rejected invented foods still count against extraction.
 
-Extraction uses the 27 valid inputs, including failures. Application scoring adds two invalid inputs, which must be rejected without generation. Replaying saved outputs through the amount guard preserved these scores without new model calls. [Measured results](docs/results.md) and [decision notes](docs/decisions.md#evaluation-separates-extraction-from-application-behavior) define the full scoring contract.
+Extraction uses the 27 valid inputs, including failures. Application scoring adds two invalid inputs, which must be rejected without generation. Replaying saved outputs through the amount guard preserved these scores without new model calls. [Measured results](docs/results.md) and [decision notes](docs/decisions.md#how-the-evaluation-separates-model-and-application-errors) define the full scoring contract.
 
 ## Linux and temporary remote access
 
@@ -234,7 +234,7 @@ PYCODE
 
 Use the printed HTTPS URL for the screen or API and verify an actual remote request. The tunnel has no application login and depends on the process remaining available. It provides temporary demonstration access.
 
-The test stopped at 07:35 UTC on December 21, 2026. Temporary control resources and staging were removed. The model, environment and persistent storage were retained. Remote access requires a running cloud session and a verified URL.
+The test stopped after remote-access verification. Temporary control resources and staging were removed. The model, environment and persistent storage were retained. Remote access requires a running cloud session and a verified URL.
 
 ## Checks and implementation status
 
@@ -245,7 +245,7 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-The lint and test commands do not call a model or network service. Dependency installation can use the network. The suite passed 709 tests with 98.46% source coverage on December 21, 2026. Ruff lint and formatting passed. The coverage requirement is 80%. GitHub Actions run `50776193252` passed for commit `e2ab6d1`.
+The lint and test commands do not call a model or network service. Dependency installation can use the network. The suite passed 709 tests with 98.46% source coverage. Ruff lint and formatting passed. The coverage requirement is 80%. GitHub Actions run `50776193252` passed for commit `e2ab6d1`.
 
 Software checks verify calculation, validation, catalog matching and conversation behavior. They do not measure model accuracy. [Measured results](docs/results.md) separate software checks, frozen evaluation and selected live requests.
 
