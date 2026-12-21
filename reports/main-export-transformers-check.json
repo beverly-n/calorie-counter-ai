@@ -1,0 +1,25 @@
+{
+  "scope": "Actual exact-main merged full weights loaded by Transformers CPU on Mac; Linux/cloud not verified",
+  "selected_adapter_sha256": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+  "selection": {
+    "criterion": "lowest validation cross-entropy; final cases never used",
+    "completed_updates": 74,
+    "validation_loss": 0.015264340676367283
+  },
+  "loading_info": {
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "dtype": "torch.bfloat16",
+  "finite_logits": true,
+  "logits_shape": [
+    1,
+    5,
+    151936
+  ],
+  "sample_weight": "model.layers.35.mlp.down_proj.weight",
+  "changed_weight_entries": 23892090,
+  "serialization_note": "Empty Python loading-info sets normalized to JSON arrays after runtime assertions passed on original sets"
+}

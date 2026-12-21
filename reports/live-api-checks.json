@@ -1,0 +1,446 @@
+{
+  "scope": "Actual localhost model API; no remote deployment or browser interaction",
+  "timing_scope": "Client predict wall time, including HTTP queue and generation; sequential",
+  "performance_claim": "Observed local timings only; no comparison or throughput claim",
+  "calls": [
+    {
+      "label": "cold",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.8993726670742035,
+          "load_seconds": 3.805431874934584,
+          "peak_mlx_bytes": 8420973596,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 6.759178875014186
+    },
+    {
+      "label": "warm-1",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7468027919530869,
+          "load_seconds": 3.3294782042503357e-07,
+          "peak_mlx_bytes": 8410482588,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7985432499554008
+    },
+    {
+      "label": "warm-2",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7876915410161018,
+          "load_seconds": 0.0,
+          "peak_mlx_bytes": 8410486684,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7985391670372337
+    },
+    {
+      "label": "warm-3",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7443699159193784,
+          "load_seconds": 4.1606836020946503e-07,
+          "peak_mlx_bytes": 8410488732,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7668735831975937
+    },
+    {
+      "label": "warm-4",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7045266670174897,
+          "load_seconds": 1.6600824892520905e-07,
+          "peak_mlx_bytes": 8410486684,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7593301250599325
+    },
+    {
+      "label": "warm-5",
+      "text": "100 g banana",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "89.0"
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.705910790944472,
+          "load_seconds": 8.312053978443146e-08,
+          "peak_mlx_bytes": 8410486684,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7671466669999063
+    },
+    {
+      "label": "rice-chicken",
+      "text": "100 g cooked white rice and 150 g roasted chicken breast",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "377.5"
+      },
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "100",
+            "kcal": "130.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "150",
+            "kcal": "247.5",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "377.5",
+        "known_subtotal_kcal": "377.5",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 150, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.955993500072509,
+          "load_seconds": 3.3318065106868744e-07,
+          "peak_mlx_bytes": 8388921288,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "matches": true,
+      "client_elapsed_seconds": 3.0151312090456486
+    },
+    {
+      "label": "oats-milk",
+      "text": "50 g dry oats and 200 g whole milk",
+      "operation": "/analyze",
+      "expected": {
+        "status": "complete",
+        "total_kcal": "311.5"
+      },
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "dry oats",
+            "quantity": "50",
+            "unit": "g",
+            "fdc_id": "173904",
+            "grams": "50",
+            "kcal": "189.5",
+            "source_description": "Cereals, oats, regular and quick, not fortified, dry",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "whole milk",
+            "quantity": "20",
+            "unit": "g",
+            "fdc_id": "171265",
+            "grams": "20",
+            "kcal": "12.2",
+            "source_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "201.7",
+        "known_subtotal_kcal": "201.7",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.817695959005505,
+          "load_seconds": 1.6693957149982452e-07,
+          "peak_mlx_bytes": 8384223176,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "matches": false,
+      "client_elapsed_seconds": 2.8345577088184655
+    },
+    {
+      "label": "missing-amount",
+      "text": "1 medium banana and some dry oats",
+      "operation": "/analyze",
+      "expected": {
+        "status": "incomplete",
+        "total_kcal": null,
+        "known_subtotal_kcal": "105.0"
+      },
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "dry oats",
+            "quantity": null,
+            "unit": null,
+            "fdc_id": "173904",
+            "grams": null,
+            "kcal": null,
+            "source_description": "Cereals, oats, regular and quick, not fortified, dry",
+            "source_portion_id": null,
+            "uncounted_reason": "Amount is missing. Provide grams or a supported source measure."
+          },
+          {
+            "food": "medium banana",
+            "quantity": null,
+            "unit": null,
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": null, \"unit\": null}, {\"food\": \"medium banana\", \"quantity\": null, \"unit\": null}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.322094958042726,
+          "load_seconds": 1.671724021434784e-07,
+          "peak_mlx_bytes": 8413892552,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "matches": false,
+      "client_elapsed_seconds": 2.3726126248948276
+    },
+    {
+      "label": "ambiguous-food",
+      "text": "100 g rice and 100 g chicken broth",
+      "operation": "/analyze",
+      "expected": {
+        "status": "incomplete",
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0"
+      },
+      "result": {
+        "status": "incomplete",
+        "items": [
+          {
+            "food": "rice",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          },
+          {
+            "food": "chicken broth",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": null,
+            "grams": null,
+            "kcal": null,
+            "source_description": null,
+            "source_portion_id": null,
+            "uncounted_reason": "Food is unknown or ambiguous. Use a listed food with its preparation."
+          }
+        ],
+        "total_kcal": null,
+        "known_subtotal_kcal": "0.0",
+        "message": "Incomplete meal. The known subtotal excludes uncounted foods. Add grams or clarify foods.",
+        "raw_output": "{\"items\": [{\"food\": \"rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"chicken broth\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.8389985000249,
+          "load_seconds": 1.6693957149982452e-07,
+          "peak_mlx_bytes": 8384221128,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "matches": true,
+      "client_elapsed_seconds": 2.874493250157684
+    },
+    {
+      "label": "input-guard",
+      "text": "",
+      "operation": "/analyze",
+      "expected": {
+        "status": "input_error",
+        "total_kcal": null
+      },
+      "result": {
+        "status": "input_error",
+        "items": [],
+        "message": "Enter a meal with foods and amounts.",
+        "raw_output": null,
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": true,
+      "client_elapsed_seconds": 0.07275804108940065
+    },
+    {
+      "label": "extraction",
+      "text": "100 g banana",
+      "operation": "/extract",
+      "expected": {
+        "status": "ok",
+        "items": [
+          {
+            "food": "banana",
+            "quantity": "100",
+            "unit": "g"
+          }
+        ]
+      },
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7249858330469579,
+          "load_seconds": 3.7509016692638397e-07,
+          "peak_mlx_bytes": 8410488776,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "matches": false,
+      "client_elapsed_seconds": 4.419172292109579
+    },
+    {
+      "label": "raw-post-sse",
+      "operation": "/analyze",
+      "stream": "event: complete\ndata: [{\"status\": \"model_error\", \"items\": [], \"message\": \"Model invented a food absent from the input: baanana.\", \"raw_output\": \"{\\\"items\\\": [{\\\"food\\\": \\\"baanana\\\", \\\"quantity\\\": 100, \\\"unit\\\": \\\"g\\\"}]}\", \"metrics\": {\"text\": null, \"latency_seconds\": 1.7482896249275655, \"load_seconds\": 2.0815059542655945e-07, \"peak_mlx_bytes\": 8410484680, \"process_peak_rss_bytes\": 6090096640}, \"total_kcal\": null, \"known_subtotal_kcal\": null}]\n\n",
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model invented a food absent from the input: baanana.",
+        "raw_output": "{\"items\": [{\"food\": \"baanana\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.7482896249275655,
+          "load_seconds": 2.0815059542655945e-07,
+          "peak_mlx_bytes": 8410484680,
+          "process_peak_rss_bytes": 6090096640
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "matches": false,
+      "client_elapsed_seconds": 1.7619898749981076
+    }
+  ],
+  "http": {
+    "screen_status": 200,
+    "config_status": 200,
+    "title_present": true
+  },
+  "warm_identical_requests": {
+    "count": 5,
+    "median_seconds": 1.7671466669999063,
+    "min_seconds": 1.7593301250599325,
+    "max_seconds": 1.7985432499554008,
+    "matching_expected": 0
+  },
+  "matching_expected": 3,
+  "request_count": 13
+}

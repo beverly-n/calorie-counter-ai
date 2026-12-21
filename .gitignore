@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.audit/
+models/
+adapters/
+outputs/
+data/prepared/
+data/raw/
+*.safetensors
+!artifacts/lora/adapters.safetensors
+*.gguf
+.DS_Store

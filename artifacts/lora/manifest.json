@@ -1,0 +1,11 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter_sha256": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+  "adapter_bytes": 7346008,
+  "original_config_sha256": "b5c098a314265415beb7efbe50a31d45d764312bdf9fe3cf1589decdeb6449d6",
+  "portable_config_sha256": "13e21cc6e71db75691beae16f3342577d52894973a933d05e25d26e0ba0d15a2",
+  "config_change": "Only local filesystem locations changed to portable paths; adapter tensors unchanged",
+  "selected_completed_updates": 74,
+  "training_report": "../../reports/training.json"
+}

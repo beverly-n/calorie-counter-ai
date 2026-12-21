@@ -1,0 +1,37 @@
+{
+  "source_url": "https://raw.githubusercontent.com/taisti/TASTEset/80bb783f521023db9193a90202fa9339afc8f678/data/TASTEset.csv",
+  "source_commit": "80bb783f521023db9193a90202fa9339afc8f678",
+  "source_sha256": "e5d455b5ea4073e47220a7047a6d02d5fd07522b26f3a86336220ddd1868f2e4",
+  "source_selection": {
+    "complex_lines": 2111,
+    "unannotated_or_overlapping_lines": 287,
+    "ambiguous_quantity_lines": 294,
+    "recipes_with_broken_spans": 5,
+    "selected_lines_before_dedup": 1064
+  },
+  "assistant_authored_examples_before_filtering": 166,
+  "heldout_sha256": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02",
+  "heldout_cases": 29,
+  "prompt_sha256": "6e1fbd851cd626788f74aabf693a78c7ddf9c7d25daf7a1aa8ac25bc00e49aa2",
+  "audit": {
+    "seed": 42,
+    "split_policy": "recipe/meal groups before derived variants",
+    "train_valid_group_overlap": 0,
+    "train_valid_normalized_input_overlap": 0,
+    "frozen_normalized_input_overlap": 0,
+    "dropped": {
+      "normalized_duplicate_input": 363,
+      "frozen_meal_overlap": 3
+    }
+  },
+  "counts": {
+    "train": 759,
+    "valid": 105
+  },
+  "files": {
+    "train.jsonl": "aed49322f7a67e657a59ac07cd66627d875d190523bc29d81f25a7d75412f871",
+    "valid.provenance.jsonl": "4fdfee33f734a6de12c47d143a0827622880244a13f9dcfa302759b1a064ebcb",
+    "valid.jsonl": "b0c62fad982e5be9515e8b7469c684cbda8235615484c094afa013cd9fc7ad02",
+    "train.provenance.jsonl": "84c655f0bab1b02ab855878faba7886a857ce9c3af6bb084fb29fbb08dc47cb3"
+  }
+}

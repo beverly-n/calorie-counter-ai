@@ -1,0 +1,5 @@
+{
+  "criterion": "lowest validation cross-entropy; final cases never used",
+  "completed_updates": 74,
+  "validation_loss": 0.015264340676367283
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "Follow-up protocol checks using one verified successful meal. Does not replace failed live checks or measure general accuracy.",
+  "calls": [
+    {
+      "operation": "/extract",
+      "protocol": "gradio_client",
+      "input": "100 g cooked white rice and 150 g roasted chicken breast",
+      "result": {
+        "status": "ok",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g"
+          }
+        ],
+        "message": "",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 150, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 3.1646464171353728,
+          "load_seconds": 8.288770914077759e-08,
+          "peak_mlx_bytes": 8388927432,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "expected": {
+        "status": "ok",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g"
+          }
+        ]
+      },
+      "matches": true,
+      "elapsed_seconds": 3.1788017090875655
+    },
+    {
+      "operation": "/analyze",
+      "protocol": "gradio_client",
+      "input": "100 g cooked white rice and 150 g roasted chicken breast",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "100",
+            "kcal": "130.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "150",
+            "kcal": "247.5",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "377.5",
+        "known_subtotal_kcal": "377.5",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 150, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.910159874940291,
+          "load_seconds": 1.2479722499847412e-07,
+          "peak_mlx_bytes": 8388927432,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "expected": {
+        "status": "complete",
+        "total_kcal": "377.5"
+      },
+      "matches": true,
+      "elapsed_seconds": 2.9272499999497086
+    },
+    {
+      "operation": "/analyze",
+      "protocol": "raw POST then SSE",
+      "input": "100 g cooked white rice and 150 g roasted chicken breast",
+      "stream": "event: complete\ndata: [{\"status\": \"complete\", \"items\": [{\"food\": \"cooked white rice\", \"quantity\": \"100\", \"unit\": \"g\", \"fdc_id\": \"168878\", \"grams\": \"100\", \"kcal\": \"130.0\", \"source_description\": \"Rice, white, long-grain, regular, enriched, cooked\", \"source_portion_id\": null, \"uncounted_reason\": null}, {\"food\": \"roasted chicken breast\", \"quantity\": \"150\", \"unit\": \"g\", \"fdc_id\": \"171477\", \"grams\": \"150\", \"kcal\": \"247.5\", \"source_description\": \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\", \"source_portion_id\": null, \"uncounted_reason\": null}], \"total_kcal\": \"377.5\", \"known_subtotal_kcal\": \"377.5\", \"message\": \"Estimated total using USDA generic food averages.\", \"raw_output\": \"{\\\"items\\\": [{\\\"food\\\": \\\"cooked white rice\\\", \\\"quantity\\\": 100, \\\"unit\\\": \\\"g\\\"}, {\\\"food\\\": \\\"roasted chicken breast\\\", \\\"quantity\\\": 150, \\\"unit\\\": \\\"g\\\"}]}\", \"metrics\": {\"text\": null, \"latency_seconds\": 2.9262723750434816, \"load_seconds\": 2.50060111284256e-07, \"peak_mlx_bytes\": 8388923336, \"process_peak_rss_bytes\": 6090096640}}]\n\n",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "100",
+            "kcal": "130.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "150",
+            "kcal": "247.5",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "377.5",
+        "known_subtotal_kcal": "377.5",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 150, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.9262723750434816,
+          "load_seconds": 2.50060111284256e-07,
+          "peak_mlx_bytes": 8388923336,
+          "process_peak_rss_bytes": 6090096640
+        }
+      },
+      "expected": {
+        "status": "complete",
+        "total_kcal": "377.5"
+      },
+      "matches": true
+    }
+  ]
+}

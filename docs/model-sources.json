@@ -1,0 +1,84 @@
+{
+  "checked_date": "2026-12-21",
+  "limits": "Official model metadata checked on the recorded date. Weight sizes are not total runtime memory or accuracy/speed rankings. Only the selected Qwen model was executed for this project.",
+  "models": [
+    {
+      "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "source": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "parameters": 361821120,
+      "precision_counts": {
+        "BF16": 361821120
+      },
+      "weight_bytes": 723674912,
+      "gated": false,
+      "license": "apache-2.0",
+      "ok": true
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parameters": 1543714304,
+      "precision_counts": {
+        "BF16": 1543714304
+      },
+      "weight_bytes": 3087467144,
+      "gated": false,
+      "license": "apache-2.0",
+      "ok": true
+    },
+    {
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "source": "https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "parameters": 1235814400,
+      "precision_counts": {
+        "BF16": 1235814400
+      },
+      "weight_bytes": 2471645608,
+      "gated": "manual",
+      "license": "llama3.2",
+      "ok": true
+    },
+    {
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "source": "https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "parameters": 3212749824,
+      "precision_counts": {
+        "BF16": 3212749824
+      },
+      "weight_bytes": 6425549967,
+      "gated": "manual",
+      "license": "llama3.2",
+      "ok": true
+    },
+    {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "parameters": 4022468096,
+      "precision_counts": {
+        "BF16": 4022468096
+      },
+      "weight_bytes": 8045014819,
+      "gated": false,
+      "license": "apache-2.0",
+      "ok": true
+    },
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "parameters": 7615616512,
+      "precision_counts": {
+        "BF16": 7615616512
+      },
+      "weight_bytes": 15231299640,
+      "gated": false,
+      "license": "apache-2.0",
+      "ok": true
+    }
+  ]
+}

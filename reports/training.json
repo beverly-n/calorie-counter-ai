@@ -1,0 +1,85 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+  "model_dtype": "bfloat16",
+  "config": {
+    "fine_tune_type": "lora",
+    "seed": 42,
+    "num_layers": 4,
+    "batch_size": 1,
+    "iters": 100,
+    "learning_rate": 0.0001,
+    "optimizer": "adam",
+    "val_batches": -1,
+    "steps_per_report": 5,
+    "steps_per_eval": 25,
+    "save_every": 25,
+    "max_seq_length": 768,
+    "grad_checkpoint": true,
+    "grad_accumulation_steps": 1,
+    "mask_prompt": true,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 16.0,
+      "dropout": 0.0
+    },
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "data": "data/prepared",
+    "adapter_path": "adapters/main-uncompiled",
+    "train": true,
+    "test": false,
+    "trust_remote_code": false,
+    "report_to": null
+  },
+  "runtime_environment": {
+    "MLX_DISABLE_COMPILE": "1"
+  },
+  "runtime_note": "Initial compiled run failed with Metal Internal Error after four updates. Fresh uncompiled main run retained the same model, data, precision, seed and config. Exact failed GPU operation was not identified.",
+  "packages": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "torch": "2.16.0",
+    "gradio": "6.34.0"
+  },
+  "sequence_lengths": {
+    "train": {
+      "examples": 759,
+      "min": 209,
+      "max": 255
+    },
+    "valid": {
+      "examples": 105,
+      "min": 209,
+      "max": 250
+    }
+  },
+  "data_files": {
+    "train.jsonl": "aed49322f7a67e657a59ac07cd66627d875d190523bc29d81f25a7d75412f871",
+    "valid.provenance.jsonl": "4fdfee33f734a6de12c47d143a0827622880244a13f9dcfa302759b1a064ebcb",
+    "valid.jsonl": "b0c62fad982e5be9515e8b7469c684cbda8235615484c094afa013cd9fc7ad02",
+    "train.provenance.jsonl": "84c655f0bab1b02ab855878faba7886a857ce9c3af6bb084fb29fbb08dc47cb3"
+  },
+  "selected_completed_updates": 74,
+  "selected_validation_loss": 0.015264340676367283,
+  "completed_training_updates": 100,
+  "execution": {
+    "start_utc": "2026-12-21T06:21:55Z",
+    "finished_utc": "2026-12-21T06:28:09.590289+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "condition": "fresh100-update main run, seed42; not resumed from probe",
+    "runtime_environment": {
+      "MLX_DISABLE_COMPILE": "1"
+    },
+    "serving_selection_rule": "Use lowest-validation-loss adapter if its validation loss improves on the zero-update adapter; serving choice fixed before trained frozen evaluation"
+  },
+  "adapter_sha256": "a27d406b9d6cdcab7d9319ddee373b36fea569d8ed32038c1119eca8e2f39679",
+  "selection": {
+    "criterion": "lowest validation cross-entropy; final cases never used",
+    "completed_updates": 74,
+    "validation_loss": 0.015264340676367283
+  },
+  "scope": "One bounded local training experiment and one greedy run per condition on a small frozen authored set. No population accuracy or cross-platform repeatability claim."
+}

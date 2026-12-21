@@ -1,0 +1,51 @@
+{
+  "checked_utc": "2026-12-21T05:47:36.616100+00:00",
+  "purpose": "unmodified source inspection only",
+  "sources": [
+    {
+      "repository": "taisti/TASTEset",
+      "commit": "80bb783f521023db9193a90202fa9339afc8f678",
+      "path": "data/TASTEset.csv",
+      "url": "https://raw.githubusercontent.com/taisti/TASTEset/80bb783f521023db9193a90202fa9339afc8f678/data/TASTEset.csv",
+      "file": "v1-TASTEset.csv",
+      "bytes": 1131296,
+      "sha256": "e5d455b5ea4073e47220a7047a6d02d5fd07522b26f3a86336220ddd1868f2e4"
+    },
+    {
+      "repository": "taisti/TASTEset",
+      "commit": "80bb783f521023db9193a90202fa9339afc8f678",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/taisti/TASTEset/80bb783f521023db9193a90202fa9339afc8f678/README.md",
+      "file": "v1-README.md",
+      "bytes": 769,
+      "sha256": "4f8cf94c53a2125aa3844f7e160f2dcc9889a47f74f05439f05b2fbf1bb1c79d"
+    },
+    {
+      "repository": "taisti/TASTEset",
+      "commit": "80bb783f521023db9193a90202fa9339afc8f678",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/taisti/TASTEset/80bb783f521023db9193a90202fa9339afc8f678/LICENSE",
+      "file": "v1-LICENSE",
+      "bytes": 1063,
+      "sha256": "cdd0bedb82908643b0cec1d0a9724c35e35807b07129f0d14be38427425ee1e0"
+    },
+    {
+      "repository": "taisti/TASTEset-2.0",
+      "commit": "adf9da58737c891559e779658a7ce2b98f805657",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/taisti/TASTEset-2.0/adf9da58737c891559e779658a7ce2b98f805657/README.md",
+      "file": "v2-README.md",
+      "bytes": 5435,
+      "sha256": "b5ba5f81cab233083ccc11c1e696923226deea6ef7b6d241cf067e9791f88c45"
+    },
+    {
+      "repository": "taisti/TASTEset-2.0",
+      "commit": "adf9da58737c891559e779658a7ce2b98f805657",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/taisti/TASTEset-2.0/adf9da58737c891559e779658a7ce2b98f805657/LICENSE",
+      "file": "v2-LICENSE",
+      "bytes": 1063,
+      "sha256": "cdd0bedb82908643b0cec1d0a9724c35e35807b07129f0d14be38427425ee1e0"
+    }
+  ]
+}

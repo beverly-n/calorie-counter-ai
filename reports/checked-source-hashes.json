@@ -1,0 +1,19 @@
+{
+  "src/calorie_counter/service.py": "86fc2c717be563f51e463faa58ed5cd4fc281151043ca2302d8bee28e220ef6d",
+  "src/calorie_counter/domain.py": "9596cab1c8519d7f5ac4d4593d496a090f4fa343ea1d62d2f92edb3ecb3536d1",
+  "src/calorie_counter/evaluation.py": "9e2208c7e362aae01a4c178ff68126d5f4129411c09e057adf7b6518ef772297",
+  "src/calorie_counter/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/calorie_counter/runtime.py": "3635810e23013d9c60d47fc31cfd17279e20470e32fdd3cf94a02a54a319ab38",
+  "src/calorie_counter/cli.py": "4775a17077c2ceb687066557a2c3b4cb5f7d0127bb30c1dcfca16b31fff81ca0",
+  "src/calorie_counter/app.py": "24d48a3481dcccbffc741fa0827bf3cf908eaecb06d2afe1688d3ccd8a88f35f",
+  "src/calorie_counter/__main__.py": "7ea05d8eabba6234c270363c989d27c6c353746c601643db4d55a672ee76c80d",
+  "src/calorie_counter/training.py": "95748cc7728a762e0c15d49e333ecf80e5d1ddba146d69d709a5e2609939ab68",
+  "src/calorie_counter/data.py": "f9f83a6a3655e81962734ab504a1fa6442e078b92c6d108567aa997dcbf2f521",
+  "tests/test_runtime_training_cli.py": "d8c00899ad1e3680865755699a234cfb9677c0ef5cb36c5df61be2e1b508ec86",
+  "tests/test_service_app.py": "3f0097a6b56e85e12c193b9bc7729c5c3e83808020aa2abcea224edc25c2edb4",
+  "tests/test_data_evaluation.py": "15f8e142e2d834c76a920a89d2a90e49b1782a5b3f375a6465638821f0a33528",
+  "tests/test_domain.py": "3fcaf6a0ceb19ebf00fe418de1bc0a78a550498a0c5f1c98307c3544e6ac8477",
+  "configs/lora.yaml": "614eb4edf0265722ba32e4bea9f7ad1abfcace9a632857e3f4b5c3f512e77129",
+  "data/heldout.jsonl": "6bb2b962019e5a9995d25d969ed1f964725ea54b49502b5ffaf61181fb497b02",
+  "src/calorie_counter/resources/catalog.json": "975abd5465a901349ee904c3c47edbfc2aab0630e5343c585f3609f4626a4d43"
+}
