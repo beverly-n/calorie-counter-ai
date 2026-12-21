@@ -2,7 +2,7 @@
 
 Describe a meal in text. A Qwen model extracts foods, quantities and units. Python matches exact food aliases to a small USDA catalog and calculates estimated calories. The screen and programmatic API use the same service.
 
-Beverly selected Qwen3-4B-Instruct-2507, Mac training and LoRA to understand training through small updates. She chose model extraction plus code calculation to understand each part and locate mistakes. USDA, MLX, Gradio, the ten-food catalog and experiment settings are assistant implementation choices.
+I trained Qwen3-4B-Instruct-2507 on my Mac and chose LoRA to learn how small training updates affect a model. I used the model to extract foods and amounts and Python to calculate calories so I could understand each step and trace mistakes. The assistant chose USDA, MLX, Gradio, the ten-food catalog and the experiment settings.
 
 ```mermaid
 flowchart LR
