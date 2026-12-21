@@ -21,6 +21,8 @@ Send submits a change. A short correction can retain other confirmed fields. `re
 
 ## Architecture and design tradeoffs
 
+The [system flow diagrams](system-flow.md) illustrate meal processing and the separate training and evaluation process.
+
 | Component | Responsibility | Benefit and limit |
 | --- | --- | --- |
 | Qwen3-4B-Instruct-2507 | Extract literal food phrases, amounts and units as JSON. | Handles language variation but can omit foods or change quantities. |
