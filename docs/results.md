@@ -1,4 +1,4 @@
-# Measured local results
+# Measured results
 
 The selected LoRA improved strict extraction on a small frozen set, while introducing several rejected outputs. Live checks also exposed wrong quantities. These results do not establish general calorie accuracy.
 
@@ -41,12 +41,18 @@ Native Chrome interaction verified the textbox, button, source details and resul
 
 ## Software and artifact checks
 
-All 86 software tests passed with 98.04% source coverage. Ruff lint and formatting passed. These checks validate software behavior, not model accuracy. Independent code review, fix verification, label review and result/artifact audit completed locally.
+GitHub Actions passed for commit `54cc274dd6849813ef3f325a3bf670d094fb7927` in run `50758431261`. The original implementation passed run `50746401497` with 86 software tests. Saved local checks recorded 98.04% coverage, passing Ruff lint and formatting. These checks validate software behavior, not model accuracy. Independent code review, fix verification, label review and result/artifact audit completed locally.
 
 [Saved check output](../reports/software-checks.txt) and [source hashes](../reports/checked-source-hashes.json) identify the checked implementation.
 
-The selected adapter contains 7,346,008 bytes and matches its recorded SHA-256. Actual fused weights loaded with Transformers on the Mac's CPU, with no missing, unexpected or mismatched keys and finite logits. A trained matrix differed from the base. This proves a local export/load path; Linux execution and cloud deployment remain unverified.
+The selected adapter contains 7,346,008 bytes and matches its recorded SHA-256. Actual fused weights loaded with Transformers on the Mac's CPU, with no missing, unexpected or mismatched keys and finite logits. A trained matrix differed from the base. The separate cloud report records Linux loading and remote requests for the same selected model export.
 
 The [export/load report](../reports/main-export-transformers-check.json) records the exact selected adapter and checks.
 
-The server binds only to localhost. Remote access, deployment, funding and presentation delivery remain completion gaps. No model or runtime speed advantage is established by this experiment.
+## Linux and temporary remote access
+
+The selected merged weights ran with Transformers on a Linux NVIDIA L4 in AWS SageMaker CodeEditor `ml.g6.xlarge`. All 11 files matched the Mac export by size and SHA-256. Remote browser, Gradio client and raw HTTP checks reached the temporary HTTPS endpoint. The cloud test used the published base commit plus a locally retained amount guard. That guard rejected observed incorrect quantity claims. The original frozen evaluation scores describe the published experiment.
+
+The [cloud report](../reports/cloud-verification.json) records the source version, model identity, requests and shutdown. The process stopped at 07:35 UTC on December 21, 2026. The URL is offline. The model, environment and persistent storage were retained. Future remote access needs a new session and URL. Presentation delivery and funding for future hosting remain open.
+
+The recorded requests establish behavior for their listed examples. Resource observations came from individual requests and require a controlled comparison before supporting a runtime speed claim.

@@ -2,25 +2,25 @@
 
 This project separates language understanding from calorie calculation. Qwen reads a meal and returns foods, quantities, and units. Python validates that output, matches a checked food record, and calculates estimated energy. This separation makes extraction, matching, conversion, and arithmetic errors easier to identify.
 
-This document explains the implemented choices and their alternatives. It does not establish that training improves accuracy. The 2026-12-21 experiment completed 100 updates and frozen before/after evaluation. Remote access is not deployed. Read [actual results](results.md), including regressions and live quantity errors. The [README](../README.md) contains setup and command details.
+This document explains my choices and the implementation alternatives. The December 21, 2026 experiment completed 100 updates and frozen before/after evaluation. The selected merged model passed Linux GPU and remote browser/API checks. The temporary cloud process stopped after the test. Read [actual results](results.md), including regressions and live quantity errors. The [README](../README.md) contains setup and command details.
 
-## Beverly's choices and assistant defaults
+## My choices and implementation defaults
 
-An accepted choice records what Beverly selected. An assistant default records an implementation decision. The practical benefits below explain the design; they do not add personal reasons Beverly never supplied.
+The table records my choices and the reasons I gave. The implementation defaults below came from AI assistance.
 
 | Topic | Accepted choice | Recorded reason or boundary |
 | --- | --- | --- |
 | Application | Text-only calorie counter | Learn how the AI application connects and how to measure and improve accuracy. |
 | Model's responsibility | Extract foods and amounts; code calculates calories | Understand each part and locate mistakes. |
 | Starting model | `Qwen/Qwen3-4B-Instruct-2507` | Consider accuracy, speed, and memory together; use a popular, publicly available model. Popularity is not task accuracy. |
-| Training location | Her Mac | A specific personal reason for this location is unrecorded. |
+| Training location | My Mac | The training run used MLX on Apple Silicon. |
 | Training method | LoRA | Understand training through small updates. |
-| Missing grams | Try a verified serving conversion; otherwise leave the food uncounted and the meal incomplete | No additional personal reason is recorded. |
+| Missing grams | Try a verified serving conversion; otherwise leave the food uncounted and the meal incomplete | Foods without a verified weight remain uncounted. |
 | Evaluation | Score food, quantity, and unit separately, plus the complete meal | Find specific mistakes and check whether the whole answer works. |
-| Repository | New public personal repository | A personal reason for public visibility is unrecorded. |
-| Access direction | Other people should be able to access the app; cloud hosting direction accepted | A paid resource, provider, allowance, publication, and deployment still need explicit authorization. |
+| Repository | New public personal repository | The source code, adapter and evaluation reports are public. |
+| Access direction | Make the app accessible to other people through cloud hosting | I authorized the completed temporary cloud test. A future remote demonstration needs a new running session. |
 
-USDA, the ten-food scope, TASTEset filtering, MLX, Gradio, Python settings, JSON storage, strict validation, and experiment settings are assistant implementation defaults. The source implements these defaults. Their implementation does not turn them into Beverly's personal rationale.
+The assistant selected USDA, the ten-food scope, TASTEset filtering, MLX, Gradio, Python settings, JSON storage, validation and experiment settings as implementation defaults. The sections below explain their practical benefits and tradeoffs.
 
 ## The request passes through four checks
 
@@ -31,7 +31,7 @@ USDA, the ten-food scope, TASTEset filtering, MLX, Gradio, Python settings, JSON
 | Match and convert | Exact aliases select a catalog record; grams or a checked food-specific portion establish weight. | Raw rice and cooked rice must not silently share a record. | Exact lookup rejects many reasonable phrases. Unsupported food remains uncounted. |
 | Calculate | Python multiplies grams by energy per 100 g, then reports counted and uncounted items. | The calculation has an inspectable source and formula. | Generic source values and uncertain meal identity limit the estimate. |
 
-A rules-only extractor would be predictable for fixed phrases and avoid model training. It would need more rules for language variation and would not meet Beverly's chosen training goal. Asking a model to predict calories directly would remove catalog work but make source values, portions, and arithmetic harder to audit. The service has no substitute parser when model extraction fails.
+A rules-only extractor would be predictable for fixed phrases and avoid model training. It would need more rules for language variation and would not meet my training goal. Asking a model to predict calories directly would remove catalog work but make source values, portions, and arithmetic harder to audit. The service has no substitute parser when model extraction fails.
 
 ## Why Qwen3 4B is the starting model
 
@@ -81,7 +81,7 @@ Incomplete meals have `total_kcal: null` and a labeled `known_subtotal_kcal`. Ev
 
 ## Training is a bounded experiment
 
-LoRA means low-rank adaptation. It trains small added weight updates while retaining the base model. The saved adapter is those updates, not a standalone model. Beverly chose LoRA to understand training through small updates.
+LoRA means low-rank adaptation. It trains small added weight updates while retaining the base model. The saved adapter is those updates, not a standalone model. I chose LoRA to understand training through small updates.
 
 | Choice | Current default and benefit | Alternative and tradeoff |
 | --- | --- | --- |
@@ -89,11 +89,11 @@ LoRA means low-rank adaptation. It trains small added weight updates while retai
 | Base representation | Original unquantized checkpoint and ordinary LoRA. | Quantized LoRA reduces base-weight precision and may reduce memory, but changes the experimental condition and needs quality checks. Full fine-tuning updates all weights and adds training state. Prompting alone avoids training but does not demonstrate this learning goal. |
 | Formatting | The same model chat template and system prompt are used for data and requests. Prompt masking trains the assistant output. | Inconsistent formats can make a comparison reflect formatting differences rather than useful learning. |
 | Checkpoint selection | Save the adapter with the lowest validation loss, including a separate final validation pass. | Final-step selection is simpler but can retain a worse checkpoint. Training-loss selection can favor memorization. Test-score selection contaminates the final assessment. |
-| Handoff | Fuse the adapter into full weights for a possible Linux Transformers backend. | Staying on the Mac avoids conversion. Direct MLX adapter use in PEFT or Ollama is not established. The exact merged weights passed a Transformers CPU load on the Mac. Linux execution remains unverified. |
+| Handoff | Fuse the adapter into full weights for the Linux Transformers backend. The selected export passed Mac CPU loading and Linux L4 requests. | Mac serving avoids transfer. Direct MLX adapter use in PEFT or Ollama remains unverified. |
 
 Validation loss measures how well the model predicts the validation target tokens. Lower loss does not establish better meal extraction. The selected checkpoint can be the zero-update adapter if later updates do not improve validation loss.
 
-All settings below are assistant defaults, not Beverly's supplied reasons or proven optimal settings. The checked config is [configs/lora.yaml](../configs/lora.yaml).
+The settings below are implementation defaults whose usefulness needs validation. The checked config is [configs/lora.yaml](../configs/lora.yaml).
 
 | Setting | Value | Benefit and tradeoff |
 | --- | --- | --- |
@@ -145,17 +145,17 @@ Extraction scoring uses 27 valid-input cases, including generation failures. App
 
 The project uses pytest, Ruff, and an 80% source coverage gate for lightweight checks. That coverage value is a repository setting, not an invented final-project rubric threshold. Real model, API, browser, and remote requests need their own evidence. An LLM judge alone would add subjective errors; fixed expected labels make mistakes inspectable.
 
-Pytest provides fixtures and parameterized behavior checks. Standard-library `unittest` avoids that dependency but uses different test scaffolding. Ruff supplies lint and formatting in one tool; separate linters and formatters add configuration. GitHub Actions is prepared to repeat lightweight checks on Linux. It does not train the model or establish model accuracy, and no remote CI run is claimed before publication.
+Pytest provides fixtures and parameterized behavior checks. Standard-library `unittest` avoids that dependency but uses different test scaffolding. Ruff supplies lint and formatting in one tool; separate linters and formatters add configuration. GitHub Actions passed for commit `54cc274dd6849813ef3f325a3bf670d094fb7927` in run `50758431261`. The original implementation passed run `50746401497` with 86 software tests. These runs cover lint, formatting and application tests.
 
-## Local serving and remote deployment are separate
+## Local serving and temporary cloud access
 
-The server binds to `127.0.0.1` with sharing disabled. It is local-only. A localhost API request does not establish access from another computer. Remote access is not deployed, so the syllabus's remote-access requirement remains unresolved.
+The CLI binds to `127.0.0.1` with sharing disabled. The completed cloud test served the selected merged weights through Transformers on a Linux NVIDIA L4 in SageMaker CodeEditor `ml.g6.xlarge`. A separate wrapper enabled a temporary public Gradio HTTPS tunnel. Browser, client and raw HTTP requests reached the cloud process.
 
-Independent hosting can keep the app available without Beverly's Mac. It needs a compatible runtime, verified full-weight export/load, resource sizing, access configuration, funding, and an actual remote client check. Linux does not directly run this Apple-silicon MLX environment. The optional Transformers backend accepts merged full weights; its existence does not prove the handoff works.
+The test used the published base commit plus a locally retained amount guard. The [cloud report](../reports/cloud-verification.json) identifies that source version and records checksums for all 11 exported model files.
 
-Temporary Mac-backed Gradio sharing is an alternative. It depends on the Mac and local process remaining available. Sharing is disabled. Enabling it requires a deployment decision. AWS is an option rather than a rubric mandate. Account access and organization billing do not establish a final-project spending allowance.
+The process stopped at 07:35 UTC on December 21, 2026. Its URL is offline. The model, environment and persistent storage were retained. Another cloud demonstration needs a running session and a new verified URL.
 
-Funding remains unconfirmed for the proposed paid final-project host. That uncertainty blocks starting the planned cloud environment. Running the local app does not resolve the funding or remote-access requirement.
+Cloud hosting makes access independent of my Mac and adds compute, storage and lifecycle management. A tunnel from my Mac depends on the Mac and local process remaining available. AWS is one hosting option. Funding for future sessions remains unconfirmed.
 
 ## Evidence and remaining uncertainty
 
@@ -163,4 +163,4 @@ The local README, config, and source establish the implemented design. Saved off
 
 The bundled [official metadata summary](model-sources.json) retains source URLs, exact revisions, parameter counts, weight bytes, and access/license fields for the six candidates. Metadata describe checkpoint files; they do not establish task accuracy or measured runtime performance.
 
-The [results](results.md) record the completed local experiment and software checks. Raw reports retain resource observations; failed live calls do not establish useful performance. [Open issues](known-issues.md) track model-quality failures and remote access. Linux execution, hosting funding and remote deployment remain unresolved.
+The [results](results.md) record the experiment, software checks and temporary cloud deployment. Raw reports retain resource observations and failed requests. [Open issues](known-issues.md) track extraction failures and the offline endpoint. Future hosting funding and presentation-time access remain unresolved.

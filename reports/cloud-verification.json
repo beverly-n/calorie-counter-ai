@@ -1,0 +1,318 @@
+{
+  "checked_utc": "2026-12-21T07:31:39.294823+00:00",
+  "scope": "Actual Linux GPU artifact compatibility and remote browser/API regression checks. Not a new frozen evaluation or controlled speed comparison.",
+  "source": {
+    "base_commit": "76bcf4eae712931ce6b145bb8ec7072152e115ce",
+    "reviewed_amount_guard_sha256": "a11624563cf6c86267aa7c0ed8dc31247b33c16790c916ffaa815bff0a67e7ae",
+    "uncommitted_patch_during_test": true
+  },
+  "hosting": {
+    "provider": "AWS SageMaker CodeEditor",
+    "instance_type": "ml.g6.xlarge",
+    "region": "us-east-2",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gib": 24,
+    "host_memory_gib": 16,
+    "access": "Temporary public Gradio HTTPS tunnel to cloud process",
+    "authentication": "No application login was required for the test link",
+    "current_status": "Stopped after bounded test. No current public demo URL.",
+    "persistent_model_environment_retained": true
+  },
+  "runtime": {
+    "recorded_utc": "2026-12-21T07:14:08.811073+00:00",
+    "python": "3.14.6 (main, Jul 23 2026, 14:45:24) [Clang 22.1.3 ]",
+    "platform": "Linux-6.12.116-143.222.amzn2023.x86_64-x86_64-with-glibc2.39",
+    "torch": "2.16.0+cu132",
+    "transformers": "5.27.1",
+    "gradio": "6.34.0",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "gpu": "NVIDIA L4"
+  },
+  "artifact_proof": {
+    "all_golden_files_match": true,
+    "manifest_sha256": "00296cfaf89b3a2607bec3c078431a1839a74644e9c66c7e4b4df3f244273997",
+    "archive_sha256": "b28937c873608f27793da06d703345fb17d970861aaaa5109ebb049d3e6eccc5",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "files": [
+      {
+        "name": "LICENSE",
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "matched": true
+      },
+      {
+        "name": "MODIFICATIONS.txt",
+        "bytes": 289,
+        "sha256": "807360d696abcdd88d133b10944fa428ab8ee310f930e2f9adc9c8fe374a4db4",
+        "matched": true
+      },
+      {
+        "name": "README.md",
+        "bytes": 81,
+        "sha256": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+        "matched": true
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 2630,
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+        "matched": true
+      },
+      {
+        "name": "config.json",
+        "bytes": 817,
+        "sha256": "e93e48b151e03b7ba7365f56852996336f8236a7f1be9b30dd25800e86486f66",
+        "matched": true
+      },
+      {
+        "name": "generation_config.json",
+        "bytes": 238,
+        "sha256": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+        "matched": true
+      },
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "bytes": 5321133696,
+        "sha256": "bc738677412f046042111115f9fadb63d2dca8840f1f16b530ee65c6283e7f54",
+        "matched": true
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "bytes": 2723848304,
+        "sha256": "ec3d2e45630a65d16c52052b281fa3059fb24dc50a6468423182ca9109ed95f3",
+        "matched": true
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 34462,
+        "sha256": "5e699a61da09415f33a625885364d3889a80acb6ab88aedaf6e195b2612addf4",
+        "matched": true
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+        "matched": true
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 730,
+        "sha256": "400c3ab7c84026ef441e0223425c8724f11057171df2c149a544825d3296afb7",
+        "matched": true
+      }
+    ],
+    "total_bytes": 8056455240,
+    "tensor_count": 398,
+    "changed_tensors": 28,
+    "changed_tensor_bytes": 807403520
+  },
+  "artifact_transfer": "Reconstructed exact original merged file bytes from the pinned base and changed tensor bytes. All 11 files match the selected Mac export by size and SHA256. No retraining or arithmetic conversion.",
+  "api_cases": [
+    {
+      "api": "/extract",
+      "input": "100 g cooked white rice and 150 g roasted chicken breast",
+      "result": {
+        "status": "ok",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "150",
+            "unit": "g"
+          }
+        ],
+        "message": "",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 150, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 6.8506316500133835,
+          "load_seconds": 45.538855498001794,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        }
+      },
+      "wall_seconds": 52.723733083112165
+    },
+    {
+      "api": "/analyze",
+      "input": "150 g cooked white rice and 100 g roasted chicken breast",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "150",
+            "unit": "g",
+            "fdc_id": "168878",
+            "grams": "150",
+            "kcal": "195.0",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          },
+          {
+            "food": "roasted chicken breast",
+            "quantity": "100",
+            "unit": "g",
+            "fdc_id": "171477",
+            "grams": "100",
+            "kcal": "165.0",
+            "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+            "source_portion_id": null,
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "360.0",
+        "known_subtotal_kcal": "360.0",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 150, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.0788955750031164,
+          "load_seconds": 5.999900167807937e-07,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        }
+      },
+      "wall_seconds": 2.423851165920496
+    },
+    {
+      "api": "/analyze",
+      "input": "some cooked white rice and a piece of roasted chicken breast",
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model amount or unit is not explicit for cooked white rice. Provide grams beside each food or a supported source measure.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"roasted chicken breast\", \"quantity\": 100, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.0641346909978893,
+          "load_seconds": 1.9000435713678598e-07,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "wall_seconds": 2.4364009590353817
+    },
+    {
+      "api": "/analyze",
+      "input": "50 g dry oats and 200 g whole milk",
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model amount or unit is not explicit for whole milk. Provide grams beside each food or a supported source measure.",
+        "raw_output": "{\"items\": [{\"food\": \"dry oats\", \"quantity\": 50, \"unit\": \"g\"}, {\"food\": \"whole milk\", \"quantity\": 20\n, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.9128084819967626,
+          "load_seconds": 2.500019036233425e-07,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "wall_seconds": 2.2637528341729194
+    },
+    {
+      "api": "/analyze",
+      "input": "1 cup cooked white rice",
+      "result": {
+        "status": "complete",
+        "items": [
+          {
+            "food": "cooked white rice",
+            "quantity": "1",
+            "unit": "cup",
+            "fdc_id": "168878",
+            "grams": "158",
+            "kcal": "205.4",
+            "source_description": "Rice, white, long-grain, regular, enriched, cooked",
+            "source_portion_id": "83928",
+            "uncounted_reason": null
+          }
+        ],
+        "total_kcal": "205.4",
+        "known_subtotal_kcal": "205.4",
+        "message": "Estimated total using USDA generic food averages.",
+        "raw_output": "{\"items\": [{\"food\": \"cooked white rice\", \"quantity\": 1, \"unit\": \"cup\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 1.039650339007494,
+          "load_seconds": 3.00002284348011e-07,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        }
+      },
+      "wall_seconds": 1.3958712921012193
+    },
+    {
+      "api": "/analyze",
+      "input": "100 g rice and 100 g chicken broth",
+      "result": {
+        "status": "model_error",
+        "items": [],
+        "message": "Model output is not a JSON object.",
+        "raw_output": "{\"items\": [{\"food\": \"rice\", \"quantity\": 100, \"unit\": \"g\"}, {\"food\": \"chicken broth\", \"quantity\": 10\n0, \"unit\": \"g\"}]}",
+        "metrics": {
+          "text": null,
+          "latency_seconds": 2.025344262001454,
+          "load_seconds": 2.00001522898674e-07,
+          "peak_mlx_bytes": null,
+          "process_peak_rss_bytes": 9113116672
+        },
+        "total_kcal": null,
+        "known_subtotal_kcal": null
+      },
+      "wall_seconds": 2.3839195838663727
+    }
+  ],
+  "raw_http_api": {
+    "post_status": 200,
+    "stream_status": 200,
+    "event_stream": "event: complete\ndata: [{\"status\": \"complete\", \"items\": [{\"food\": \"cooked white rice\", \"quantity\": \"100\", \"unit\": \"g\", \"fdc_id\": \"168878\", \"grams\": \"100\", \"kcal\": \"130.0\", \"source_description\": \"Rice, white, long-grain, regular, enriched, cooked\", \"source_portion_id\": null, \"uncounted_reason\": null}, {\"food\": \"roasted chicken breast\", \"quantity\": \"150\", \"unit\": \"g\", \"fdc_id\": \"171477\", \"grams\": \"150\", \"kcal\": \"247.5\", \"source_description\": \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\", \"source_portion_id\": null, \"uncounted_reason\": null}], \"total_kcal\": \"377.5\", \"known_subtotal_kcal\": \"377.5\", \"message\": \"Estimated total using USDA generic food averages.\", \"raw_output\": \"{\\\"items\\\": [{\\\"food\\\": \\\"cooked white rice\\\", \\\"quantity\\\": 100, \\\"unit\\\": \\\"g\\\"}, {\\\"food\\\": \\\"roasted chicken breast\\\", \\\"quantity\\\": 150, \\\"unit\\\": \\\"g\\\"}]}\", \"metrics\": {\"text\": null, \"latency_seconds\": 2.082155739000882, \"load_seconds\": 3.400054993107915e-07, \"peak_mlx_bytes\": null, \"process_peak_rss_bytes\": 9113116672}}]\n\n",
+    "wall_seconds": 2.412990041077137
+  },
+  "browser_checks": [
+    {
+      "input": "150 g cooked white rice and 100 g roasted chicken breast",
+      "action": "Typed in native Chrome and clicked Estimate calories",
+      "observed": "Estimated total 360.0 kcal with correct item details"
+    },
+    {
+      "input": "some cooked white rice and a piece of roasted chicken breast",
+      "action": "Replaced input and clicked Estimate calories",
+      "observed": "Requested grams or a source measure. Model error, no total, raw invented 100 g amounts retained"
+    }
+  ],
+  "shutdown": {
+    "stop_requested_utc": "2026-12-21T07:34:11.145362+00:00",
+    "verified_deleted_utc": "2026-12-21T07:35:13.214928+00:00",
+    "actual_cloud_lambda_response": {
+      "action": "delete_requested"
+    },
+    "scheduled_deadline_utc": "2026-12-21T09:10:33+00:00",
+    "scheduled_delivery_observed": false,
+    "schedule_configuration_read_back": true,
+    "limitation": "AWS reused CreationTime across app restarts. The timestamp identifies the fixed resource here, not a unique run. No restart occurred before cleanup.",
+    "transient_lambda_schedule_roles_removed": true,
+    "private_staging_prefix_empty": true,
+    "remote_access_restored": "DISABLED",
+    "persistent_storage_gb": 50
+  },
+  "limitations": [
+    "The rice/broth call returned invalid JSON. This is a model extraction failure, not successful unknown-food handling.",
+    "Rejecting invented quantities withholds incorrect totals. It does not repair model extraction or establish general accuracy.",
+    "The first request loaded the model in 45.54 seconds. Subsequent observed generation was about 1 to 2 seconds. Requests were not a controlled hardware speed comparison.",
+    "Remote dependencies were installed from the project extras. The Linux test did not use a frozen lockfile install.",
+    "The cloud app is stopped. A presentation cloud run needs a new bounded start and a new verified share URL.",
+    "Persistent storage remains allocated after compute stops."
+  ]
+}

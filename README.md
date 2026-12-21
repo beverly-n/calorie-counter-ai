@@ -15,7 +15,7 @@ The model is responsible for extraction. The calculator never substitutes a keyw
 
 Read [the decision matrices](docs/decisions.md) for model and stack alternatives, benefits, and limits. The [15-minute presentation outline](docs/presentation.md) connects the architecture, evaluation, live requests, and deployment status. [Official checkpoint metadata](docs/model-sources.json) support the model footprint comparison.
 
-The local 100-update LoRA experiment finished. Strict complete extraction improved from 12/27 to 19/27 on the small frozen set. Real browser/API checks also found wrong quantities and failed banana extraction. Read [measured results](docs/results.md) and [open issues](docs/known-issues.md) before using estimates. The app is local-only; remote access is unfinished.
+The local 100-update LoRA experiment finished. Strict complete extraction improved from 12/27 to 19/27 on the small frozen set. Real browser/API checks also found wrong quantities and failed banana extraction. Read [measured results](docs/results.md) and [open issues](docs/known-issues.md) before using estimates. The default app serves localhost. A temporary Linux cloud deployment passed remote browser and API checks on December 21, 2026, then stopped. See [Linux deployment](#linux-deployment) for the tested source and access status.
 
 ## Local setup
 
@@ -145,15 +145,17 @@ Model extraction scores use the 27 valid-input cases, including generation failu
 
 Generation latency excludes the first model load. MLX peak allocation includes the model; process RSS is a lifetime high-water mark, not an isolated request's memory increment. Compare correctness separately from resource measurements. Test results with stub models verify application behavior and do not measure Qwen's accuracy.
 
-## Linux recipe, unverified
+## Linux deployment
 
-Fuse full weights on the Mac, then transfer the merged model directory to Linux. Install `uv sync --extra transformers`. In a private environment with an HTTP proxy that exposes localhost, launch:
+The selected merged model ran with Transformers on an NVIDIA L4 in AWS SageMaker CodeEditor `ml.g6.xlarge`. All 11 model files matched the Mac export by size and SHA-256. A remote browser, Gradio client and raw HTTP calls reached the temporary HTTPS endpoint. The test used the published base commit plus a locally retained amount guard. The guard code is awaiting publication. The process stopped at 07:35 UTC on December 21, 2026, and its URL is offline. The [cloud report](reports/cloud-verification.json) identifies the tested source, model files, requests and shutdown.
+
+To run the exported model on Linux, fuse full weights on the Mac and transfer the merged model directory to the host. Install the Transformers dependencies with `uv sync --extra transformers`. Launch the server in an environment whose HTTP proxy exposes localhost.
 
 ```sh
 uv run calorie-counter serve --backend transformers --model /path/to/merged-model
 ```
 
-The optional backend uses Transformers with local files, original dtype, greedy decoding and no remote code. It accepts merged full weights only. Keep the serving model fixed per process. This recipe has not been proved by an actual exported-model Linux load. Remote access, authenticated hosting, funding and deployment require separate work and authorization. This repository does not meet the course's remote-access requirement until that work is verified.
+The Transformers backend loads local merged weights at their original dtype and uses greedy decoding. Keep the serving model fixed per process. The cloud test enabled a temporary public Gradio tunnel through a separate wrapper. Another remote demonstration needs a running session and a newly verified URL. The model, environment and persistent storage were retained after shutdown.
 
 ## Checks and implementation status
 
@@ -164,9 +166,9 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-Lightweight checks do not require MLX, Torch, downloaded weights or a network call. Source coverage must reach 80%. The prepared Linux CI workflow repeats these checks after publication; no remote CI run is claimed. Local Ruff checks and all 86 tests passed with 98.04% coverage. Training, frozen evaluation, actual browser/API checks and Mac Transformers export/load completed. Their evidence and limits are described in [results](docs/results.md). Remote deployment and Linux model execution remain unverified.
+The lint and test commands run without model weights, MLX or Torch. Installing dependencies can use the network. Source coverage must reach 80%. GitHub Actions passed for commit `54cc274dd6849813ef3f325a3bf670d094fb7927` in run `50758431261`. The original implementation also passed run `50746401497` with 86 tests. Saved local checks recorded 98.04% coverage. The [results](docs/results.md) cover training, frozen evaluation, browser/API checks and Linux execution.
 
-Gradio supplies the screen and named API calls. MLX trains and serves the base/adapter on the Mac. A checked USDA catalog supplies reproducible estimates. The tradeoffs are limited coverage, a Mac-specific training runtime and unverified Linux deployment. The decision matrices document alternatives.
+Gradio supplies the screen and named API calls. MLX trains and serves the base/adapter on the Mac. A checked USDA catalog supplies reproducible estimates. The tradeoffs are limited food coverage, a Mac-specific training runtime and temporary cloud access. The decision matrices document alternatives.
 
 ## Sources and licenses
 

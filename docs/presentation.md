@@ -1,6 +1,6 @@
 # A 15-minute calorie app demonstration
 
-The goal is to explain a complete AI application, its training experiment and its measured limits. This outline uses the 2026-12-21 local results. Remote deployment and presentation delivery remain unfinished.
+The goal is to explain a complete AI application, its training experiment and its measured limits. This outline uses the 2026-12-21 local results. The temporary Linux deployment passed remote checks and stopped after the test. Presentation delivery remains unfinished.
 
 ## Presentation timing
 
@@ -18,9 +18,9 @@ The goal is to explain a complete AI application, its training experiment and it
 
 Qwen returns food phrases, quantities and units as JSON. Python checks the output and matches exact aliases to a small USDA catalog. Code converts checked portions to grams and calculates energy. The screen shows estimates and anything left uncounted.
 
-Beverly chose model extraction plus code calculation to understand each part and locate errors. She chose Qwen3 4B to consider accuracy, speed and memory together using a popular public model. LoRA trains small added updates; Beverly chose it to understand training through small updates. The adapter requires its base model.
+I chose model extraction and code calculation to understand each part and locate errors. I chose Qwen3 4B to consider accuracy, speed and memory together using a popular public model. I chose LoRA to understand training through small updates. The adapter requires its base model.
 
-MLX, Gradio, the USDA snapshot, the ten-food scope and numeric experiment settings are assistant implementation defaults. Their benefits and tradeoffs are documented separately from Beverly's supplied reasons. RAG is omitted: the calculator uses exact local lookup, without asking a model to generate calories from retrieved passages.
+MLX, Gradio, the USDA snapshot, the ten-food scope and numeric experiment settings are assistant implementation defaults. The decision notes explain their benefits and tradeoffs. RAG is omitted: the calculator uses exact local lookup, without asking a model to generate calories from retrieved passages.
 
 ## Show the actual experiment
 
@@ -65,10 +65,12 @@ print(client.predict(meal, api_name="/analyze"))
 
 Show the real output. The saved successful check returned 377.5 kcal. The initial live check also retained failed banana, quantity and missing-amount requests. Do not present its repeated requests as independent accuracy cases. Use the README's raw POST/event-stream example if time permits; named Gradio operations are not HTTP GET routes.
 
-## Explain the deployment gap and next improvement
+## Explain deployment and remaining work
 
-The app binds to localhost with sharing disabled. The selected adapter reloaded, and merged full weights loaded with Transformers on the Mac's CPU. Linux execution and remote access are unverified. A local API alone does not satisfy the syllabus's remote-access requirement.
+The default app binds to localhost with sharing disabled. The selected merged weights also ran with Transformers on a Linux NVIDIA L4 in SageMaker CodeEditor. All 11 model files matched the Mac export. Remote browser, Gradio client and raw HTTP checks reached a temporary HTTPS endpoint.
 
-Independent hosting remains the intended direction. Provider setup, funding and deployment need authorization and an actual remote-client check. AWS and SageMaker are options, not rubric mandates.
+The cloud test used the published base commit plus a locally retained amount guard. That guard rejected the observed incorrect milk quantity. The [cloud report](../reports/cloud-verification.json) records the tested source and actual responses. Keep the earlier published-code failures visible when explaining what changed.
 
-Use [open issues](known-issues.md) to explain numeric preservation, banana extraction and out-of-scope behavior. Propose improvements using separate validation data and newly frozen tests. Preserve the completed experiment rather than editing failed cases. Do not claim a grade, general accuracy, remote deployment or speed advantage.
+The cloud process stopped at 07:35 UTC on December 21, 2026. Its URL is offline. Another remote demonstration needs a running session and a newly checked URL. Funding for future hosting and presentation delivery remain open.
+
+Use [open issues](known-issues.md) to explain numeric preservation, banana extraction and out-of-scope behavior. Propose improvements using separate validation data and newly frozen tests. Preserve the completed experiment rather than editing failed cases. Describe the completed deployment as a temporary test and identify the source version it used. Keep accuracy and speed claims tied to the saved measurements.
